@@ -1,5 +1,5 @@
 ---
-import { catOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -10,114 +10,102 @@ const lang = langOf(Astro.url);
 const t = T[lang];
 ---
 
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
-  <div>
-    <div class="hero-stage">
-      {
-        items.map((h, i) => {
-          const c = catOf(h.data.category, lang);
-          return (
-            <a class:list={['hero-slide', { active: i === 0 }]} href={haberUrl(h.id, lang)} style={`--c:${c.color}`}>
-              <img
-                src={img(h.data.image, 1200)}
-                alt={h.data.imageAlt ?? h.data.title}
-                width="1200"
-                height="750"
-                loading={i === 0 ? 'eager' : 'lazy'}
-                fetchpriority={i === 0 ? 'high' : 'auto'}
-                decoding="async"
-              />
-              <div class="hero-shade" />
-              <div class="hero-copy">
-                <h2>{h.data.title}</h2>
-                <p>{h.data.description}</p>
-                <div class="meta">
-                  <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
-                  <span>{h.data.author}</span>
-                </div>
-              </div>
-            </a>
-          );
-        })
-      }
-      <div class="hero-ctrl">
-        <button type="button" data-prev aria-label={t.prevHero}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-        </button>
-        <button type="button" data-next aria-label={t.nextHero}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-        </button>
-      </div>
-    </div>
-    <div class="hero-dots">
-      {items.map((_, i) => <button type="button" class:list={[{ active: i === 0 }]} aria-label={`${i + 1} ${t.goTo}`} />)}
+<section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
+  <div class="hero-stage mos-main">
+    {
+      items.map((h, i) => (
+        <a class:list={['hero-slide', { active: i === 0 }]} href={haberUrl(h.id, lang)} data-img={img(h.data.image, 640)} data-title={h.data.title}>
+          <img
+            src={img(h.data.image, 1200)}
+            alt={h.data.imageAlt ?? h.data.title}
+            width="1200"
+            height="750"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
+          <div class="hero-shade" />
+          <div class="hero-copy">
+            <h2>{h.data.title}</h2>
+            <p>{h.data.description}</p>
+            <div class="meta">
+              <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
+              <span>{h.data.author}</span>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+    <div class="hero-ctrl">
+      <button type="button" data-prev aria-label={t.prevHero}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" data-next aria-label={t.nextHero}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
     </div>
   </div>
 
-  <ol class="hero-rail">
+  <div class="mos-side">
     {
-      items.map((h, i) => {
-        const c = catOf(h.data.category, lang);
-        return (
-          <li>
-            <a class:list={[{ 'is-active': i === 0 }]} href={haberUrl(h.id, lang)} style={`--c:${c.color}`}>
-              <span>
-                <span class="rail-title">{h.data.title}</span>
-              </span>
-              <span class="rail-bar" />
-            </a>
-          </li>
-        );
-      })
+      items.slice(1, 5).map((h) => (
+        <a class="mt" href={haberUrl(h.id, lang)}>
+          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <i />
+          <b>{h.data.title}</b>
+        </a>
+      ))
     }
-  </ol>
+  </div>
 </section>
 
 <script>
   const root = document.getElementById('hero');
   if (root) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const rail = Array.from(root.querySelectorAll<HTMLElement>('.hero-rail a'));
-    const dots = Array.from(root.querySelectorAll<HTMLElement>('.hero-dots button'));
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
     const DELAY = 6000;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let i = 0;
     let timer: number | undefined;
 
-    root.style.setProperty('--hero-ms', DELAY + 'ms');
-    if (reduce) root.classList.add('no-auto');
+    // Yan karolar her zaman büyük manşette gösterilmeyen diğer haberleri gösterir
+    const data = slides.map((s) => ({
+      href: (s as HTMLAnchorElement).getAttribute('href') || '#',
+      img: s.dataset.img || '',
+      title: s.dataset.title || '',
+    }));
+    const fillTiles = () => {
+      const others = data.filter((_, k) => k !== i);
+      tiles.forEach((tile, k) => {
+        const d = others[k];
+        if (!d) return;
+        tile.setAttribute('href', d.href);
+        const im = tile.querySelector('img');
+        if (im && im.getAttribute('src') !== d.img) im.setAttribute('src', d.img);
+        const b = tile.querySelector('b');
+        if (b) b.textContent = d.title;
+      });
+    };
 
     const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
-      dots.forEach((d, k) => d.classList.toggle('active', k === i));
-      rail.forEach((r) => r.classList.remove('is-active'));
-      void root.offsetWidth; // ilerleme çubuğu animasyonunu baştan başlat
-      rail[i]?.classList.add('is-active');
+      fillTiles();
     };
     const stop = () => {
       if (timer) window.clearInterval(timer);
       timer = undefined;
-      root.classList.add('is-paused');
     };
     const play = () => {
       stop();
-      root.classList.remove('is-paused');
       if (reduce || slides.length < 2) return;
-      show(i);
       timer = window.setInterval(() => show(i + 1), DELAY);
     };
 
     root.querySelector('[data-prev]')?.addEventListener('click', () => { show(i - 1); play(); });
     root.querySelector('[data-next]')?.addEventListener('click', () => { show(i + 1); play(); });
-    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
-
-    // Listede habere gelince manşet o habere geçer, tıklayınca habere gidilir
-    rail.forEach((r, k) => {
-      r.addEventListener('mouseenter', () => { if (canHover) show(k); });
-      r.addEventListener('focus', () => show(k));
-    });
     root.addEventListener('mouseenter', () => { if (canHover) stop(); });
     root.addEventListener('mouseleave', () => { if (canHover) play(); });
     root.addEventListener('focusin', stop);

@@ -8,7 +8,7 @@ interface Props {
   excludeIds?: string[];
   count?: number;
 }
-const { items, excludeIds = [], count = 8 } = Astro.props;
+const { items, excludeIds = [], count = 12 } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
 const r = ROUTES[lang];

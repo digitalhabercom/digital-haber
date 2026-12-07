@@ -13,7 +13,7 @@
   --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-read: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --radius: 8px;
-  --wrap: 1680px;
+  --wrap: 1560px;
   color-scheme: light;
 }
 @media not all {
@@ -733,11 +733,32 @@ html.lb-open { overflow: hidden; }
   .mk-dup { display: none; }
 }
 
-/* v31: geniş sayfa — büyük ekranlarda kenar boşluğu az */
+/* v31: geniş ve kompakt düzen (büyük ekran) */
 @media (min-width: 1400px) {
-  .hero { grid-template-columns: minmax(0, 1fr) 420px; }
-  .hero-stage { max-height: 560px; }
-  .cols { grid-template-columns: minmax(0, 1fr) 360px; }
-  .newslist--home { gap: 0 40px; }
-  .newslist--home > .story-row--big { grid-template-columns: 168px 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr) 380px; }
+  .hero-stage { max-height: 420px; min-height: 340px; }
+  .hero-copy h2 { font-size: 2.1rem; }
+  .cols { grid-template-columns: minmax(0, 1fr) 340px; }
+  .newslist--home { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+  .newslist--home > .story-row--big { grid-template-columns: 116px 1fr; gap: 12px; padding-block: 12px; }
+  .newslist--home > .story-row--big h3 { font-size: 0.96rem; }
+  .grid4 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 16px; }
+  .grid4 .story-img { aspect-ratio: 16 / 10; }
+  .grid4 .story h3 { font-size: 0.92rem; line-height: 1.3; }
+}
+
+/* v31: parça parça manşet */
+.mosaic { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; margin-block: 24px 8px; height: clamp(360px, 27vw, 440px); }
+.mosaic .hero-stage.mos-main { width: 100%; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; }
+.mos-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
+.mt { position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--night, #21232e); min-height: 0; }
+.mt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.mt:hover img { transform: scale(1.04); }
+.mt i { position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 13, 17, 0.9), rgba(12, 13, 17, 0) 65%); }
+.mt b { position: absolute; left: 14px; right: 14px; bottom: 12px; color: #fff; font-size: 0.98rem; line-height: 1.25; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) {
+  .mosaic { grid-template-columns: 1fr; height: auto; }
+  .mosaic .hero-stage.mos-main { height: auto; aspect-ratio: 16 / 10; min-height: 260px; }
+  .mos-side { grid-template-rows: none; grid-auto-rows: 120px; }
+  .mt b { font-size: 0.88rem; left: 10px; right: 10px; bottom: 9px; }
 }

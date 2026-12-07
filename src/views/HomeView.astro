@@ -65,8 +65,8 @@ const jsonLd = {
             <div class="sec-head">
               <h2 id="son-haberler">{t.latestNews}</h2>
             </div>
-            <div class="grid2 grid2--home">
-              {feed.map((h) => <NewsCard item={h} />)}
+            <div class="newslist newslist--home">
+              {feed.map((h) => <NewsCard item={h} variant="row-big" />)}
             </div>
             {lang === 'tr' && totalPages > 1 && <Pager current={1} total={totalPages} />}
           </section>

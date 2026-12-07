@@ -10,8 +10,18 @@
 <script is:inline>
   (function () {
     var box = document.getElementById('mk');
-    var row = document.getElementById('mk-in');
-    if (!box || !row) return;
+    var wrap = document.getElementById('mk-in');
+    if (!box || !wrap) return;
+    var row = document.createElement('div'); row.className = 'mk-tr'; wrap.append(row);
+    var dup = null;
+    // Telefonda şerit kayan yazı olur: aynı içerik ikinci kez eklenir (ekran okuyuculardan gizli)
+    function sync() {
+      if (dup) dup.remove();
+      dup = row.cloneNode(true);
+      dup.className = 'mk-tr mk-dup';
+      dup.setAttribute('aria-hidden', 'true');
+      wrap.append(dup);
+    }
     var EN = (document.documentElement.lang || '').indexOf('en') === 0;
     var LOC = EN ? 'en-GB' : 'tr-TR';
     var KEY = 'dh-mk', TTL = 90000;
@@ -22,19 +32,21 @@
     var dateF = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'Europe/Istanbul' });
     var timeF = new Intl.DateTimeFormat(LOC, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Istanbul' });
     var clock = document.createElement('span'); clock.className = 'mk-i mk-t';
-    var cd = document.createElement('span'); cd.className = 'mk-l';
-    var ct = document.createElement('b');
+    var cd = document.createElement('span'); cd.className = 'mk-l'; cd.setAttribute('data-d', '');
+    var ct = document.createElement('b'); ct.setAttribute('data-t', '');
     clock.append(cd, ct);
     function tick() {
       var n = new Date();
       var d = dateF.format(n), t = timeF.format(n);
-      if (cd.textContent !== d) cd.textContent = d;
-      if (ct.textContent !== t) ct.textContent = t;
+      box.querySelectorAll('[data-d]').forEach(function (e) { if (e.textContent !== d) e.textContent = d; });
+      box.querySelectorAll('[data-t]').forEach(function (e) { if (e.textContent !== t) e.textContent = t; });
     }
     tick();
     setInterval(tick, 10000);
     row.append(clock);
     box.hidden = false;
+    tick();
+    sync();
 
     // --- Piyasa verileri ---
     // th: noktalı binlik yazımı ("9.800" = 9800) kabul edilsin (yalnızca altın fiyatları için)
@@ -128,6 +140,8 @@
         }
         row.append(a);
       });
+      sync();
+      tick();
     }
 
     var cached = null;

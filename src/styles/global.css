@@ -815,15 +815,8 @@ body { overflow-x: clip; }
 .hero-band .mosaic { margin-block: 0; }
 .hero-band .hero-stage { background: #0f1424; }
 
-/* Panel: ayrı kenarlık rengi, ayrı iç zemin, turkuaz üst şerit */
-body:has(.panel) { background: #d9e4f7; }
-:root[data-theme='dark'] body:has(.panel) { background: #090b0f; }
-.panel { background: #f5f8ff; border: 1.5px solid #8fa9df; border-top: 4px solid #0e9bb5; box-shadow: 0 8px 26px rgba(20, 50, 130, 0.13); }
+/* Panel: eski (normal) renkler korunur; sadece manşet bandıyla arasına boşluk */
 .home--panel .hero-band + .panel { margin-top: 28px; }
-:root[data-theme='dark'] .panel { background: #10141d; border-color: #2f3f66; border-top-color: #22d3ee; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5); }
-
-/* Bölüm başlıkları: üstte siyah çizgi yerine altta lacivert çizgi */
-.sec-head { border-top: 0; padding: 0 0 8px; border-bottom: 3px solid var(--cobalt); }
 
 @media (max-width: 900px) {
   .hero-band { padding-block: 12px 14px; }

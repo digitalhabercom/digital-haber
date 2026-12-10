@@ -983,3 +983,13 @@ body:has(.home--panel) .nav { border-radius: 0; }
 /* Kayan yazı şeridi: logo çubuğuyla aynı lacivert */
 .ticker,
 :root:not([data-theme='dark']) .ticker { background: var(--brand-navy); border-bottom: 0; }
+
+/* Kategori çubuğu: logo çubuğuyla aynı lacivert, seçili kategoride turuncu çizgi */
+.nav,
+:root:not([data-theme='dark']) .nav { background: var(--brand-navy); border-top: 1px solid #334155; border-bottom: 0; }
+.nav a,
+:root:not([data-theme='dark']) .nav a { color: #cbd5e1; }
+.nav a:hover,
+:root:not([data-theme='dark']) .nav a:hover { color: #ffffff; }
+.nav a.active,
+:root:not([data-theme='dark']) .nav a.active { color: #ffffff; box-shadow: inset 0 -3px 0 var(--brand-dot); }

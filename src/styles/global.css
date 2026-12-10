@@ -924,3 +924,9 @@ body { overflow-x: clip; }
 .logo-mark svg { stroke: #0f172a; }
 .logo-mark svg circle { fill: #0f172a; }
 .footer .logo-text b { color: var(--brand-sky); }
+
+/* Son Haberler etiketi: sarı */
+.ticker-label,
+:root:not([data-theme='dark']) .ticker-label { background: #fbbf24; color: #1c1300; }
+.ticker-label::before,
+:root:not([data-theme='dark']) .ticker-label::before { background: #e11d48; }

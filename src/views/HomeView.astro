@@ -56,8 +56,9 @@ const jsonLd = {
     all.length === 0 ? (
       <p class="empty">{t.empty}</p>
     ) : (
-      <div class="home">
-        <Slider items={slides} />
+      <div class="home home--panel">
+        <div class="panel">
+        <Slider items={slides} pool={all.slice(0, 24)} />
         <AdSlot pos="manset-alti" />
 
         <div class="cols">
@@ -75,6 +76,7 @@ const jsonLd = {
             <AdSlot pos="yan-ust" />
             <MostRead items={popular} />
           </aside>
+        </div>
         </div>
 
         <AdSlot pos="anasayfa-orta" />

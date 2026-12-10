@@ -993,3 +993,13 @@ body:has(.home--panel) .nav { border-radius: 0; }
 :root:not([data-theme='dark']) .nav a:hover { color: #ffffff; }
 .nav a.active,
 :root:not([data-theme='dark']) .nav a.active { color: #ffffff; box-shadow: inset 0 -3px 0 var(--brand-dot); }
+
+/* Kategori linkleri: üzerine gelince kare şeklinde arka plan rengi */
+.nav a,
+:root:not([data-theme='dark']) .nav a { transition: background-color .15s ease, color .15s ease; }
+.nav a:hover,
+:root:not([data-theme='dark']) .nav a:hover { background: #334155; color: #ffffff; }
+.nav a.active,
+:root:not([data-theme='dark']) .nav a.active { background: rgb(255 255 255 / 0.06); }
+.nav a.active:hover,
+:root:not([data-theme='dark']) .nav a.active:hover { background: #334155; }

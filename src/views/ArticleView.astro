@@ -97,6 +97,7 @@ const jsonLd = [
     <a href={r.home}>{t.homeCrumb}</a> / <a href={catUrl(c.slug, lang)}>{c.name}</a>
   </nav>
 
+  <div class="panel panel--article">
   <div class="article-wrap">
 
     <div class="article-col">
@@ -200,8 +201,9 @@ const jsonLd = [
       <div class="stick"><AdSlot pos="yan-alt" /></div>
     </aside>
   </div>
+  </div>
 
-  <section class="sec" aria-labelledby="ilgi">
+  <section class="sec panel panel--picks" aria-labelledby="ilgi">
     <div class="sec-head"><h2 id="ilgi">{t.related}</h2></div>
     <div class="grid4">
       {related.map((h) => <NewsCard item={h} excerpt={false} />)}

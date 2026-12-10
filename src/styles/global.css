@@ -1003,3 +1003,10 @@ body:has(.home--panel) .nav { border-radius: 0; }
 :root:not([data-theme='dark']) .nav a.active { background: rgb(255 255 255 / 0.06); }
 .nav a.active:hover,
 :root:not([data-theme='dark']) .nav a.active:hover { background: #334155; }
+
+/* Sayfa numaraları ve "En çok okunanlar" sıra numaraları: gök mavisi */
+.pg--on { background: #38bdf8; border-color: #38bdf8; color: #0f172a; }
+a.pg:hover { border-color: #38bdf8; color: #0284c7; }
+.mostread li::before { color: #0284c7; }
+[data-theme='dark'] .mostread li::before { color: #38bdf8; }
+[data-theme='dark'] a.pg:hover { color: #38bdf8; }

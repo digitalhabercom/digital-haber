@@ -4,13 +4,14 @@ import { langOf, T } from '../lib/i18n';
 
 interface Props {
   items: Haber[];
+  title?: string;
 }
-const { items } = Astro.props;
+const { items, title } = Astro.props;
 const lang = langOf(Astro.url);
 ---
 
 <section aria-labelledby="mostread-title">
-  <div class="sec-head"><h2 id="mostread-title">{T[lang].mostRead}</h2></div>
+  <div class="sec-head"><h2 id="mostread-title">{title ?? T[lang].mostRead}</h2></div>
   <ol class="mostread">
     {
       items.map((h) => (

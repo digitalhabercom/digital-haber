@@ -1033,3 +1033,11 @@ a.pg:hover { border-color: #38bdf8; color: #0284c7; }
 
 /* Roboto için harf aralığı */
 h1, h2, h3, h4, .article-title, .hero-copy h2, .logo { letter-spacing: -0.01em !important; }
+
+/* En Çok Okunanlar: üzerine gelince "Ara" butonunun mavisi */
+.mostread a:hover { color: var(--brand-blue); }
+
+/* Son Haberler: her haber ayrı kutu */
+.newslist.newslist--home { gap: 12px; }
+.newslist.newslist--home > .story-row.story-row--big { padding: 10px; background: #eaf0f7; border: 1px solid #d8e1ec; border-radius: 8px; }
+:root[data-theme='dark'] .newslist.newslist--home > .story-row.story-row--big { background: #20242d; border-color: #2f3440; }

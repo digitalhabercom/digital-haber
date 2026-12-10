@@ -154,7 +154,7 @@ export async function counterpart(entry: Haber, lang: Lang): Promise<string | un
 export function homeSets(all: Haber[]) {
   const slides = [...all.filter((h) => h.data.featured), ...all.filter((h) => !h.data.featured)].slice(0, 5);
   const slideIds = new Set(slides.map((x) => x.id));
-  const feed = all.filter((h) => !slideIds.has(h.id)).slice(0, 18);
+  const feed = all.filter((h) => !slideIds.has(h.id)).slice(0, 24); // 3 sütun x 8 sıra: sağdaki "En Çok Okunanlar" ile aynı hizada biter
   // En az 6 haber göster; yetmezse manşetten tamamla
   for (const h of all) { if (feed.length >= 6) break; if (!feed.includes(h)) feed.push(h); }
   return { slides, feed };

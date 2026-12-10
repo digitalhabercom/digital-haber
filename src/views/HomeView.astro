@@ -21,7 +21,7 @@ const { slides, feed } = homeSets(all);
 const slideIds = new Set(slides.map((x) => x.id));
 const feedIds = new Set(feed.map((h) => h.id));
 
-const popular = getPopular(all, 10);
+const popular = getPopular(all, 11);
 const PAGE_SIZE = 10;
 const olderCount = all.filter((h) => !slideIds.has(h.id) && !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);

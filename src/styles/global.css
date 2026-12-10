@@ -954,14 +954,17 @@ body { overflow-x: clip; }
 .mk-c.up { color: #4ade80; }
 .mk-c.dn { color: #f87171; }
 
-/* Üst bölüm renkleri (ekran görüntüsüne göre): koyu kayan yazı, açık mavi döviz şeridi, lacivert logo alanı, koyu menü */
-:root:not([data-theme='dark']) .ticker { background: #0f172a; border-bottom: 0; }
-:root:not([data-theme='dark']) .mk { background: #e0f2fe; border-bottom: 1px solid #bae6fd; color: #0c2a40; }
-:root:not([data-theme='dark']) .mk-l { color: #3b6a8c; }
+/* Üst bölüm: açık gri tek blok (kayan yazı + döviz), koyu logo çubuğu ve koyu menü */
+:root:not([data-theme='dark']) .ticker { background: #f1f5f9; color: #1e293b; border-bottom: 0; }
+:root:not([data-theme='dark']) .ticker-grp a { color: #1e293b; }
+:root:not([data-theme='dark']) .ticker-grp a:hover { color: #0f172a; }
+:root:not([data-theme='dark']) .ticker-grp a::before { background: #38bdf8; }
+:root:not([data-theme='dark']) .mk { background: #f8fafc; border-bottom: 0; color: #1e293b; }
+:root:not([data-theme='dark']) .mk-l { color: #64748b; }
 :root:not([data-theme='dark']) .mk-i b,
-:root:not([data-theme='dark']) .mk-t .mk-l { color: #0c2a40; }
-:root:not([data-theme='dark']) .mk-t { border-right-color: #bae6fd; }
-:root:not([data-theme='dark']) .mk-src { color: #3b6a8c; }
+:root:not([data-theme='dark']) .mk-t .mk-l { color: #1e293b; }
+:root:not([data-theme='dark']) .mk-t { border-right-color: #e2e8f0; }
+:root:not([data-theme='dark']) .mk-src { color: #64748b; }
 :root:not([data-theme='dark']) .mk-c.up { color: #047857; }
 :root:not([data-theme='dark']) .mk-c.dn { color: #b91c1c; }
 :root:not([data-theme='dark']) .nav { background: #0f172a; border-bottom: 0; }

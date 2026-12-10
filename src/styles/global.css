@@ -1138,23 +1138,36 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 :root[data-theme='dark'] .panel .page-head { background: #1d2129; border-color: #2a2f3a; border-left-color: #38bdf8; }
 @media (max-width: 560px) { .panel .page-head { padding: 7px 12px; border-left-width: 3px; } }
 
-/* ---------- Logo: yuvarlak degrade işaret + turuncu sinyal noktası ---------- */
-:root:root:root .logo { gap: 11px; }
+/* ---------- Logo: düz mavi daire, beyaz yayın dalgaları, turuncu nokta ----------
+   Normalde: dalgalar sırayla yanıp söner. Üzerine gelince: daireden dışa halka yayılır. */
+:root:root:root .logo { gap: 4px; }
 :root:root:root .logo .logo-mark {
-  width: 42px; height: 42px; border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #7dd3fc 0%, #0ea5e9 45%, #0369a1 100%);
-  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.22), 0 6px 16px rgb(2 132 199 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative; display: block; flex: none; overflow: visible;
+  width: 50px; height: 50px; border-radius: 0; background: none; box-shadow: none;
 }
 :root:root:root .logo .logo-mark::after { display: none; }
-:root:root:root .logo .logo-mark svg { stroke: #fff; filter: drop-shadow(0 1px 1px rgb(3 60 100 / 0.35)); }
-:root:root:root .logo .logo-mark svg circle { fill: #f97316; stroke: #fff; stroke-width: 1.6; }
-:root:root:root .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 0 0 4px rgb(56 189 248 / 0.3), 0 8px 20px rgb(2 132 199 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45); }
+:root:root:root .logo .logo-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: none; }
+.logo-mark svg * { transform-box: fill-box; transform-origin: center; }
+:root:root:root .logo .logo-mark svg .bg { fill: #1b8fd9; }
+:root:root:root .logo .logo-mark svg .ring { fill: none; stroke: #3db4f2; stroke-width: 1.6; opacity: 0; }
+:root:root:root .logo .logo-mark svg .arc { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+:root:root:root .logo .logo-mark svg .dot { fill: #f97316; stroke: none; }
 :root:root:root .logo .logo-text { font-weight: 800; letter-spacing: -0.045em; color: #fff; }
-:root:root:root .logo .logo-text b {
-  background: linear-gradient(90deg, #7dd3fc, #38bdf8 60%, #0ea5e9);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-@media (max-width: 720px) { :root:root:root .logo .logo-mark { width: 36px; height: 36px; } :root:root:root .logo .logo-mark svg { width: 21px; height: 21px; } }
-@media (prefers-reduced-motion: reduce) { :root:root:root .logo .logo-mark { transition: none; } :root:root:root .logo:hover .logo-mark { transform: none; } }
+:root:root:root .logo .logo-text b { color: #3db4f2; background: none; -webkit-text-fill-color: currentColor; }
+
+@keyframes dh-sig { 0%, 100% { opacity: 0.22; } 30%, 65% { opacity: 1; } }
+@keyframes dh-pul { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+@keyframes dh-rip { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.55); opacity: 0; } }
+
+/* Varsayılan: sinyal dalgası */
+.logo .logo-mark svg .a1 { animation: dh-sig 2s infinite; }
+.logo .logo-mark svg .a2 { animation: dh-sig 2s 0.3s infinite; }
+.logo .logo-mark svg .dot { animation: dh-pul 2s infinite; }
+/* Üzerine gelince: yayılan halka */
+.logo:hover .logo-mark svg .arc { animation: none; opacity: 1; }
+.logo:hover .logo-mark svg .ring { animation: dh-rip 2.2s ease-out infinite; }
+.logo:hover .logo-mark svg .ring.r2 { animation-delay: 1.1s; }
+.logo:hover .logo-mark svg .dot { animation: dh-pul 2.2s infinite; }
+
+@media (max-width: 720px) { :root:root:root .logo .logo-mark { width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .logo .logo-mark svg * { animation: none !important; } .logo .logo-mark svg .arc { opacity: 1; } }

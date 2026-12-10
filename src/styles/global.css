@@ -925,8 +925,31 @@ body { overflow-x: clip; }
 .logo-mark svg circle { fill: #0f172a; }
 .footer .logo-text b { color: var(--brand-sky); }
 
-/* Son Haberler etiketi: sarı */
+/* Son Haberler etiketi: gök mavisi (Ara düğmesiyle aynı) */
 .ticker-label,
-:root:not([data-theme='dark']) .ticker-label { background: #fbbf24; color: #1c1300; }
+:root:not([data-theme='dark']) .ticker-label { background: #38bdf8; color: #0f172a; }
 .ticker-label::before,
 :root:not([data-theme='dark']) .ticker-label::before { background: #e11d48; }
+
+/* Üst şeritler: hepsi koyu (kayan yazı + döviz) */
+.ticker,
+:root:not([data-theme='dark']) .ticker { background: #0f172a; color: #e2e8f0; border-bottom: 1px solid #26344d; }
+.ticker-grp a,
+:root:not([data-theme='dark']) .ticker-grp a { color: #e2e8f0; }
+.ticker-grp a::before,
+:root:not([data-theme='dark']) .ticker-grp a::before { background: #38bdf8; }
+.ticker-grp a:hover,
+:root:not([data-theme='dark']) .ticker-grp a:hover { color: #fff; }
+.mk,
+:root:not([data-theme='dark']) .mk { background: #162033; border-bottom: 1px solid #26344d; color: #f1f5f9; }
+.mk-l,
+:root:not([data-theme='dark']) .mk-l { color: #94a3b8; }
+.mk-i b,
+:root:not([data-theme='dark']) .mk-i b { color: #f1f5f9; }
+.mk-t,
+:root:not([data-theme='dark']) .mk-t { border-right-color: #26344d; }
+.mk-t .mk-l,
+:root:not([data-theme='dark']) .mk-t .mk-l { color: #f1f5f9; }
+.mk-src { color: #94a3b8; }
+.mk-c.up { color: #4ade80; }
+.mk-c.dn { color: #f87171; }

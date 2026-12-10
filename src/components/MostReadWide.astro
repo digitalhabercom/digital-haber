@@ -1,0 +1,40 @@
+---
+import { catOf, fmtShort, haberUrl, img, readMins, type Haber } from '../lib/news';
+import { langOf, T } from '../lib/i18n';
+
+interface Props {
+  items: Haber[];
+}
+const { items } = Astro.props;
+const lang = langOf(Astro.url);
+const t = T[lang];
+---
+
+{
+  items.length > 0 && (
+    <section class="mrw" aria-labelledby="mrw-title">
+      <div class="sec-head"><h2 id="mrw-title">{t.mostRead}</h2></div>
+      <ol class="mrw-grid">
+        {items.map((h, i) => {
+          const c = catOf(h.data.category, lang);
+          return (
+            <li>
+              <a class="mrw-card" href={haberUrl(h.id, lang)} style={`--c:${c.color}`}>
+                <div class="mrw-img">
+                  <img src={img(h.data.image, 480)} alt={h.data.imageAlt ?? h.data.title} width="480" height="300" loading="lazy" decoding="async" />
+                  <span class="mrw-rank" aria-hidden="true">{i + 1}</span>
+                </div>
+                <span class="cat">{c.name}</span>
+                <h3>{h.data.title}</h3>
+                <div class="meta">
+                  <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
+                  <span>{readMins(h.body)} {t.readMin}</span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )
+}

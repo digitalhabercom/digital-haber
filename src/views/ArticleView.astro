@@ -5,6 +5,7 @@ import ShareBar from '../components/ShareBar.astro';
 import ShareModal from '../components/ShareModal.astro';
 import NewsCard from '../components/NewsCard.astro';
 import MostRead from '../components/MostRead.astro';
+import MostReadWide from '../components/MostReadWide.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
@@ -33,6 +34,7 @@ const sameCat = all.filter((h) => h.id !== entry.id && h.data.category === d.cat
 const others = all.filter((h) => h.id !== entry.id && h.data.category !== d.category);
 const related = [...sameCat, ...others].slice(0, 4);
 const popular = getPopular(all, 10, entry.id);
+const popularWide = popular.slice(0, 6);
 const queue = queueFor(all, entry, 12, lang);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
@@ -201,6 +203,10 @@ const jsonLd = [
       <div class="stick"><AdSlot pos="yan-alt" /></div>
     </aside>
   </div>
+  </div>
+
+  <div class="panel panel--mostread">
+    <MostReadWide items={popularWide} />
   </div>
 
   <section class="sec panel panel--picks" aria-labelledby="ilgi">

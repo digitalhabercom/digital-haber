@@ -968,3 +968,11 @@ body { overflow-x: clip; }
 :root:not([data-theme='dark']) .mk-c.up { color: #0f9d58; }
 :root:not([data-theme='dark']) .mk-c.dn { color: #d93025; }
 :root:not([data-theme='dark']) .nav { background: #0f172a; border-bottom: 0; }
+
+/* Üst bölüm sayfa içeriğiyle aynı genişlikte (1400px): şeritler tek kart gibi hizalanır */
+.ticker, .mk, .masthead, .nav { max-width: var(--wrap); margin-inline: auto; }
+.ticker-label { margin-left: calc(-1 * clamp(16px, 2vw, 28px)); padding-left: clamp(16px, 2vw, 28px); }
+@media (min-width: 1440px) {
+  .ticker { margin-top: 12px; border-radius: 14px 14px 0 0; overflow: hidden; }
+  .nav { border-radius: 0 0 14px 14px; }
+}

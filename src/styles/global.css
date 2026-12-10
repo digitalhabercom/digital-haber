@@ -979,3 +979,7 @@ body { overflow-x: clip; }
 /* Ana sayfa: menü ile manşet paneli birleşik tek blok */
 body:has(.home--panel) .nav { border-radius: 0; }
 .home--panel > .panel:first-child { margin-top: 0; border-top-width: 0; border-radius: 0 0 16px 16px; }
+
+/* Kayan yazı şeridi: logo çubuğuyla aynı lacivert */
+.ticker,
+:root:not([data-theme='dark']) .ticker { background: var(--brand-navy); border-bottom: 0; }

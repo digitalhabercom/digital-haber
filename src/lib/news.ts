@@ -101,7 +101,9 @@ export const tagSlug = (t: string) =>
     .replace(/ş/g, 's')
     .replace(/ü/g, 'u')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '');
 
 export const absUrl = (path: string, site: URL | string | undefined) =>
   path.startsWith('http') ? path : new URL(path, site).href;

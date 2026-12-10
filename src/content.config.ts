@@ -27,7 +27,11 @@ const schema = z.object({
   featured: z.boolean().default(false), // manşette göster
   popular: z.boolean().default(false), // en çok okunanlarda göster
   draft: z.boolean().default(false),
-  tags: z.array(z.string()).default([]),
+  // Tek kutuya virgülle yazılmış etiketleri otomatik ayırır, uzun/boş etiketleri eler (build'i düşürmesin)
+  tags: z.preprocess(
+    (v) => (Array.isArray(v) ? v : []).flatMap((x) => String(x).split(',')).map((x) => x.trim()).filter((x) => x && x.length <= 60),
+    z.array(z.string()),
+  ).default([]),
   dil: z.enum(['tr', 'en']).default('tr'), // haberin dili: tr = Türkçe site, en = İngilizce site (/en/)
   translationOf: z.string().optional(), // İngilizce haberde: Türkçe haberin kodu (dil bağlantısı için)
 });

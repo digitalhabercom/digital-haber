@@ -105,7 +105,6 @@ const jsonLd = [
             <a class="chip" href={catUrl(c.slug, lang)}>{c.name}</a>
             {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
             <h1 class="article-title">{d.title}</h1>
-            <p class="lead">{d.description}</p>
             <div class="byline">
               <span>{t.byAuthor}: {author ? <a href={authorUrl(author.slug, lang)}><strong>{d.author}</strong></a> : <strong>{d.author}</strong>}</span>
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>

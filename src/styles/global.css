@@ -1139,7 +1139,7 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 @media (max-width: 560px) { .panel .page-head { padding: 7px 12px; border-left-width: 3px; } }
 
 /* ---------- Logo: düz mavi daire, beyaz yayın dalgaları, turuncu nokta ----------
-   Normalde: dalgalar sırayla yanıp söner. Üzerine gelince: daireden dışa halka yayılır. */
+   Seçenek 2 (Yayılan halka): daireden dışa doğru yayın dalgası çıkar. */
 :root:root:root .logo { gap: 4px; }
 :root:root:root .logo .logo-mark {
   position: relative; display: block; flex: none; overflow: visible;
@@ -1159,15 +1159,11 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 @keyframes dh-pul { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
 @keyframes dh-rip { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.55); opacity: 0; } }
 
-/* Varsayılan: sinyal dalgası */
-.logo .logo-mark svg .a1 { animation: dh-sig 2s infinite; }
-.logo .logo-mark svg .a2 { animation: dh-sig 2s 0.3s infinite; }
-.logo .logo-mark svg .dot { animation: dh-pul 2s infinite; }
-/* Üzerine gelince: yayılan halka */
-.logo:hover .logo-mark svg .arc { animation: none; opacity: 1; }
-.logo:hover .logo-mark svg .ring { animation: dh-rip 2.2s ease-out infinite; }
-.logo:hover .logo-mark svg .ring.r2 { animation-delay: 1.1s; }
-.logo:hover .logo-mark svg .dot { animation: dh-pul 2.2s infinite; }
+/* Yayılan halka: dalgalar sabit, daireden dışa doğru iki halka sürekli yayılır, nokta atar */
+.logo .logo-mark svg .arc { opacity: 1; }
+.logo .logo-mark svg .ring { animation: dh-rip 2.2s ease-out infinite; }
+.logo .logo-mark svg .ring.r2 { animation-delay: 1.1s; }
+.logo .logo-mark svg .dot { animation: dh-pul 2.2s infinite; }
 
 @media (max-width: 720px) { :root:root:root .logo .logo-mark { width: 42px; height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .logo .logo-mark svg * { animation: none !important; } .logo .logo-mark svg .arc { opacity: 1; } }

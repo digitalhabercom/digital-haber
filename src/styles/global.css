@@ -1123,3 +1123,17 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
   text-wrap: wrap;
 }
 .grid4 > .story .meta { margin-top: auto; }
+
+/* ---------- Sayfa başlığı: çerçeveli şerit (Haberler, kategori, arama, etiket) ---------- */
+.panel .page-head {
+  padding: 18px 24px;
+  margin: 0 0 18px;
+  background: #eaf0f7;
+  border: 1px solid #d3dce8;
+  border-left: 6px solid #0369a1;
+  border-radius: 10px;
+}
+.panel .page-head h1 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.025em; }
+.panel .page-head p { margin: 6px 0 0; font-size: 0.95rem; max-width: none; }
+:root[data-theme='dark'] .panel .page-head { background: #20242d; border-color: #2f3440; border-left-color: #38bdf8; }
+@media (max-width: 560px) { .panel .page-head { padding: 14px 16px; border-left-width: 5px; } }

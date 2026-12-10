@@ -30,7 +30,9 @@ const alternates = counter ? { [lang === 'tr' ? 'en' : 'tr']: counter } : undefi
 const all = await getNews(lang);
 const sameCat = all.filter((h) => h.id !== entry.id && h.data.category === d.category);
 const others = all.filter((h) => h.id !== entry.id && h.data.category !== d.category);
-const related = [...sameCat, ...others].slice(0, 4);
+const pool = [...sameCat, ...others];
+const similar = pool.slice(0, 4); // resmin yanındaki 2x2 benzer haberler
+const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
@@ -118,10 +120,30 @@ const jsonLd = [
             <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
           </header>
 
-          <figure class="figure">
-            <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
-            {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
-          </figure>
+          <div class="media-row">
+            <figure class="figure">
+              <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
+              {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
+            </figure>
+            {
+              similar.length > 0 && (
+                <div class="sim-grid" aria-label={t.related}>
+                  {similar.map((h) => {
+                    const hc = catOf(h.data.category, lang);
+                    return (
+                      <a class="sim" href={haberUrl(h.id, lang)} style={`--c:${hc.color}`}>
+                        <img src={img(h.data.image, 480)} alt="" width="480" height="300" loading="lazy" decoding="async" />
+                        <span class="sim-body">
+                          <span class="sim-cat">{hc.name}</span>
+                          <span class="sim-title">{h.data.title}</span>
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              )
+            }
+          </div>
 
           {
             d.summary.length > 0 && (
@@ -192,19 +214,19 @@ const jsonLd = [
       </div>
     </div>
 
-    <aside class="side" aria-label={t.sideAria}>
-      <AdSlot pos="yan-ust" />
-      <div class="stick"><AdSlot pos="yan-alt" /></div>
-    </aside>
   </div>
   </div>
 
-  <section class="sec panel panel--picks" aria-labelledby="ilgi">
-    <div class="sec-head"><h2 id="ilgi">{t.related}</h2></div>
-    <div class="grid4">
-      {related.map((h) => <NewsCard item={h} excerpt={false} />)}
-    </div>
-  </section>
+  {
+    related.length > 0 && (
+      <section class="sec panel panel--picks" aria-labelledby="ilgi">
+        <div class="sec-head"><h2 id="ilgi">{t.related}</h2></div>
+        <div class="grid4">
+          {related.map((h) => <NewsCard item={h} excerpt={false} />)}
+        </div>
+      </section>
+    )
+  }
 
   <ShareModal />
 </Base>

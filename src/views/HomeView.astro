@@ -74,20 +74,20 @@ const jsonLd = {
             {lang === 'tr' && totalPages > 1 && <Pager current={1} total={totalPages} />}
           </section>
 
-          <aside class="side" style="margin-top:56px" aria-label={t.sideAria}>
+          <aside class="side" style="margin-top:16px" aria-label={t.sideAria}>
             <AdSlot pos="yan-ust" />
             <MostRead items={popular} />
           </aside>
+        </div>
+
+        <div class="picks-in">
+          <RandomPicks items={picks} excludeIds={[...used]} count={12} />
         </div>
         </div>
 
         <AdSlot pos="anasayfa-orta" />
 
         <Newsletter />
-
-        <div class="panel panel--picks">
-          <RandomPicks items={picks} excludeIds={[...used]} count={12} />
-        </div>
       </div>
     )
   }

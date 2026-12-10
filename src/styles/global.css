@@ -1034,8 +1034,9 @@ a.pg:hover { border-color: #38bdf8; color: #0284c7; }
 /* Roboto için harf aralığı */
 h1, h2, h3, h4, .article-title, .hero-copy h2, .logo { letter-spacing: -0.01em !important; }
 
-/* En Çok Okunanlar: üzerine gelince "Ara" butonunun mavisi */
-.mostread a:hover { color: var(--brand-blue); }
+/* En Çok Okunanlar: üzerine gelince okyanus mavisi */
+.mostread a:hover { color: #0369a1; }
+:root[data-theme='dark'] .mostread a:hover { color: #38bdf8; }
 
 /* Son Haberler: her haber ayrı kutu */
 .newslist.newslist--home { gap: 12px; }

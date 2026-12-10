@@ -1042,3 +1042,56 @@ h1, h2, h3, h4, .article-title, .hero-copy h2, .logo { letter-spacing: -0.01em !
 .newslist.newslist--home { gap: 12px; }
 .newslist.newslist--home > .story-row.story-row--big { padding: 10px; background: #eaf0f7; border: 1px solid #d8e1ec; border-radius: 8px; }
 :root[data-theme='dark'] .newslist.newslist--home > .story-row.story-row--big { background: #20242d; border-color: #2f3440; }
+
+/* ---------- v35: tek mavi ton (#0369a1) ---------- */
+/* "Son Dakika" etiketi, sayfa numaraları, En Çok Okunanlar numaraları ve haber bağlantılarının üzerine gelince */
+.ticker-label,
+:root:not([data-theme='dark']) .ticker-label { background: #0369a1; color: #ffffff; }
+.ticker-label::before,
+:root:not([data-theme='dark']) .ticker-label::before { background: #ffffff; }
+
+.pg--on { background: #0369a1; border-color: #0369a1; color: #ffffff; }
+a.pg:hover { border-color: #0369a1; color: #0369a1; }
+[data-theme='dark'] a.pg:hover { border-color: #38bdf8; color: #38bdf8; }
+
+.mostread li::before { color: #0369a1; }
+[data-theme='dark'] .mostread li::before { color: #38bdf8; }
+.mrw-rank { background: #0369a1; }
+
+.newslist--home > .story-row:hover h3,
+.newslist--cat > .story-row:hover h3 { color: #0369a1; text-decoration-color: color-mix(in srgb, #0369a1 60%, transparent); }
+:root[data-theme='dark'] .newslist--home > .story-row:hover h3,
+:root[data-theme='dark'] .newslist--cat > .story-row:hover h3 { color: #38bdf8; text-decoration-color: color-mix(in srgb, #38bdf8 60%, transparent); }
+
+/* ---------- v35: Kategori sayfası haberleri: ikişerli, çerçeveli kartlar (ana sayfa "Son Haberler" ile aynı) ---------- */
+.newslist.newslist--cat { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.newslist.newslist--cat > .story-row.story-row--big { grid-template-columns: 132px 1fr; gap: 14px; align-items: start; padding: 10px; background: #eaf0f7; border: 1px solid #d8e1ec; border-radius: 8px; }
+.newslist.newslist--cat > .story-row--big:first-child { padding-top: 10px; }
+.newslist--cat > .story-row--big .story-img { aspect-ratio: 4 / 3; }
+.newslist--cat > .story-row--big h3 { font-size: 1rem; line-height: 1.28; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.newslist--cat > .story-row--big p,
+.newslist--cat > .story-row--big .cat,
+.newslist--cat > .story-row--big .rt { display: none; }
+:root[data-theme='dark'] .newslist.newslist--cat > .story-row.story-row--big { background: #20242d; border-color: #2f3440; }
+@media (max-width: 720px) {
+  .newslist.newslist--cat { grid-template-columns: 1fr; }
+  .newslist.newslist--cat > .story-row.story-row--big { grid-template-columns: 104px 1fr; gap: 12px; }
+}
+
+/* ---------- v36 ---------- */
+/* Kategori sayfası: sayfa zemini ile ortadaki içerik paneli farklı renkte */
+.panel--cat { padding-top: 14px; }
+.panel--cat .page-head { padding-block: 6px 0; }
+.panel--cat > .cols { margin-top: 22px; }
+
+/* Ara düğmesi: aynı mavi */
+.hs-btn,
+.masthead .hs-btn { background: #0369a1; color: #ffffff; }
+.hs-btn:hover,
+.masthead .hs-btn:hover { background: #075985; }
+
+/* "İlginizi çekebilir": her haber çerçeveli kart */
+.grid4 { gap: 16px; }
+.grid4 > .story { gap: 10px; padding: 10px; background: #eaf0f7; border: 1px solid #d8e1ec; border-radius: 8px; }
+:root[data-theme='dark'] .grid4 > .story { background: #20242d; border-color: #2f3440; }
+@media (max-width: 560px) { .grid4 { gap: 12px; } .grid4 > .story { padding: 8px; } }

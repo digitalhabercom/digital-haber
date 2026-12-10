@@ -1095,3 +1095,16 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .grid4 > .story { gap: 10px; padding: 10px; background: #eaf0f7; border: 1px solid #d8e1ec; border-radius: 8px; }
 :root[data-theme='dark'] .grid4 > .story { background: #20242d; border-color: #2f3440; }
 @media (max-width: 560px) { .grid4 { gap: 12px; } .grid4 > .story { padding: 8px; } }
+
+/* ---------- v37 ---------- */
+/* Tüm çerçeveli kartlar (Son Haberler, kategori haberleri, İlginizi çekebilir): daha açık, panelden hafifçe ayrılan ton */
+.newslist.newslist--home > .story-row.story-row--big,
+.newslist.newslist--cat > .story-row.story-row--big,
+.grid4 > .story { background: #f0f4f9; border-color: #d3dce8; }
+
+/* İlginizi çekebilir: kart içeriği kadar yüksek olsun, alttaki boşluk kalmasın */
+.grid4 { align-items: start; }
+
+/* Arama sayfası: arama düğmesi aynı mavi */
+.search-box .btn { background: #0369a1; border-color: #0369a1; color: #ffffff; }
+.search-box .btn:hover { background: #075985; border-color: #075985; }

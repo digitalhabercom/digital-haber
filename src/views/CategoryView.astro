@@ -48,9 +48,8 @@ const jsonLd = {
 
   <div class="cols">
     <section aria-label={cat.name}>
-      {items[0] && <div class="cat-lead"><NewsCard item={items[0]} variant="lead" /></div>}
       <div class="newslist newslist--cat">
-        {items.slice(1).map((h) => <NewsCard item={h} variant="row-big" />)}
+        {items.map((h) => <NewsCard item={h} variant="row-big" />)}
       </div>
     </section>
     <aside class="side" aria-label={t.sideAria}>

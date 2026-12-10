@@ -10,8 +10,9 @@
   --signal: #22d3ee;
   --hot: #0e7490;
   --night: #21232e;
-  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-read: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Plus Jakarta Sans', var(--font-ui);
+  --font-read: var(--font-ui);
   --radius: 8px;
   --wrap: 1400px;
   color-scheme: light;
@@ -1030,3 +1031,12 @@ a.pg:hover { border-color: #38bdf8; color: #0284c7; }
   .media-row { grid-template-columns: 1fr; }
   .sim-grid { grid-template-rows: none; grid-auto-rows: 150px; }
 }
+
+/* Yazı tipi: başlıklar Plus Jakarta Sans, metinler Inter */
+h1, h2, h3, h4,
+.article-body h2, .article-body h3, .prose h2,
+.logo, .rail-title, .sim-title, .mt b, .nf-num { font-family: var(--font-head); }
+.lead { font-size: clamp(1.075rem, 1.8vw, 1.2rem); line-height: 1.6; }
+.article-body { font-size: clamp(1.0625rem, 1.5vw, 1.125rem); line-height: 1.75; }
+.article-body h2 { font-size: 1.5rem; }
+.article-body h3 { font-size: 1.22rem; }

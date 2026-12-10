@@ -23,14 +23,15 @@ const desc =
 ---
 
 <Base title={title} description={desc} alternates={page.custom ? { tr: `/sayfa/${page.currentPage}/` } : { tr: '/haberler/', en: '/en/latest/' }}>
+  <div class="panel panel--cat">
   <div class="page-head">
     <h1>{page.custom ? `Haberler, sayfa ${page.currentPage}` : t.allNews}</h1>
     <p>{page.total} {t.nNews}, {t.sortedNote}</p>
   </div>
 
-  <div class="cols" style="margin-top:28px">
+  <div class="cols">
     <section aria-label={t.newsList}>
-      <div class="newslist">
+      <div class="newslist newslist--cat">
         {page.data.map((h: any) => <NewsCard item={h} variant="row-big" />)}
       </div>
       {page.custom ? (
@@ -47,5 +48,6 @@ const desc =
       <MostRead items={popular} />
       <div class="stick"><AdSlot pos="yan-alt" /></div>
     </aside>
+  </div>
   </div>
 </Base>

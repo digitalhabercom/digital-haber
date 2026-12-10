@@ -969,10 +969,13 @@ body { overflow-x: clip; }
 :root:not([data-theme='dark']) .mk-c.dn { color: #d93025; }
 :root:not([data-theme='dark']) .nav { background: #0f172a; border-bottom: 0; }
 
-/* Üst bölüm sayfa içeriğiyle aynı genişlikte (1400px): şeritler tek kart gibi hizalanır */
-.ticker, .mk, .masthead, .nav { max-width: var(--wrap); margin-inline: auto; }
-.ticker-label { margin-left: calc(-1 * clamp(16px, 2vw, 28px)); padding-left: clamp(16px, 2vw, 28px); }
-@media (min-width: 1440px) {
-  .ticker { margin-top: 12px; border-radius: 14px 14px 0 0; overflow: hidden; }
-  .nav { border-radius: 0 0 14px 14px; }
-}
+/* Üst bölüm, içerik paneliyle birebir aynı genişlikte ve hizada */
+:root { --gp: clamp(16px, 2vw, 28px); }
+.ticker, .mk, .masthead, .nav { width: min(calc(100% - 2 * var(--gp)), calc(var(--wrap) - 2 * var(--gp))); max-width: none; margin-inline: auto; }
+.ticker-label { margin-left: calc(-1 * var(--gp)); padding-left: var(--gp); }
+.ticker { margin-top: 12px; border-radius: 14px 14px 0 0; overflow: hidden; }
+.nav { border-radius: 0 0 14px 14px; }
+
+/* Ana sayfa: menü ile manşet paneli birleşik tek blok */
+body:has(.home--panel) .nav { border-radius: 0; }
+.home--panel > .panel:first-child { margin-top: 0; border-top-width: 0; border-radius: 0 0 16px 16px; }

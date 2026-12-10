@@ -359,7 +359,7 @@ dialog.share[open] { animation: pop 0.2s ease-out; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.93rem; }
 .footer a:hover { color: #fff; text-decoration: underline; }
 .footer .logo { color: #fff; margin-bottom: 12px; }
-.footer .logo-text b { color: #9fbcff; }
+.footer .logo-text b { color: #bae6fd; }
 .footer p { margin: 0; font-size: 0.93rem; line-height: 1.55; max-width: 28rem; }
 .footer-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid #2d3039; font-size: 0.85rem; color: #8b909b; }
 
@@ -516,11 +516,11 @@ font.goog-text-highlight, .goog-text-highlight { background: none !important; bo
 .masthead { background: var(--night); border-bottom: 0; }
 .masthead-in { padding-block: 12px; }
 .masthead .logo { color: #fff; }
-.masthead .logo-text b { color: #6ea1ff; }
+.masthead .logo-text b { color: #bae6fd; }
 .masthead .tool { color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); background: transparent; }
 .masthead .tool:hover { background: rgb(255 255 255 / 0.12); }
 .masthead .tool svg { stroke: #fff; }
-.nav { background: #1d4ed8; border-bottom: 0; }
+.nav { background: #0f172a; border-bottom: 0; }
 .nav a { color: rgb(255 255 255 / 0.78); }
 .nav a:hover { color: #fff; }
 .nav a.active { color: #fff; box-shadow: inset 0 -3px 0 var(--signal); }
@@ -891,7 +891,7 @@ body { overflow-x: clip; }
 .mrw-img { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--line); }
 .mrw-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
 .mrw-card:hover .mrw-img img { transform: scale(1.03); }
-.mrw-rank { position: absolute; left: 8px; bottom: 8px; min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 8px; background: #0b1f4d; color: #fff; font-weight: 800; font-size: 1rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+.mrw-rank { position: absolute; left: 8px; bottom: 8px; min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center; border-radius: 8px; background: #1e293b; color: #fff; font-weight: 800; font-size: 1rem; line-height: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
 .mrw-card h3 { margin: 0; font-size: 0.95rem; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mrw-card:hover h3 { color: var(--cobalt); }
 .mrw-card .meta { margin-top: auto; }
@@ -900,7 +900,7 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .mrw-img img { transition: none; } .mrw-card:hover .mrw-img img { transform: none; } }
 
 /* ---------- Logo alanı: koyu lacivert, logo buna göre ---------- */
-:root { --brand-navy: #0b1f4d; --brand-blue: #3b82f6; --brand-sky: #8ab4ff; }
+:root { --brand-navy: #1e293b; --brand-blue: #38bdf8; --brand-sky: #bae6fd; --brand-dot: #f97316; }
 .masthead,
 :root:not([data-theme='dark']) .masthead { background: var(--brand-navy); border-bottom: 0; }
 .masthead .logo,
@@ -908,16 +908,19 @@ body { overflow-x: clip; }
 .masthead .logo-text b,
 :root:not([data-theme='dark']) .masthead .logo-text b { color: var(--brand-sky); }
 .masthead .logo-mark,
-:root:not([data-theme='dark']) .masthead .logo-mark { background: var(--brand-blue); color: #fff; }
+:root:not([data-theme='dark']) .masthead .logo-mark { background: var(--brand-blue); color: #0f172a; }
 .masthead .logo-mark::after,
-:root:not([data-theme='dark']) .masthead .logo-mark::after { background: #22d3ee; }
+:root:not([data-theme='dark']) .masthead .logo-mark::after { background: var(--brand-dot); }
 .masthead .tool,
 :root:not([data-theme='dark']) .masthead .tool { color: #fff; background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
 .masthead .tool:hover,
 :root:not([data-theme='dark']) .masthead .tool:hover { background: rgb(255 255 255 / 0.12); }
 .masthead .tool svg,
 :root:not([data-theme='dark']) .masthead .tool svg { stroke: #fff; }
-.masthead .hs-btn { background: var(--brand-blue); color: #fff; }
+.masthead .hs-btn { background: var(--brand-blue); color: #0f172a; }
 /* Alt bilgideki logo da aynı renklerde */
-.footer .logo-mark { background: var(--brand-blue); color: #fff; }
+.footer .logo-mark { background: var(--brand-blue); color: #0f172a; }
+.footer .logo-mark::after { background: var(--brand-dot); }
+.logo-mark svg { stroke: #0f172a; }
+.logo-mark svg circle { fill: #0f172a; }
 .footer .logo-text b { color: var(--brand-sky); }

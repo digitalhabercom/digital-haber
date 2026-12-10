@@ -1124,16 +1124,37 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 }
 .grid4 > .story .meta { margin-top: auto; }
 
-/* ---------- Sayfa başlığı: çerçeveli şerit (Haberler, kategori, arama, etiket) ---------- */
+/* ---------- Sayfa başlığı: küçük, açık renkli çerçeveli şerit (Haberler, kategori, arama, etiket) ---------- */
 .panel .page-head {
-  padding: 18px 24px;
-  margin: 0 0 18px;
-  background: #eaf0f7;
-  border: 1px solid #d3dce8;
-  border-left: 6px solid #0369a1;
-  border-radius: 10px;
+  padding: 8px 14px;
+  margin: 0 0 14px;
+  background: #f5f8fc;
+  border: 1px solid #e3eaf3;
+  border-left: 3px solid #38bdf8;
+  border-radius: 8px;
 }
-.panel .page-head h1 { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.025em; }
-.panel .page-head p { margin: 6px 0 0; font-size: 0.95rem; max-width: none; }
-:root[data-theme='dark'] .panel .page-head { background: #20242d; border-color: #2f3440; border-left-color: #38bdf8; }
-@media (max-width: 560px) { .panel .page-head { padding: 14px 16px; border-left-width: 5px; } }
+.panel .page-head h1 { margin: 0; font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.2; letter-spacing: -0.015em; }
+.panel .page-head p { margin: 2px 0 0; font-size: 0.8rem; line-height: 1.35; max-width: none; }
+:root[data-theme='dark'] .panel .page-head { background: #1d2129; border-color: #2a2f3a; border-left-color: #38bdf8; }
+@media (max-width: 560px) { .panel .page-head { padding: 7px 12px; border-left-width: 3px; } }
+
+/* ---------- Logo: yuvarlak degrade işaret + turuncu sinyal noktası ---------- */
+:root:root:root .logo { gap: 11px; }
+:root:root:root .logo .logo-mark {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #7dd3fc 0%, #0ea5e9 45%, #0369a1 100%);
+  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.22), 0 6px 16px rgb(2 132 199 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+:root:root:root .logo .logo-mark::after { display: none; }
+:root:root:root .logo .logo-mark svg { stroke: #fff; filter: drop-shadow(0 1px 1px rgb(3 60 100 / 0.35)); }
+:root:root:root .logo .logo-mark svg circle { fill: #f97316; stroke: #fff; stroke-width: 1.6; }
+:root:root:root .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); box-shadow: 0 0 0 4px rgb(56 189 248 / 0.3), 0 8px 20px rgb(2 132 199 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.45); }
+:root:root:root .logo .logo-text { font-weight: 800; letter-spacing: -0.045em; color: #fff; }
+:root:root:root .logo .logo-text b {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8 60%, #0ea5e9);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+@media (max-width: 720px) { :root:root:root .logo .logo-mark { width: 36px; height: 36px; } :root:root:root .logo .logo-mark svg { width: 21px; height: 21px; } }
+@media (prefers-reduced-motion: reduce) { :root:root:root .logo .logo-mark { transition: none; } :root:root:root .logo:hover .logo-mark { transform: none; } }

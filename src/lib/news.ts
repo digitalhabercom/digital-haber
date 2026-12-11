@@ -119,13 +119,17 @@ const locAuthor = (a: RawAuthor, lang: Lang): Author => ({
   slug: a.slug,
   name: a.name,
   role: (lang === 'en' ? a.role_en || a.role : a.role) || '',
-  bio: (lang === 'en' ? a.bio_en || a.bio : a.bio) || '',
+  bio: (a.bio || '').trim(), // Kısa tanıtım tek alan: Türkçe ve İngilizce sitede aynı görünür
   photo: a.photo || '',
 });
 export const authorsFor = (lang: Lang): Author[] => RAW_AUTHORS.map((a) => locAuthor(a, lang));
+const authKey = (n: string) =>
+  n.toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim().replace(/\s+edit[öo]r(ü)?$/, '');
 export const authorByName = (name: string | undefined, lang: Lang = 'tr'): Author | undefined => {
   if (!name) return undefined;
-  const a = RAW_AUTHORS.find((x) => x.name.toLowerCase() === name.toLowerCase());
+  const k = authKey(name);
+  // Ad birebir ya da sonundaki "Editör" kelimesi farkıyla eşleşir (ör. "digitalhaber Editör" = "DigitalHaber")
+  const a = RAW_AUTHORS.find((x) => authKey(x.name) === k);
   return a ? locAuthor(a, lang) : undefined;
 };
 export const authorUrl = (slug: string, lang: Lang = 'tr') => `${ROUTES[lang].author}${slug}/`;

@@ -204,8 +204,7 @@ collections:
               - { label: Kod (slug), name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Sadece küçük harf, rakam ve tire (örn: ali-yilmaz)"], hint: "Yazar sayfasının adresi: /yazar/ali-yilmaz/. Sonradan değiştirmeyin." }
               - { label: Görevi, name: role, widget: string, required: false, hint: "Örn: Teknoloji editörü" }
               - { label: "Görevi (İngilizce)", name: role_en, widget: string, required: false }
-              - { label: Kısa tanıtım, name: bio, widget: text, required: false, hint: "1-2 cümle: uzmanlık alanı ve deneyim." }
-              - { label: "Kısa tanıtım (İngilizce)", name: bio_en, widget: text, required: false }
+              - { label: Kısa tanıtım, name: bio, widget: text, required: false, hint: "1-2 cümle: uzmanlık alanı ve deneyim. Haberin altındaki yazar kutusunda görünür (Türkçe ve İngilizce sitede aynı)." }
               - { label: Fotoğraf, name: photo, widget: image, required: false }
 
       - name: site

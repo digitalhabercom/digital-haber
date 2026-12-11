@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { authorsFor, authorUrl, getNews } from '../lib/news';
+import { authorByName, authorsFor, authorUrl, getNews } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 import { SITE } from '../consts';
 
@@ -14,7 +14,7 @@ const other = lang === 'tr' ? 'en' : 'tr';
 const t = T[lang];
 const author = authorsFor(lang).find((a) => a.slug === slug)!;
 const all = await getNews(lang);
-const items = all.filter((h) => h.data.author?.toLowerCase() === author.name.toLowerCase());
+const items = all.filter((h) => authorByName(h.data.author, lang)?.slug === author.slug);
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',

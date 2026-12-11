@@ -5,7 +5,6 @@ import ShareBar from '../components/ShareBar.astro';
 import ShareModal from '../components/ShareModal.astro';
 import NewsCard from '../components/NewsCard.astro';
 import AdSlot from '../components/AdSlot.astro';
-import ads from '../data/reklam.json';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
 import {
@@ -36,13 +35,13 @@ const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebi
 const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
 
-// Sağ sütun: varsayılan "En çok okunanlar" sekmeli kutu. Panelde "Yan sütun alt" reklamına banner/kod girilirse kutunun yerine reklam görünür.
-const sideCfg = ((ads as any).alanlar?.['yan-alt'] ?? {}) as { banner?: string; link?: string; html?: string };
-const hasRealAd = Boolean((sideCfg.html && sideCfg.html.trim()) || (sideCfg.banner && sideCfg.link));
+// Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
 const tpLabels = lang === 'en'
-  ? { title: 'Most read', week: 'This week', month: 'This month', all: 'All time', latest: 'Latest', reads: 'views' }
-  : { title: 'En çok okunanlar', week: 'Haftanın', month: 'Ayın', all: 'Tüm zamanlar', latest: 'Son eklenen', reads: 'okunma' };
+  ? { latest: 'Latest', month: 'Top this month', reads: 'views' }
+  : { latest: 'Son eklenen', month: 'Ayın en çok okunanları', reads: 'okunma' };
 const tpLatest = all.filter((h) => h.id !== entry.id).slice(0, 5);
+// Sayaç verisi gelmezse (ya da henüz yoksa) panelde "En çok okunanlarda göster" işaretli haberler görünür
+const tpPopular = all.filter((h) => h.data.popular).slice(0, 5);
 const tpMap = Object.fromEntries(all.map((h) => [haberUrl(h.id, lang), [h.data.title, img(h.data.image, 160), fmtDate(h.data.date, lang)]]));
 
 const origin = Astro.site!.href.replace(/\/$/, '');
@@ -230,43 +229,32 @@ const jsonLd = [
     </div>
 
     <div class="article-side">
-      {
-        hasRealAd ? (
-          <div class="stick"><AdSlot pos="yan-alt" /></div>
-        ) : (
-          <div class="tp" data-tp data-lang={lang} data-reads={tpLabels.reads}>
-            <div class="tp-head">
-              <h2 class="side-title">{tpLabels.title}</h2>
-              <div class="tp-tabs" role="tablist">
-                <button class="tp-tab" role="tab" type="button" id="tp-t0" aria-controls="tp-p0" aria-selected="true" data-range="week">{tpLabels.week}</button>
-                <button class="tp-tab" role="tab" type="button" id="tp-t1" aria-controls="tp-p1" aria-selected="false" tabindex="-1" data-range="month">{tpLabels.month}</button>
-                <button class="tp-tab" role="tab" type="button" id="tp-t2" aria-controls="tp-p2" aria-selected="false" tabindex="-1" data-range="all">{tpLabels.all}</button>
-              </div>
-            </div>
-            <div class="tp-panel" role="tabpanel" id="tp-p0" aria-labelledby="tp-t0">
-              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
-            </div>
-            <div class="tp-panel" role="tabpanel" id="tp-p1" aria-labelledby="tp-t1" hidden>
-              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
-            </div>
-            <div class="tp-panel" role="tabpanel" id="tp-p2" aria-labelledby="tp-t2" hidden>
-              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
-            </div>
-            <div class="tp-panel tp-fb" id="tp-p3" hidden>
-              <h2 class="side-title">{tpLabels.latest}</h2>
-              {tpLatest.map((h) => (
-                <a class="tp-it" href={haberUrl(h.id, lang)}>
-                  <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
-                  <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
-                </a>
-              ))}
-            </div>
-            <script type="application/json" id="tp-map" set:html={JSON.stringify(tpMap).replace(/</g, '\\u003c')}></script>
-          </div>
-        )
-      }
+      <div class="tp" data-tp data-lang={lang} data-reads={tpLabels.reads}>
+        <div class="tp-tabs" role="tablist">
+          <button class="tp-tab" role="tab" type="button" id="tp-t0" aria-controls="tp-p0" aria-selected="true">{tpLabels.latest}</button>
+          <button class="tp-tab" role="tab" type="button" id="tp-t1" aria-controls="tp-p1" aria-selected="false" tabindex="-1" data-range="month" hidden={tpPopular.length === 0}>{tpLabels.month}</button>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="tp-p0" aria-labelledby="tp-t0">
+          {tpLatest.map((h) => (
+            <a class="tp-it" href={haberUrl(h.id, lang)}>
+              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
+              <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
+            </a>
+          ))}
+        </div>
+        <div class="tp-panel" role="tabpanel" id="tp-p1" aria-labelledby="tp-t1" hidden>
+          <p class="tp-cap" data-cap></p>
+          {tpPopular.map((h, k) => (
+            <a class="tp-it" href={haberUrl(h.id, lang)}>
+              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /><span class="tp-n">{k + 1}</span></span>
+              <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
+            </a>
+          ))}
+        </div>
+        <script type="application/json" id="tp-map" set:html={JSON.stringify(tpMap).replace(/</g, '\\u003c')}></script>
+      </div>
+      <div class="side-ad"><AdSlot pos="yan-alt" /></div>
     </div>
-
 
   </div>
   </div>
@@ -544,7 +532,7 @@ const jsonLd = [
 </script>
 
 <script is:inline>
-  // Sağ sütun: Haftanın / Ayın / Tüm zamanlar en çok okunanlar (/api/top). Veri yoksa sekme gizlenir; hiç veri yoksa "Son eklenen" görünür.
+  // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" (/api/top?range=month). Veri gelirse liste güncellenir; gelmezse panelde hazır duran liste kalır, o da yoksa sekme gizlenir.
   (function () {
     var root = document.querySelector('[data-tp]');
     if (!root) return;
@@ -577,8 +565,14 @@ const jsonLd = [
       return en ? x : x.replace('.', ',');
     }
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    var month = panels[1];
+    var cap = month.querySelector('[data-cap]');
+    if (cap) {
+      var now = new Date();
+      cap.textContent = now.toLocaleDateString(lang === 'en' ? 'en-US' : 'tr-TR', { month: 'long', year: 'numeric' });
+    }
     function fill(panel, list) {
-      panel.textContent = '';
+      [].slice.call(panel.querySelectorAll('.tp-it')).forEach(function (n) { n.remove(); });
       list.forEach(function (it, k) {
         var d = map[it.p];
         var a = el('a', 'tp-it'); a.href = it.p;
@@ -590,29 +584,17 @@ const jsonLd = [
         a.appendChild(im); a.appendChild(b); panel.appendChild(a);
       });
     }
-    function load(i) {
-      return fetch('/api/top?range=' + tabs[i].getAttribute('data-range') + '&lang=' + lang)
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          var list = (j.items || []).filter(function (x) { return map[x.p]; }).slice(0, 5);
-          if (!list.length) throw 0;
-          fill(panels[i], list);
-          return true;
-        })
-        .catch(function () { tabs[i].hidden = true; panels[i].hidden = true; return false; });
-    }
-    var local = location.hostname === 'localhost';
-    Promise.all(tabs.map(function (t, i) { return local ? false : load(i); })).then(function (ok) {
-      var first = ok.indexOf(true);
-      if (first < 0) {
-        root.querySelector('.tp-head').hidden = true;
-        panels.forEach(function (p) { p.hidden = true; });
-        document.getElementById('tp-p3').hidden = false;
-        return;
-      }
-      tabs.forEach(function (t, i) { if (!ok[i]) t.hidden = true; });
-      select(first);
-    });
+    function hideMonth() { tabs[1].hidden = true; select(0); }
+    var hasStatic = month.querySelectorAll('.tp-it').length > 0;
+    if (location.hostname === 'localhost') { if (!hasStatic) hideMonth(); return; }
+    fetch('/api/top?range=month&lang=' + lang)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var list = (j.items || []).filter(function (x) { return map[x.p]; }).slice(0, 5);
+        if (list.length) { fill(month, list); tabs[1].hidden = false; }
+        else if (!hasStatic) hideMonth();
+      })
+      .catch(function () { if (!hasStatic) hideMonth(); });
   })();
 </script>
 

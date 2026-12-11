@@ -1399,3 +1399,13 @@ main:not(:has(.panel)) {
 .authorbox { margin: 24px 0 8px; background: #f6f7f9; border-color: #e6e8ec; }
 .authorbox-role { font-weight: 600; color: var(--ink); }
 :root[data-theme='dark'] .authorbox { background: #20242d; border-color: #2f3440; }
+
+/* v51: sağ sütun = "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu; reklam kutunun ALTINDA, kaydırınca sabitlenir */
+.tp { position: static; padding-top: 0; overflow: hidden; }
+.tp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -14px 4px; border-top: 0; }
+.tp-tab { white-space: normal; text-align: center; padding: 12px 6px; font-size: 0.82rem; }
+.tp-tabs:has(.tp-tab[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.tp-tabs:has(.tp-tab[hidden]) .tp-tab { box-shadow: none; color: var(--ink); font-size: 1rem; font-weight: 700; text-align: left; padding-left: 14px; }
+.tp-cap { margin: 8px 0 2px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; text-transform: capitalize; color: var(--muted); }
+.side-ad { position: sticky; top: 72px; margin-top: 16px; }
+.side-ad:empty { display: none; }

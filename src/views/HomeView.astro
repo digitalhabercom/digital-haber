@@ -5,7 +5,6 @@ import NewsCard from '../components/NewsCard.astro';
 import MostRead from '../components/MostRead.astro';
 import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
-import RandomPicks from '../components/RandomPicks.astro';
 import { SITE } from '../consts';
 import { getNews, getPopular, homeSets } from '../lib/news';
 import Pager from '../components/Pager.astro';
@@ -25,11 +24,6 @@ const popular = getPopular(all, 10);
 const PAGE_SIZE = 10;
 const olderCount = all.filter((h) => !slideIds.has(h.id) && !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
-
-// "Bunları da okuyun": sayfa HTML'inde hazır liste; tarayıcıda her yenilemede karıştırılır
-const used = new Set([...slideIds, ...feedIds]);
-const left = all.filter((h) => !used.has(h.id));
-const picks = (left.length >= 12 ? left : all).slice(0, 12);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
@@ -63,21 +57,17 @@ const jsonLd = {
         </div>
         <AdSlot pos="manset-alti" />
 
-        <section class="sec latest-row" style="margin-top:16px" aria-labelledby="son-haberler">
-          <div class="sec-head">
-            <h2 id="son-haberler">{t.latestNews}</h2>
-          </div>
-          <div class="newslist newslist--home newslist--latest">
-            {feed.map((h) => <NewsCard item={h} variant="row-big" />)}
-          </div>
-        </section>
-
         <div class="cols">
-          <div class="picks-in">
-            <RandomPicks items={picks} excludeIds={[...used]} count={12} />
-          </div>
+          <section class="sec" style="margin-top:16px" aria-labelledby="son-haberler">
+            <div class="sec-head">
+              <h2 id="son-haberler">{t.latestNews}</h2>
+            </div>
+            <div class="grid4 latest5">
+              {feed.map((h) => <NewsCard item={h} excerpt={false} />)}
+            </div>
+          </section>
 
-          <aside class="side" aria-label={t.sideAria}>
+          <aside class="side" style="margin-top:16px" aria-label={t.sideAria}>
             <AdSlot pos="yan-ust" />
             <MostRead items={popular} />
           </aside>

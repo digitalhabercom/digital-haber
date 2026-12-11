@@ -17,6 +17,8 @@ export const SITE_CFG = siteData as {
   onesignalAppId?: string;
   bultenBaslik?: string;
   bultenHtml?: string;
+  footerAciklama?: string;
+  footerAciklamaEn?: string;
   sosyal?: Record<string, string>;
 };
 

@@ -220,6 +220,8 @@ collections:
           - { label: "OneSignal App ID (web bildirimi)", name: onesignalAppId, widget: string, required: false, hint: "Ücretsiz web push bildirimi. onesignal.com > yeni uygulama > Web > Custom Code > site adresi digitalhaber.com. Oradaki App ID'yi buraya yapıştırın. Boşsa bildirim kapalıdır." }
           - { label: "E-posta bülteni başlığı", name: bultenBaslik, widget: string, required: false, hint: "Boşsa varsayılan başlık kullanılır." }
           - { label: "E-posta bülteni formu (Brevo HTML kodu)", name: bultenHtml, widget: text, required: false, hint: "Brevo > Kayıt formları > formu oluşturun > Embed / HTML kodunu yapıştırın. Boşsa kutu görünmez." }
+          - { label: "Alt bilgi (footer) açıklaması", name: footerAciklama, widget: text, required: false, hint: "Sitenin en altında, logonun altında görünen yazı. Boşsa varsayılan açıklama kullanılır." }
+          - { label: "Alt bilgi (footer) açıklaması - İngilizce", name: footerAciklamaEn, widget: text, required: false, hint: "İngilizce sitede görünen hali. Boşsa varsayılan kullanılır." }
           - label: "Sosyal hesaplar"
             name: sosyal
             widget: object

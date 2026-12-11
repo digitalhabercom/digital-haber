@@ -1185,3 +1185,7 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 
 /* Aşağı kayınca gelen sonraki haberlerde yandaki benzer haber kutuları gösterilmez, o alan boş kalır */
 #stream > article.art ~ article.art .sim-grid { display: none; }
+
+/* Footer: Kurumsal sütunu kaldırıldı, geriye açıklama + Takip kaldı */
+.footer-grid { grid-template-columns: 1.6fr 1fr; }
+@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }

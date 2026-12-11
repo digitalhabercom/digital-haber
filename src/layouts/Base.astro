@@ -66,7 +66,9 @@ const otherHref = alt[other] ?? ROUTES[other].home;
 const hreflangs = alternates && alternates[other] ? (['tr', 'en'] as const).map((l) => ({ l, href: new URL(alt[l]!, Astro.site).href })) : [];
 const xDefault = hreflangs.find((h) => h.l === 'tr')?.href;
 
-const social = Object.entries(SITE_CFG.sosyal ?? {}).filter(([, v]) => typeof v === 'string' && /^https?:\/\//.test(v));
+const social = Object.entries(SITE_CFG.sosyal ?? {})
+  .map(([k, v]) => [k, typeof v === 'string' ? v.trim().replace(/^(?!https?:[/][/])(?=[^\s]+[.][^\s]+)/, 'https://') : ''] as [string, string])
+  .filter(([, v]) => /^https?:[/][/][^\s]+[.][^\s]+/.test(v));
 const SOCIAL_NAMES: Record<string, string> = { x: 'X', telegram: 'Telegram', whatsapp: 'WhatsApp', instagram: 'Instagram', youtube: 'YouTube' };
 
 const orgLd = {

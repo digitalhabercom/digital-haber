@@ -205,6 +205,18 @@ const jsonLd = [
             )
           }
 
+          {
+            author && (
+              <aside class="authorbox" aria-label={author.name}>
+                {author.photo ? <img src={author.photo} alt={author.name} width="56" height="56" loading="lazy" decoding="async" /> : <span class="avatar" aria-hidden="true">{author.name.charAt(0)}</span>}
+                <div>
+                  <a href={authorUrl(author.slug, lang)}><strong>{author.name}</strong></a>
+                  {author.role && <small class="authorbox-role">{author.role}</small>}
+                  {author.bio && <small>{author.bio}</small>}
+                </div>
+              </aside>
+            )
+          }
 
           <Newsletter />
           <AdSlot pos="haber-sonu" />

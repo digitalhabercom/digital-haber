@@ -86,7 +86,7 @@ const TZ = 'Europe/Istanbul';
 export const fmtDate = (d: Date, lang: Lang = 'tr') =>
   d.toLocaleDateString(T[lang].dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
 export const fmtShort = (d: Date, lang: Lang = 'tr') =>
-  d.toLocaleDateString(T[lang].dateLocale, { day: 'numeric', month: 'short', timeZone: TZ });
+  d.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }); // 01.05.2026
 
 export const readMins = (body = '') =>
   Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));

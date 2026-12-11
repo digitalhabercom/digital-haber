@@ -1284,3 +1284,12 @@ main:not(:has(.panel)) {
   .media-row { --mh: 200px; grid-template-columns: 1fr; }
   .sim-grid { height: auto; grid-template-rows: none; grid-auto-rows: 56px; }
 }
+
+/* ---------- v41: görsel biraz daha az yassı, yan haberlerde kategori yazısı yok ---------- */
+.media-row { --mh: clamp(230px, 19vw, 280px); grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+.sim-cat { display: none; }
+.sim-title { font-size: 0.9rem; -webkit-line-clamp: 2; }
+.sim img { width: 84px; }
+@media (max-width: 900px) {
+  .media-row { --mh: 200px; grid-template-columns: 1fr; }
+}

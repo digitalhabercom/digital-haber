@@ -36,9 +36,14 @@ const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebi
 const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
 
-// Sağ sütun: panelden yönetilen 300x600 reklam alanı ("Yan sütun alt"); tanımlı değilse sütun hiç açılmaz
+// Sağ sütun: varsayılan "En çok okunanlar" sekmeli kutu. Panelde "Yan sütun alt" reklamına banner/kod girilirse kutunun yerine reklam görünür.
 const sideCfg = ((ads as any).alanlar?.['yan-alt'] ?? {}) as { banner?: string; link?: string; html?: string };
-const hasSideAd = Boolean((sideCfg.html && sideCfg.html.trim()) || (sideCfg.banner && sideCfg.link) || (ads as any).showPlaceholders || import.meta.env.DEV);
+const hasRealAd = Boolean((sideCfg.html && sideCfg.html.trim()) || (sideCfg.banner && sideCfg.link));
+const tpLabels = lang === 'en'
+  ? { title: 'Most read', week: 'This week', month: 'This month', all: 'All time', latest: 'Latest', reads: 'views' }
+  : { title: 'En çok okunanlar', week: 'Haftanın', month: 'Ayın', all: 'Tüm zamanlar', latest: 'Son eklenen', reads: 'okunma' };
+const tpLatest = all.filter((h) => h.id !== entry.id).slice(0, 5);
+const tpMap = Object.fromEntries(all.map((h) => [haberUrl(h.id, lang), [h.data.title, img(h.data.image, 160), fmtDate(h.data.date, lang)]]));
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const path = haberUrl(entry.id, lang);
@@ -105,7 +110,7 @@ const jsonLd = [
   <nav class="crumbs" aria-label={t.breadcrumb}>
     <a href={r.home}>{t.homeCrumb}</a> / <a href={catUrl(c.slug, lang)}>{c.name}</a>
   </nav>
-  <div class={`article-wrap${hasSideAd ? '' : ' article-wrap--solo'}`}>
+  <div class="article-wrap">
 
     <div class="article-col">
       <div id="stream" data-queue={JSON.stringify(queue)} data-json={r.searchJson}>
@@ -212,13 +217,43 @@ const jsonLd = [
       </div>
     </div>
 
-    {
-      hasSideAd && (
-        <div class="article-side">
+    <div class="article-side">
+      {
+        hasRealAd ? (
           <div class="stick"><AdSlot pos="yan-alt" /></div>
-        </div>
-      )
-    }
+        ) : (
+          <div class="tp" data-tp data-lang={lang} data-reads={tpLabels.reads}>
+            <div class="tp-head">
+              <h2 class="side-title">{tpLabels.title}</h2>
+              <div class="tp-tabs" role="tablist">
+                <button class="tp-tab" role="tab" type="button" id="tp-t0" aria-controls="tp-p0" aria-selected="true" data-range="week">{tpLabels.week}</button>
+                <button class="tp-tab" role="tab" type="button" id="tp-t1" aria-controls="tp-p1" aria-selected="false" tabindex="-1" data-range="month">{tpLabels.month}</button>
+                <button class="tp-tab" role="tab" type="button" id="tp-t2" aria-controls="tp-p2" aria-selected="false" tabindex="-1" data-range="all">{tpLabels.all}</button>
+              </div>
+            </div>
+            <div class="tp-panel" role="tabpanel" id="tp-p0" aria-labelledby="tp-t0">
+              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
+            </div>
+            <div class="tp-panel" role="tabpanel" id="tp-p1" aria-labelledby="tp-t1" hidden>
+              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
+            </div>
+            <div class="tp-panel" role="tabpanel" id="tp-p2" aria-labelledby="tp-t2" hidden>
+              {[0, 1, 2, 3, 4].map(() => <div class="tp-sk"></div>)}
+            </div>
+            <div class="tp-panel tp-fb" id="tp-p3" hidden>
+              <h2 class="side-title">{tpLabels.latest}</h2>
+              {tpLatest.map((h) => (
+                <a class="tp-it" href={haberUrl(h.id, lang)}>
+                  <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
+                  <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
+                </a>
+              ))}
+            </div>
+            <script type="application/json" id="tp-map" set:html={JSON.stringify(tpMap).replace(/</g, '\\u003c')}></script>
+          </div>
+        )
+      }
+    </div>
 
 
   </div>
@@ -494,6 +529,79 @@ const jsonLd = [
       io.observe(end);
     });
   }
+</script>
+
+<script is:inline>
+  // Sağ sütun: Haftanın / Ayın / Tüm zamanlar en çok okunanlar (/api/top). Veri yoksa sekme gizlenir; hiç veri yoksa "Son eklenen" görünür.
+  (function () {
+    var root = document.querySelector('[data-tp]');
+    if (!root) return;
+    var map = {};
+    try { map = JSON.parse(document.getElementById('tp-map').textContent); } catch (e) {}
+    var lang = root.getAttribute('data-lang') || 'tr';
+    var reads = root.getAttribute('data-reads') || '';
+    var tabs = [].slice.call(root.querySelectorAll('[role=tab]'));
+    var panels = [].slice.call(root.querySelectorAll('[role=tabpanel]'));
+    function select(i) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var vis = tabs.filter(function (x) { return !x.hidden; });
+        var nx = vis[(vis.indexOf(t) + (e.key === 'ArrowRight' ? 1 : vis.length - 1)) % vis.length];
+        select(tabs.indexOf(nx)); nx.focus(); e.preventDefault();
+      });
+    });
+    function fmt(n) {
+      var en = lang === 'en';
+      var x = n >= 1000000 ? (n / 1e6).toFixed(1).replace('.0', '') + (en ? 'M' : ' Mn') : n >= 10000 ? Math.round(n / 1000) + (en ? 'K' : ' B') : n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + (en ? 'K' : ' B') : String(n);
+      return en ? x : x.replace('.', ',');
+    }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function fill(panel, list) {
+      panel.textContent = '';
+      list.forEach(function (it, k) {
+        var d = map[it.p];
+        var a = el('a', 'tp-it'); a.href = it.p;
+        var im = el('span', 'tp-img'); var g = document.createElement('img');
+        g.src = d[1]; g.alt = ''; g.width = 160; g.height = 114; g.loading = 'lazy'; g.decoding = 'async';
+        im.appendChild(g); im.appendChild(el('span', 'tp-n', String(k + 1)));
+        var b = el('span', 'tp-b'); b.appendChild(el('span', 'tp-t', d[0]));
+        b.appendChild(el('span', 'tp-m', fmt(it.n) + ' ' + reads));
+        a.appendChild(im); a.appendChild(b); panel.appendChild(a);
+      });
+    }
+    function load(i) {
+      return fetch('/api/top?range=' + tabs[i].getAttribute('data-range') + '&lang=' + lang)
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var list = (j.items || []).filter(function (x) { return map[x.p]; }).slice(0, 5);
+          if (!list.length) throw 0;
+          fill(panels[i], list);
+          return true;
+        })
+        .catch(function () { tabs[i].hidden = true; panels[i].hidden = true; return false; });
+    }
+    var local = location.hostname === 'localhost';
+    Promise.all(tabs.map(function (t, i) { return local ? false : load(i); })).then(function (ok) {
+      var first = ok.indexOf(true);
+      if (first < 0) {
+        root.querySelector('.tp-head').hidden = true;
+        panels.forEach(function (p) { p.hidden = true; });
+        document.getElementById('tp-p3').hidden = false;
+        return;
+      }
+      tabs.forEach(function (t, i) { if (!ok[i]) t.hidden = true; });
+      select(first);
+    });
+  })();
 </script>
 
 <script is:inline>

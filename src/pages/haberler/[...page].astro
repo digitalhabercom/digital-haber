@@ -4,7 +4,7 @@ import { getNews } from '../../lib/news';
 
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const all = await getNews('tr');
-  return paginate(all, { pageSize: 15 });
+  return paginate(all, { pageSize: 20 });
 }
 const { page } = Astro.props;
 ---

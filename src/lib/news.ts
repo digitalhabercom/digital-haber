@@ -161,7 +161,7 @@ export async function counterpart(entry: Haber, lang: Lang): Promise<string | un
 export function homeSets(all: Haber[]) {
   const slides = [...all.filter((h) => h.data.featured), ...all.filter((h) => !h.data.featured)].slice(0, 5);
   const slideIds = new Set(slides.map((x) => x.id));
-  const feed = all.filter((h) => !slideIds.has(h.id)).slice(0, 10); // Son Haberler: 5'li 2 sıra
+  const feed = all.filter((h) => !slideIds.has(h.id)).slice(0, 15); // Son Haberler: 5'li 3 sıra
   // En az 4 haber göster; yetmezse manşetten tamamla
   for (const h of all) { if (feed.length >= 4) break; if (!feed.includes(h)) feed.push(h); }
   return { slides, feed };

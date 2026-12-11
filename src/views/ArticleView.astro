@@ -31,8 +31,8 @@ const all = await getNews(lang);
 const sameCat = all.filter((h) => h.id !== entry.id && h.data.category === d.category);
 const others = all.filter((h) => h.id !== entry.id && h.data.category !== d.category);
 const pool = [...sameCat, ...others];
-const similar = pool.slice(0, 5); // sağ yan sütundaki "İlginizi çekebilir" // resmin yanındaki 2x2 benzer haberler
-const related = pool.slice(5, 9); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
+const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
+const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
@@ -118,10 +118,25 @@ const jsonLd = [
             <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
           </header>
 
-          <figure class="figure">
-            <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
-            {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
-          </figure>
+          <div class="fig-row">
+            <figure class="figure">
+              <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
+              {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
+            </figure>
+            {
+              similar.length > 0 && (
+                <aside class="fig-side" aria-label={t.related}>
+                  <h2 class="side-title">{t.related}</h2>
+                  {similar.map((h) => (
+                    <a class="side-it" href={haberUrl(h.id, lang)}>
+                      <img src={img(h.data.image, 240)} alt="" width="240" height="170" loading="lazy" decoding="async" />
+                      <span>{h.data.title}</span>
+                    </a>
+                  ))}
+                </aside>
+              )
+            }
+          </div>
 
           {
             d.summary.length > 0 && (
@@ -181,21 +196,6 @@ const jsonLd = [
       </div>
     </div>
 
-    {
-      similar.length > 0 && (
-        <aside class="article-side" aria-label={t.related}>
-          <div class="side-box">
-            <h2 class="side-title">{t.related}</h2>
-            {similar.map((h) => (
-              <a class="side-it" href={haberUrl(h.id, lang)}>
-                <img src={img(h.data.image, 240)} alt="" width="240" height="170" loading="lazy" decoding="async" />
-                <span>{h.data.title}</span>
-              </a>
-            ))}
-          </div>
-        </aside>
-      )
-    }
 
   </div>
   </div>

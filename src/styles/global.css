@@ -1183,9 +1183,15 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .search-box input:focus { outline-color: #0369a1; }
 :root[data-theme='dark'] .panel:has(.search-box) .page-head { border-left-color: #0369a1; }
 
-/* Aşağı kayınca gelen sonraki haberlerde yandaki benzer haber kutuları gösterilmez, o alan boş kalır */
-#stream > article.art ~ article.art .sim-grid { display: none; }
-
 /* Footer: Kurumsal sütunu kaldırıldı, geriye açıklama + Takip kaldı */
 .footer-grid { grid-template-columns: 1.6fr 1fr; }
 @media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* Footer daha ince + sosyal medya simgeleri */
+.footer { padding: 28px 0 18px; margin-bottom: 20px; }
+.footer .logo { margin-bottom: 8px; }
+.footer-bottom { margin-top: 16px; padding-top: 12px; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.foot-social a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / 0.1); color: #fff; transition: background 0.2s; }
+.foot-social a:hover { background: #0369a1; text-decoration: none; }
+@media (max-width: 800px) { .footer { padding: 24px 0 16px; } }

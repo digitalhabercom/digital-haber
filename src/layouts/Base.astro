@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
+import Icon from '../components/Icon.astro';
 import HeaderSearch from '../components/HeaderSearch.astro';
 import Markets from '../components/Markets.astro';
 import { SITE } from '../consts';
@@ -218,10 +219,14 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
           <div>
             <h3>{t.follow}</h3>
             <ul>
-              {social.map(([k, v]) => <li><a href={v} rel="me noopener" target="_blank">{SOCIAL_NAMES[k] ?? k}</a></li>)}
               <li><a href={r.rss}>RSS</a></li>
               <li><a href={r.search}>{t.searchAll}</a></li>
             </ul>
+            {social.length > 0 && (
+              <div class="foot-social">
+                {social.map(([k, v]) => <a href={v} rel="me noopener" target="_blank" aria-label={SOCIAL_NAMES[k] ?? k} title={SOCIAL_NAMES[k] ?? k}><Icon name={k} size={18} /></a>)}
+              </div>
+            )}
           </div>
         </div>
         <p class="footer-bottom">© {new Date().getFullYear()} {SITE.name}.com {t.rights}</p>

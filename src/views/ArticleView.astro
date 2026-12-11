@@ -101,7 +101,7 @@ const jsonLd = [
   <div class="article-wrap">
 
     <div class="article-col">
-      <div id="stream" data-queue={JSON.stringify(queue)}>
+      <div id="stream" data-queue={JSON.stringify(queue)} data-json={r.searchJson}>
         <article class="art" data-url={url} data-title={d.title} data-image={imgAbs} data-path={path} data-doctitle={docTitle}>
           <header class="article-head" style={`--c:${c.color}`}>
             <a class="chip" href={catUrl(c.slug, lang)}>{c.name}</a>
@@ -353,6 +353,47 @@ const jsonLd = [
     window.addEventListener('resize', onScroll);
     onScroll();
 
+    // Aşağı kayınca gelen haberlerde resmin yanına rastgele "ilginizi çekebilir" haberleri koy
+    type SimItem = { id: string; t: string; u: string; c: string; col: string; i: string };
+    let simPool: Promise<SimItem[]> | null = null;
+    const usedSim = new Set<string>();
+    const norm = (u: string) => u.replace(/^https?:[/][/][^/]+/, '').replace(/[/]+$/, '');
+    const randomSim = async (node: HTMLElement) => {
+      const grid = node.querySelector<HTMLElement>('.sim-grid');
+      if (!grid) return;
+      try {
+        simPool ??= fetch(stream.dataset.json || '/search.json').then((r) => r.json());
+        const all = await simPool;
+        const inStream = new Set([...arts().map((a) => norm(a.dataset.path || '')), ...queue.map(norm)]);
+        let cand = all.filter((it) => !inStream.has(norm(it.u)) && !usedSim.has(it.id));
+        if (cand.length < 4) cand = all.filter((it) => !inStream.has(norm(it.u)));
+        for (let i = cand.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cand[i], cand[j]] = [cand[j], cand[i]];
+        }
+        const picks = cand.slice(0, 4);
+        if (picks.length < 2) return;
+        picks.forEach((it) => usedSim.add(it.id));
+        grid.replaceChildren(...picks.map((it) => {
+          const a = document.createElement('a');
+          a.className = 'sim';
+          a.href = it.u;
+          a.style.setProperty('--c', it.col);
+          const im = document.createElement('img');
+          im.src = it.i; im.alt = ''; im.width = 480; im.height = 300; im.loading = 'lazy'; im.decoding = 'async';
+          const body = document.createElement('span');
+          body.className = 'sim-body';
+          const cat = document.createElement('span'); cat.className = 'sim-cat'; cat.textContent = it.c;
+          const title = document.createElement('span'); title.className = 'sim-title'; title.textContent = it.t;
+          body.append(cat, title);
+          a.append(im, body);
+          return a;
+        }));
+      } catch {
+        /* hata olursa sunucudan gelen benzer haberler kalır */
+      }
+    };
+
     // Sonraki haberi getir ve altına ekle
     const loadNext = async () => {
       if (loading || qi >= queue.length) return;
@@ -373,6 +414,7 @@ const jsonLd = [
             h1.replaceWith(h2);
           }
           stream.appendChild(node);
+          randomSim(node);
           prepare(node);
           onScroll();
         }

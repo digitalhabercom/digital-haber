@@ -1195,3 +1195,24 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .foot-social a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / 0.1); color: #fff; transition: background 0.2s; }
 .foot-social a:hover { background: #0369a1; text-decoration: none; }
 @media (max-width: 800px) { .footer { padding: 24px 0 16px; } }
+
+/* ===== Tüm sayfalarda üst menü ile içerik paneli birleşik tek blok ===== */
+body:has(main > .panel), body:has(main:not(:has(.panel))) { --join: 1; }
+body:has(main > .panel) .nav,
+body:has(main:not(:has(.panel))) .nav { border-radius: 0; }
+main > .panel:first-child,
+main > .progress + .panel { margin-top: 0; border-top-width: 0; border-radius: 0 0 16px 16px; }
+main > .panel:not(:has(~ .panel)) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: none; margin-bottom: 0; }
+
+/* Panel kullanmayan sayfalar (Hakkımızda, Künye, İletişim, Gizlilik, Etiket, Yazar, Kaydedilenler, 404...) da panel görünümünde */
+main:not(:has(.panel)) {
+  width: min(calc(100% - 2 * var(--gp)), calc(var(--wrap) - 2 * var(--gp)));
+  max-width: none; margin-inline: auto; padding: 18px 18px 32px;
+  background: var(--surface); border: 1px solid #d3def5; border-top-width: 0;
+  border-radius: 0 0 0 0; box-shadow: none;
+}
+:root[data-theme='dark'] main:not(:has(.panel)) { border-color: var(--line); }
+@media (max-width: 800px) { main:not(:has(.panel)) { padding: 12px 12px 24px; } }
+
+/* Haber sayfasında ekmek kırıntısı panelin içinde */
+.panel .crumbs { padding-top: 0; margin-bottom: 14px; }

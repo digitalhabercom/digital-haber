@@ -1351,3 +1351,7 @@ main:not(:has(.panel)) {
   .article-col { padding: 14px 14px 12px; border-radius: 12px; }
 }
 .fig-row { margin-bottom: 18px; }
+
+/* v47b: kart zemini sayfayla aynı renk, sadece ince çerçeve */
+.article-col { background: transparent; box-shadow: none; border: 1px solid #dfe3ea; }
+:root[data-theme='dark'] .article-col { background: transparent; border-color: #2f3440; }

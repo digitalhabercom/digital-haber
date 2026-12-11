@@ -1501,7 +1501,9 @@ main:not(:has(.panel)) {
 }
 
 /* Haber görselleri: köşeler yuvarlak (ana görsel ve haber içi görseller) */
-.figure img { border-radius: 14px; }
+.figure { border-radius: 14px; overflow: hidden; }
+.figure img { border-radius: 14px; display: block; }
+.figure figcaption { padding-inline: 2px; }
 .article-body img { border-radius: 12px; }
 
 /* Dinle + paylaş çerçevesi: masaüstünde resmin (640px) üstünde ortalı, tek sütunda sütunun ortasında */

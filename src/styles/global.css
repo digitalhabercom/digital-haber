@@ -1477,3 +1477,6 @@ main:not(:has(.panel)) {
 .side > section[aria-labelledby="mostread-title"] .sec-head { border-top: 0; padding-top: 0; margin-bottom: 4px; }
 .side > section[aria-labelledby="mostread-title"] .mostread li:first-child { padding-top: 10px; }
 :root[data-theme='dark'] .side > section[aria-labelledby="mostread-title"] { border-color: #2f3440; }
+
+/* v39: liste sayfalarında kategori ve tür etiketi gösterme (anasayfa ile aynı) */
+.grid4.latest5 .story .cat { display: none; }

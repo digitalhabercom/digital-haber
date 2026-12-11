@@ -3,7 +3,7 @@ title: "Monitör Alırken Çözünürlük, Yenileme Hızı ve Panel Türü"
 description: "Monitör seçerken karşınıza çıkan teknik terimlerin ne anlama geldiğini ve hangisinin size gerekli olduğunu açıkladık."
 date: 2026-11-27T11:40:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Monitör seçimi"
 featured: false

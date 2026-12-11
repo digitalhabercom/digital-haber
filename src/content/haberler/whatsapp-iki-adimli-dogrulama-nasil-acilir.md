@@ -3,7 +3,7 @@ title: "WhatsApp'ta İki Adımlı Doğrulama Nasıl Açılır? Adım Adım Rehbe
 description: "WhatsApp hesabınızın başkasının eline geçmemesi için iki adımlı doğrulamayı açın. Kurulum yalnızca birkaç dakika sürüyor."
 date: 2026-11-16T22:45:00+03:00
 category: siber-guvenlik
-tur: rehber
+tur: haber
 image: "/og-default.png"
 imageAlt: "WhatsApp iki adımlı doğrulama rehberi"
 featured: false

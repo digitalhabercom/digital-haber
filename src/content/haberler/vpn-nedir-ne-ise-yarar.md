@@ -3,7 +3,7 @@ title: "VPN Nedir, Ne İşe Yarar ve Ne İşe Yaramaz?"
 description: "VPN'in internet trafiğinizi nasıl koruduğunu, nelerden koruyamadığını ve kullanırken nelere dikkat etmeniz gerektiğini açıkladık."
 date: 2026-11-21T16:30:00+03:00
 category: siber-guvenlik
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Güvenli bağlantı"
 featured: false

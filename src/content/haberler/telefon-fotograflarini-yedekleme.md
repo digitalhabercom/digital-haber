@@ -3,7 +3,7 @@ title: "Telefondaki Fotoğraflarınızı Yedeklemenin Kolay Yolları"
 description: "Telefon kaybolsa ya da bozulsa bile anılarınızı kaybetmemek için fotoğraf yedeklemenin basit yöntemlerini anlattık."
 date: 2026-11-30T10:30:00+03:00
 category: mobil
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Telefon fotoğraf yedeği"
 featured: false

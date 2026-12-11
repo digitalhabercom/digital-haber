@@ -3,7 +3,7 @@ title: "Yapay Zeka ile Çeviri ve Özet: Nelere Dikkat Etmeli?"
 description: "Uzun metinleri özetletmek ve çevirtmek hızlıdır, ama hatasız değildir. Nasıl güvenle kullanacağınızı anlattık."
 date: 2026-12-05T10:50:00+03:00
 category: yapay-zeka
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Çeviri ve özet"
 featured: false

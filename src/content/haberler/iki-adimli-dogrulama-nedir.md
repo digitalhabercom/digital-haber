@@ -3,7 +3,7 @@ title: "İki Adımlı Doğrulama Nedir? Hesabınızı Nasıl Korur?"
 description: "Parolanız çalınsa bile hesabınızı koruyan iki adımlı doğrulamanın mantığını ve kurulumunu anlattık."
 date: 2026-12-02T14:00:00+03:00
 category: siber-guvenlik
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "İki adımlı doğrulama"
 featured: false

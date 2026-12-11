@@ -3,7 +3,7 @@ title: "Ekran Kartı Nedir, Ne İşe Yarar? Herkesin Alması Gerekir mi?"
 description: "Ekran kartının görevini, ne zaman gerekli olduğunu ve ne zaman gerek olmadığını sade bir dille açıkladık."
 date: 2026-12-01T09:20:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Ekran kartı"
 featured: false

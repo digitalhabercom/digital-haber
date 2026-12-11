@@ -3,7 +3,7 @@ title: "Yapay Zekaya İyi Komut (Prompt) Yazmanın 6 Kuralı"
 description: "Daha iyi cevap almak için yapay zeka asistanlarına nasıl soru sormanız gerektiğini örneklerle anlattık."
 date: 2026-11-22T13:50:00+03:00
 category: yapay-zeka
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Yapay zeka komutu yazmak"
 featured: false

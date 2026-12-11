@@ -3,7 +3,7 @@ title: "Wi-Fi Yavaş mı? Evdeki İnternet Hızını Artırmanın 7 Yolu"
 description: "Modemin yeri, bant seçimi ve kanal ayarı gibi küçük değişiklikler evdeki kablosuz internet hızını belirgin biçimde artırabilir."
 date: 2026-11-18T14:05:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Modem ve kablosuz ağ"
 featured: false

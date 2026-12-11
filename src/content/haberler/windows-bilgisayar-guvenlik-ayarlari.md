@@ -3,7 +3,7 @@ title: "Windows Bilgisayarınızı Güvende Tutmak İçin 7 Ayar"
 description: "Basit ayarlarla bilgisayarınızın güvenliğini artırmanın yollarını sıraladık."
 date: 2026-12-05T16:30:00+03:00
 category: siber-guvenlik
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Bilgisayar güvenliği"
 featured: false

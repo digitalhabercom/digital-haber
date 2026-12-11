@@ -3,7 +3,7 @@ title: "Telefonda Pil Ömrünü Uzatmanın 6 Pratik Yolu"
 description: "Ekran parlaklığından arka plan uygulamalarına kadar, pil ömrünü gözle görülür biçimde uzatan ayarları sıraladık."
 date: 2026-11-17T10:20:00+03:00
 category: mobil
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Telefon pil ayarları"
 featured: false

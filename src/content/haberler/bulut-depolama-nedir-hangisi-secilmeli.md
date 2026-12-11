@@ -3,7 +3,7 @@ title: "Bulut Depolama Nedir? Hangisini Seçmelisiniz?"
 description: "Dosyalarınızı internet üzerinden saklayan bulut hizmetlerinin nasıl çalıştığını ve seçerken nelere bakacağınızı anlattık."
 date: 2026-11-20T11:15:00+03:00
 category: bulut-altyapi
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Bulut depolama kavramı"
 featured: false

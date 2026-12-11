@@ -3,7 +3,7 @@ title: "Parola Yöneticisi Nedir? Neden Kullanmalısınız?"
 description: "Her hesap için ayrı ve güçlü parola kullanmanın en kolay yolu olan parola yöneticilerini anlattık."
 date: 2026-11-25T09:30:00+03:00
 category: siber-guvenlik
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Parola yöneticisi"
 featured: false

@@ -3,7 +3,7 @@ title: "Telefonda Depolama Alanı Doldu mu? Yer Açmanın 7 Pratik Yolu"
 description: "Fotoğraf, video ve uygulama önbelleği telefonun belleğini hızla doldurur. Hiçbir şey kaybetmeden yer açmanın yedi kolay yolunu anlattık."
 date: 2026-11-16T22:30:00+03:00
 category: mobil
-tur: rehber
+tur: haber
 image: "/og-default.png"
 imageAlt: "Telefon depolama alanı rehberi"
 featured: false

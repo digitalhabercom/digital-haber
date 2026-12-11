@@ -3,7 +3,7 @@ title: "SATA SSD ile NVMe SSD Arasındaki Fark Nedir?"
 description: "İki SSD türünün hız, fiyat ve kullanım farklarını, hangisinin kime uygun olduğunu açıkladık."
 date: 2026-12-04T10:15:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "SSD türleri"
 featured: false

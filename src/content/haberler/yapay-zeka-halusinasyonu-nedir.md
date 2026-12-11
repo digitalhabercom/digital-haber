@@ -3,7 +3,7 @@ title: "Yapay Zeka Halüsinasyonu Nedir? Yanlış Cevaplardan Nasıl Korunursunu
 description: "Yapay zekanın kendinden emin bir şekilde yanlış bilgi vermesi neden olur ve bunu fark etmek için neler yapabilirsiniz?"
 date: 2026-11-23T10:10:00+03:00
 category: yapay-zeka
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Yapay zeka yanlış bilgi"
 featured: false

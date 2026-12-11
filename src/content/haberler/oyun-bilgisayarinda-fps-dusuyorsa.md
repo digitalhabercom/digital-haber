@@ -3,7 +3,7 @@ title: "Oyunlarda FPS Düşüyorsa Kontrol Etmeniz Gereken 7 Şey"
 description: "Takılan ve kasan oyunlar için sürücüden ısınmaya kadar basit bir kontrol listesi hazırladık."
 date: 2026-11-29T17:10:00+03:00
 category: oyun
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Oyun performansı"
 featured: false

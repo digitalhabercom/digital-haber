@@ -3,7 +3,7 @@ title: "Python ile Programlamaya Başlamak İçin 5 Adım"
 description: "Hiç kod yazmadıysanız bile Python öğrenmeye nereden başlayacağınızı ve nasıl ilerleyeceğinizi sıraladık."
 date: 2026-12-03T11:00:00+03:00
 category: yazilim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Kod yazan kişi"
 featured: false

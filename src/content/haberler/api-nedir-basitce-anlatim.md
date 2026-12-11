@@ -3,7 +3,7 @@ title: "API Nedir? Yazılımcı Olmayanlar İçin Basit Anlatım"
 description: "Uygulamaların birbiriyle nasıl konuştuğunu garson örneğiyle, teknik terimlere boğulmadan anlattık."
 date: 2026-11-28T10:00:00+03:00
 category: yazilim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Kod yazan geliştirici"
 featured: false

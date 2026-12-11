@@ -3,7 +3,7 @@ title: "Laptop Pil Sağlığını Korumanın 5 Yolu"
 description: "Dizüstü bilgisayar pilinin ömrünü uzatmak için şarj alışkanlıkları ve sıcaklık hakkında bilmeniz gerekenler."
 date: 2026-12-06T09:10:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Dizüstü bilgisayar pili"
 featured: false

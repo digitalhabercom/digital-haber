@@ -3,7 +3,7 @@ title: "Telefon Ekran Süresini Azaltmanın 6 Pratik Yolu"
 description: "Gün boyu ekrana bakma süresini azaltmak için işe yarayan basit ayarlar ve alışkanlıkları sıraladık."
 date: 2026-12-06T13:30:00+03:00
 category: mobil
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Telefon kullanımı"
 featured: false

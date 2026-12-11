@@ -3,7 +3,7 @@ title: "Bulutta Veri Güvenliği İçin Nelere Dikkat Etmeli?"
 description: "Dosyalarınızı bulutta saklarken güvenliği artıracak alışkanlıkları ve ayarları anlattık."
 date: 2026-12-07T09:00:00+03:00
 category: bulut-altyapi
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Bulut güvenliği"
 featured: false

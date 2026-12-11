@@ -3,7 +3,7 @@ title: "Bilgisayarınız Yavaşladıysa Yapabileceğiniz 8 Şey"
 description: "Açılış programlarından depolama doluluğuna kadar, bilgisayarı yeniden akıcı hale getiren pratik adımlar."
 date: 2026-11-19T09:40:00+03:00
 category: donanim
-tur: rehber
+tur: haber
 image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Bilgisayar performansı"
 featured: false

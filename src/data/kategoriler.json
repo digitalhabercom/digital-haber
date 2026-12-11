@@ -3,50 +3,42 @@
     {
       "slug": "yapay-zeka",
       "name": "Yapay Zeka",
-      "color": "#7e22ce",
-      "desc": "Yapay zeka modelleri, araçları ve günlük hayata etkileri."
+      "color": "#0f766e"
     },
     {
       "slug": "mobil",
       "name": "Mobil",
-      "color": "#db2777",
-      "desc": "Telefonlar, tabletler ve mobil uygulamalardan haberler ve rehberler."
+      "color": "#db2777"
     },
     {
       "slug": "akilli-cihazlar",
       "name": "Akıllı Cihazlar",
-      "color": "#c2410c",
-      "desc": "Akıllı saat ve bileklikler, giyilebilir teknoloji, sağlık takibi yapan cihazlar ve akıllı ev ürünleri."
+      "color": "#c2410c"
     },
     {
       "slug": "donanim",
       "name": "Donanım",
-      "color": "#475569",
-      "desc": "Bilgisayar, işlemci, ekran kartı, depolama ve ağ donanımından haberler ve alım rehberleri."
+      "color": "#475569"
     },
     {
       "slug": "yazilim",
       "name": "Yazılım",
-      "color": "#2563eb",
-      "desc": "Yazılım geliştirme, uygulamalar, bulut hizmetleri ve programlamaya dair rehberler."
+      "color": "#2563eb"
     },
     {
       "slug": "siber-guvenlik",
       "name": "Siber Güvenlik",
-      "color": "#dc2626",
-      "desc": "Güvenlik açıkları, saldırılar ve korunma yöntemleri."
+      "color": "#dc2626"
     },
     {
       "slug": "oyun",
       "name": "Oyunlar",
-      "color": "#15803d",
-      "desc": "Oyun dünyasından haberler, incelemeler, çıkış tarihleri ve oyun donanımı rehberleri."
+      "color": "#15803d"
     },
     {
       "slug": "bilim",
       "name": "Bilim",
-      "color": "#0e7490",
-      "desc": "Uzay, enerji, robotik ve sağlık teknolojisi gibi bilim ve yeni teknoloji haberleri."
+      "color": "#a16207"
     }
   ]
 }

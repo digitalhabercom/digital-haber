@@ -61,12 +61,11 @@ collections:
             name: categories
             widget: list
             summary: "{{fields.name}}"
-            hint: "Sıralama menüdeki sıradır. Haberi olmayan kategori menüde görünmez."
+            hint: "Sıralama menüdeki sıradır. Haberi olmayan kategoriler de menüde görünür."
             fields:
               - { label: Ad, name: name, widget: string, hint: "Menüde görünen ad. Örn: Mobil" }
               - { label: Kod (slug), name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Sadece küçük harf, rakam ve tire kullanın (örn: bilim-teknoloji)"], hint: "Adres kodu. Küçük harf, Türkçe karakter yok. Haber eklendikten sonra değiştirmeyin." }
               - { label: Renk, name: color, widget: color, default: "#2455d6", hint: "Kategori etiketinin rengi. Beyaz yazı okunsun diye koyu bir ton seçin." }
-              - { label: Açıklama, name: desc, widget: text, required: false, hint: "Kategori sayfasında ve Google'da görünür." }
 
       - name: reklam
         label: Reklam Ayarları

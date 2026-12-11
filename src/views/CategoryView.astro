@@ -19,11 +19,8 @@ const all = await getNews(lang);
 const items = all.filter((h) => h.data.categories.includes(cat.slug));
 const popular = getPopular(all, 10);
 const origin = Astro.site!.href.replace(/\/$/, '');
-const desc =
-  cat.desc ||
-  (lang === 'en'
-    ? `The latest ${cat.name} technology news and guides.`
-    : `${cat.name} alanındaki en güncel teknoloji haberleri ve rehberler.`);
+// Sayfada görünen açıklama yok; yalnızca Google için kısa bir meta açıklaması üretilir
+const desc = `${cat.name} alanındaki en güncel teknoloji haberleri ve rehberler.`;
 
 // Diğer dilde de bu kategoride haber varsa dil bağlantısı verilir
 const otherAll = await getNews(other);
@@ -43,7 +40,6 @@ const jsonLd = {
   <div class="panel panel--cat">
   <div class="page-head">
     <h1>{cat.name}</h1>
-    <p>{desc}</p>
   </div>
 
   <div class="cols">

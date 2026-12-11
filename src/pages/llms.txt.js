@@ -9,7 +9,7 @@ export async function GET(context) {
   const tr = (await getCollection('haberler', ({ data }) => !data.draft && data.dil === 'tr')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const line = (h, prefix) => `- [${h.data.title}](${origin}${prefix}${h.id}/): ${descOf(h)}`;
-  const catLines = (cats.categories ?? []).map((c) => `- ${c.name}: ${c.desc || ''}`).join('\n');
+  const catLines = (cats.categories ?? []).map((c) => `- ${c.name}`).join('\n');
 
   const text = `# ${SITE.name}
 

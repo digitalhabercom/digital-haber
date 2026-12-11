@@ -1300,3 +1300,10 @@ main:not(:has(.panel)) {
 .ticker-grp a:hover, .sec-head a:hover, .footer a:hover,
 .crumbs a:hover, .article-foot .tag:hover,
 .mrw-card:hover h3, .mostread a:hover { text-decoration: none; }
+
+/* ---------- v43: yan liste daha dar, görsel daha geniş; altındaki kutuyla arada boşluk ---------- */
+.media-row { --mh: clamp(250px, 20vw, 300px); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-bottom: 18px; }
+.sim img { width: 96px; }
+@media (max-width: 900px) {
+  .media-row { --mh: 200px; grid-template-columns: 1fr; }
+}

@@ -1500,8 +1500,9 @@ main:not(:has(.panel)) {
   .actions-row .sb-ico { width: 34px; height: 34px; flex: none; }
 }
 
-/* Haber görsellerinde köşe yuvarlama yok (ana görsel ve haber içi görseller) */
-.figure, .figure img, .article-body img, .article-body figure { border-radius: 0; }
+/* Haber görselleri: köşeler yuvarlak (ana görsel ve haber içi görseller) */
+.figure img { border-radius: 14px; }
+.article-body img { border-radius: 12px; }
 
 /* Dinle + paylaş çerçevesi: masaüstünde resmin (640px) üstünde ortalı, tek sütunda sütunun ortasında */
 .actions-wrap { display: flex; justify-content: center; max-width: 640px; }

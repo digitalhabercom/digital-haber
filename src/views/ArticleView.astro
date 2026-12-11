@@ -37,8 +37,8 @@ const queue = queueFor(all, entry, 12, lang);
 
 // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
 const tpLabels = lang === 'en'
-  ? { latest: 'Latest', month: 'Top this month', reads: 'views' }
-  : { latest: 'Son eklenen', month: 'Ayın en çok okunanları', reads: 'okunma' };
+  ? { latest: 'Latest', month: 'Most Read', reads: 'views' }
+  : { latest: 'Son Eklenenler', month: 'En Çok Okunanlar', reads: 'okunma' };
 const tpLatest = all.filter((h) => h.id !== entry.id).slice(0, 5);
 // Sayaç verisi gelmezse (ya da henüz yoksa) panelde "En çok okunanlarda göster" işaretli haberler görünür
 const tpPopular = all.filter((h) => h.data.popular).slice(0, 5);

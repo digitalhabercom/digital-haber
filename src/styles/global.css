@@ -1532,27 +1532,28 @@ main:not(:has(.panel)) {
   .nav-links a.active { background: rgb(255 255 255 / 0.1); box-shadow: inset 4px 0 0 var(--brand-dot, #3db4f2) !important; }
 }
 
-/* ===== Haberi dinle + paylaş: yeni tasarım (renkli daireler yerine sade kareler, üzerine gelince marka rengi) ===== */
-.actions-row { width: 100%; flex-wrap: wrap; gap: 12px 18px; padding: 0; border: 0; border-radius: 0; background: transparent; margin-top: 10px; }
-.actions-row .listen { padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--cobalt); color: var(--on-cobalt, #fff); font-weight: 700; box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.35); transition: transform .15s ease, filter .15s ease; }
-.actions-row .listen:hover { transform: translateY(-1px); filter: brightness(1.08); }
-.actions-row .listen .pl { width: 32px; height: 32px; background: #fff; color: var(--cobalt); }
-.actions-row .listen.is-on .pl { background: #fff; color: var(--hot, #e11d48); }
-.actions-row .sharebar { display: flex; align-items: center; gap: 12px; padding: 0; border: 0; flex: 0 1 auto; }
-.actions-row .sharebar-label { display: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+/* ===== Haberi dinle + paylaş: ana sayfadaki haber kartlarıyla aynı soluk gri-beyaz yuvarlak köşeli çerçeve ===== */
+.actions-row { width: 100%; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 10px; padding: 12px 14px; border: 1px solid #e6e8ec; border-radius: 12px; background: #f6f7f9; }
+:root[data-theme='dark'] .actions-row { background: #20242d; border-color: #2f3440; }
+.actions-row .listen { margin: 0; padding: 5px 18px 5px 5px; border: 1px solid #e6e8ec; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 700; box-shadow: none; }
+:root[data-theme='dark'] .actions-row .listen { border-color: #2f3440; }
+.actions-row .listen:hover { border-color: var(--cobalt); }
+.actions-row .listen .pl { width: 28px; height: 28px; background: var(--cobalt); color: #fff; }
+.actions-row .sharebar { display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; flex: 0 1 auto; margin-left: auto; }
+.actions-row .sharebar-label { display: block; font-weight: 700; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
 .actions-row .sharebar-row { gap: 6px; overflow: visible; padding: 0; }
-.actions-row .sb-ico { width: 38px; height: 38px; border-radius: 12px; background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease; }
-.actions-row .sb-ico:hover { background: var(--bc, var(--cobalt)); color: #fff; box-shadow: 0 8px 18px -8px var(--bc, #000); transform: translateY(-3px); filter: none; }
-.actions-row .sb-ico--copy { background: var(--tint); color: var(--ink); }
+.actions-row .sb-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--bc, #555); color: #fff; box-shadow: none; }
+.actions-row .sb-ico:hover { transform: translateY(-2px); filter: brightness(1.12); background: var(--bc, #555); color: #fff; box-shadow: none; }
+.actions-row .sb-ico--copy { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px #dfe2e8; }
 .actions-row .sb-ico--copy.copied { background: #1fa855; color: #fff; }
-@media (max-width: 560px) {
-  .actions-row { gap: 12px; }
-  .actions-row .listen { width: 100%; justify-content: center; padding: 8px 20px 8px 8px; font-size: 0.95rem; }
-  .actions-row .sharebar { width: 100%; padding: 0; border-left: 0; }
-  .actions-row .sharebar-label { display: block; font-size: 0.72rem; }
-  .actions-row .sharebar { flex-wrap: wrap; gap: 8px; }
-  .actions-row .sharebar-row { width: 100%; gap: 6px; }
-  .actions-row .sb-ico { flex: 1 1 0; width: auto; min-width: 0; max-width: 52px; height: 44px; }
+@media (max-width: 640px) {
+  .actions-row { padding: 10px; gap: 10px; }
+  .actions-row .listen { width: 100%; justify-content: center; }
+  .actions-row .sharebar { width: 100%; padding: 10px 0 0; border-left: 0; border-top: 1px solid #dfe2e8; flex-wrap: wrap; gap: 8px; }
+  :root[data-theme='dark'] .actions-row .sharebar { border-top-color: #2f3440; }
+  .actions-row .sharebar-label { display: block; width: 100%; font-size: 0.85rem; }
+  .actions-row .sharebar-row { width: 100%; gap: 6px; justify-content: space-between; }
+  .actions-row .sb-ico { flex: 1 1 0; width: auto; min-width: 0; max-width: 46px; height: 40px; border-radius: 12px; }
 }
 
 /* Yazar sayfası: sırada 5 haber (orta ekranda 3, telefonda 2) */

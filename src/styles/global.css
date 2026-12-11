@@ -1417,6 +1417,32 @@ main:not(:has(.panel)) {
 .side-ad .ad--tall .ad-box { min-height: 250px; }
 .side-ad.is-tall { position: static; }
 
-/* v53: menü altı yuvarlak; içerik panelinin üst köşeleri de aynı yuvarlaklıkta olsun (sivri uç kalmasın) */
-main > .panel:first-child,
-main > .progress + .panel { border-top-left-radius: 14px; border-top-right-radius: 14px; }
+/* v54: "En Çok Okunanlar" listesindeki başlıklar diğer haber kartlarıyla aynı boyutta */
+.mostread a { font-size: 0.92rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.mostread li { padding: 12px 0; }
+
+/* v55: haber sayfası sağ kutudaki başlıklar da diğer listelerle aynı yazı tipi */
+.tp-t { font-size: 0.92rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+
+/* v56: TÜM sayfalarda menü ile içerik paneli birleşik tek blok (köşeler sadece dışta yuvarlak) */
+.nav, body:has(main > .panel) .nav, body:has(.home--panel) .nav { border-radius: 0; }
+
+/* v57: ana sayfa "Son Haberler" (2 sütun x 5 sıra = 10 haber) ve "En Çok Okunanlar" (10 haber) aynı hizada biter */
+.home .story-row h3, .home .story h3, .panel--picks .story h3 { font-size: 0.92rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.newslist.newslist--home > .story-row.story-row--big h3 { font-size: 0.92rem; font-weight: 700; line-height: 1.3; }
+@media (min-width: 721px) {
+  .home .cols { align-items: stretch; }
+  .home .cols > .sec { display: flex; flex-direction: column; margin: 16px 0 0; }
+  .home .newslist--home { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px 20px; }
+  .home .newslist--home > .story-row--big { align-items: center; }
+  .home .cols > .side { display: flex; flex-direction: column; }
+  .home .cols > .side > section { flex: 1; display: flex; flex-direction: column; }
+  .home .mostread { flex: 1; display: flex; flex-direction: column; }
+  .home .mostread li { flex: 1; align-items: center; }
+}
+.home .pages { margin-top: 22px; }
+
+/* v58: sayfa numaraları daha küçük */
+.pages { gap: 6px; margin: 22px 0 6px; }
+.pg { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 8px; font-size: 0.82rem; }
+.pg--gap { min-width: 14px; padding: 0; }

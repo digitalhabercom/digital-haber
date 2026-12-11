@@ -1458,6 +1458,8 @@ main:not(:has(.panel)) {
 .grid4.latest5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 1399px) {
   .grid4.latest5 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .grid4.latest5 > .story:nth-child(5) { display: none; }
+  .grid4.latest5 > .story:nth-child(5n) { display: none; }
 }
 @media (max-width: 700px) { .grid4.latest5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cols > .main-col { min-width: 0; }
+.main-col .sec { margin: 0; }

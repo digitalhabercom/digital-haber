@@ -7,6 +7,7 @@ import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE } from '../consts';
 import { getNews, getPopular, homeSets } from '../lib/news';
+import RandomPicks from '../components/RandomPicks.astro';
 import Pager from '../components/Pager.astro';
 import { langOf, T, ROUTES } from '../lib/i18n';
 
@@ -24,6 +25,11 @@ const popular = getPopular(all, 10);
 const PAGE_SIZE = 10;
 const olderCount = all.filter((h) => !slideIds.has(h.id) && !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
+
+// "İlginizi çekebilir": Son Haberler'in altında 2 sıra (5'li), sağdaki En Çok Okunanlar ile aynı hizada biter
+const used = new Set([...slideIds, ...feedIds]);
+const left = all.filter((h) => !used.has(h.id));
+const picks = (left.length >= 10 ? left : all).slice(0, 10);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
@@ -58,6 +64,7 @@ const jsonLd = {
         <AdSlot pos="manset-alti" />
 
         <div class="cols">
+          <div class="main-col">
           <section class="sec" style="margin-top:16px" aria-labelledby="son-haberler">
             <div class="sec-head">
               <h2 id="son-haberler">{t.latestNews}</h2>
@@ -66,6 +73,11 @@ const jsonLd = {
               {feed.map((h) => <NewsCard item={h} excerpt={false} />)}
             </div>
           </section>
+
+          <div style="margin-top:28px">
+            <RandomPicks items={picks} excludeIds={[...used]} count={10} gridClass="latest5" />
+          </div>
+          </div>
 
           <aside class="side" style="margin-top:16px" aria-label={t.sideAria}>
             <AdSlot pos="yan-ust" />

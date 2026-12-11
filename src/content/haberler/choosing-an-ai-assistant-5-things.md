@@ -2,14 +2,17 @@
 title: "5 Things to Consider When Choosing an AI Assistant"
 description: "How should you weigh privacy, cost and use case when choosing an AI assistant for everyday work?"
 date: 2026-11-12T09:00:00+03:00
-category: yapay-zeka
-image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Abstract image representing artificial intelligence"
 dil: en
 translationOf: yapay-zeka-asistani-secerken-5-nokta
 featured: true
 popular: true
 tags: "artificial intelligence, guide"
+category: "yapay-zeka"
+ekKategoriler:
+  - yazilim
+image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1600&h=1000&auto=format&fit=crop&txt=AI%20%3F&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageCredit: "Unsplash"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

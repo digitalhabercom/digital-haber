@@ -2,13 +2,16 @@
 title: "Yeni Telefon Alırken Bakmanız Gereken 6 Özellik"
 description: "Teknik özellik listesinde kaybolmadan, kullanım ihtiyacınıza uygun telefonu seçmek için önemli ölçütleri sıraladık."
 date: 2026-11-24T12:00:00+03:00
-category: mobil
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Telefon seçimi"
 featured: false
 popular: false
-tags: "telefon, alışveriş rehberi"
+category: "mobil"
+ekKategoriler:
+  - donanim
+tags: "telefon, alışveriş rehberi, pil ömrü, kamera"
+image: "https://images.unsplash.com/photo-1524226108234-3cccbbbfa86d?q=80&w=1600&h=1000&auto=format&fit=crop&txt=HANG%C4%B0S%C4%B0%3F&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Masada iki telefon"
+imageCredit: "Unsplash"
 ---
 Telefon seçerken en yüksek özellik listesine değil, günlük kullanımınıza bakmak daha doğru sonuç verir.
 

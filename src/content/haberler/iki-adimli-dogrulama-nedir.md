@@ -2,13 +2,16 @@
 title: "İki Adımlı Doğrulama Nedir? Hesabınızı Nasıl Korur?"
 description: "Parolanız çalınsa bile hesabınızı koruyan iki adımlı doğrulamanın mantığını ve kurulumunu anlattık."
 date: 2026-12-02T14:00:00+03:00
-category: siber-guvenlik
 tur: haber
-image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "İki adımlı doğrulama"
 featured: false
 popular: false
-tags: "güvenlik, hesap"
+category: "siber-guvenlik"
+ekKategoriler:
+  - mobil
+tags: "siber güvenlik, iki adımlı doğrulama, hesap güvenliği"
+image: "https://images.unsplash.com/photo-1512439408685-2e399291a4e6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=2FA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Siyah akıllı telefon"
+imageCredit: "Unsplash"
 ---
 Parola tek başına yeterli değildir. İkinci bir adım, hesabınızı ele geçirmeyi çok daha zorlaştırır.
 

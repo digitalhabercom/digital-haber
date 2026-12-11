@@ -2,21 +2,22 @@
 title: Yazılımcılar İçin Git'te 8 Temel Komut
 description: Git ile çalışırken sık kullanılan komutları ve ne işe yaradıklarını kısaca özetledik.
 tur: haber
-category: yazilim
-image: https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop
-imageAlt: Kod ve sürüm kontrolü
 imageCaption: ''
-imageCredit: ''
 date: 2026-12-07T10:00:00+03:00
 author: Yusuf Kaya
 featured: false
 popular: false
 draft: false
-tags: git, yazılım
 updated: ''
 source: ''
 sourceUrl: ''
 dil: tr
+category: "yazilim"
+ekKategoriler: []
+tags: "git, git komutları, sürüm kontrolü, programlama"
+image: "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?q=80&w=1600&h=1000&auto=format&fit=crop&txt=git%20commit&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Dizüstü bilgisayarda çalışan kişi"
+imageCredit: "Unsplash"
 ---
 
 Git ile çalışmaya yeni başlıyorsanız bu komutlar günlük işlerin büyük kısmını karşılar.

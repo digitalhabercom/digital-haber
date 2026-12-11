@@ -2,13 +2,15 @@
 title: "Telefonda Pil Ömrünü Uzatmanın 6 Pratik Yolu"
 description: "Ekran parlaklığından arka plan uygulamalarına kadar, pil ömrünü gözle görülür biçimde uzatan ayarları sıraladık."
 date: 2026-11-17T10:20:00+03:00
-category: mobil
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Telefon pil ayarları"
 featured: false
 popular: false
-tags: "pil, telefon, rehber"
+category: "mobil"
+ekKategoriler: []
+tags: "telefon, pil ömrü, android, iphone, rehber"
+image: "https://images.unsplash.com/photo-1536692192939-f1547f1cde39?q=80&w=1600&h=1000&auto=format&fit=crop&txt=%255&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Düşük pilli telefonu tutan el"
+imageCredit: "Unsplash"
 ---
 Telefonun şarjı gün sonunu getirmiyorsa pil değiştirmek zorunda değilsiniz. Birkaç ayar çoğu zaman yeterlidir.
 

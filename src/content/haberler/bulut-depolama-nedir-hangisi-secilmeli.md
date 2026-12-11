@@ -2,13 +2,15 @@
 title: "Bulut Depolama Nedir? Hangisini Seçmelisiniz?"
 description: "Dosyalarınızı internet üzerinden saklayan bulut hizmetlerinin nasıl çalıştığını ve seçerken nelere bakacağınızı anlattık."
 date: 2026-11-20T11:15:00+03:00
-category: bulut-altyapi
 tur: haber
-image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Bulut depolama kavramı"
 featured: false
 popular: false
-tags: "bulut, yedekleme"
+category: "yazilim"
+ekKategoriler: []
+tags: "bulut depolama, bulut, yedekleme, rehber"
+image: "https://images.unsplash.com/photo-1762163516269-3c143e04175c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=CLOUD&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Yeşil ışıklı sunucu kabini"
+imageCredit: "Unsplash"
 ---
 Bulut depolama, dosyalarınızı yalnızca bilgisayarınızda değil, internet üzerindeki güvenli sunucularda da saklamanıza imkân verir.
 

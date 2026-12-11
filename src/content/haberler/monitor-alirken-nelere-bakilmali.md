@@ -2,13 +2,16 @@
 title: "Monitör Alırken Çözünürlük, Yenileme Hızı ve Panel Türü"
 description: "Monitör seçerken karşınıza çıkan teknik terimlerin ne anlama geldiğini ve hangisinin size gerekli olduğunu açıkladık."
 date: 2026-11-27T11:40:00+03:00
-category: donanim
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Monitör seçimi"
 featured: false
 popular: false
-tags: "monitör, donanım"
+category: "donanim"
+ekKategoriler:
+  - oyun
+tags: "monitör, yenileme hızı, donanım, alışveriş rehberi"
+image: "https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=1600&h=1000&auto=format&fit=crop&txt=144%20Hz&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Ahşap masada bilgisayar monitörü"
+imageCredit: "Unsplash"
 ---
 Monitör seçerken en çok sorulan şey 'hangi özellik gerçekten işime yarar?' sorusudur.
 

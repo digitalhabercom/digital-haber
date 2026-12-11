@@ -2,13 +2,15 @@
 title: "Telefonda Depolama Alanı Doldu mu? Yer Açmanın 7 Pratik Yolu"
 description: "Fotoğraf, video ve uygulama önbelleği telefonun belleğini hızla doldurur. Hiçbir şey kaybetmeden yer açmanın yedi kolay yolunu anlattık."
 date: 2026-11-16T22:30:00+03:00
-category: mobil
 tur: haber
-image: "/og-default.png"
-imageAlt: "Telefon depolama alanı rehberi"
 featured: false
 popular: true
-tags: "telefon, depolama, rehber"
+category: "mobil"
+ekKategoriler: []
+tags: "telefon, depolama, android, iphone, rehber"
+image: "https://images.unsplash.com/photo-1779896412110-f4256ee89c8c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=DEPOLAMA%20DOLU&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "USB bellek takılı telefonu tutan el"
+imageCredit: "Unsplash"
 ---
 Telefonun "depolama alanı doldu" uyarısı çoğu zaman en ihtiyaç duyduğunuz anda çıkar. İyi haber şu: hiçbir önemli şeyi kaybetmeden birkaç dakikada yer açabilirsiniz.
 

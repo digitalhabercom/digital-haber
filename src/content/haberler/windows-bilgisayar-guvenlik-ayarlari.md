@@ -2,13 +2,16 @@
 title: "Windows Bilgisayarınızı Güvende Tutmak İçin 7 Ayar"
 description: "Basit ayarlarla bilgisayarınızın güvenliğini artırmanın yollarını sıraladık."
 date: 2026-12-05T16:30:00+03:00
-category: siber-guvenlik
 tur: haber
-image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Bilgisayar güvenliği"
 featured: false
 popular: false
-tags: "windows, güvenlik"
+category: "siber-guvenlik"
+ekKategoriler:
+  - yazilim
+tags: "siber güvenlik, windows, güncelleme, şifreleme"
+image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1600&h=1000&auto=format&fit=crop&txt=G%C3%9CVENL%C4%B0K&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Açık dizüstü bilgisayar"
+imageCredit: "Unsplash"
 ---
 Güvenlik için pahalı bir yazılıma ihtiyacınız olmayabilir. Çoğu zaman doğru ayarlar yeterlidir.
 

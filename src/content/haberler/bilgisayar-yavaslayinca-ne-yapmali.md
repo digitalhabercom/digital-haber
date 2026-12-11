@@ -2,13 +2,16 @@
 title: "Bilgisayarınız Yavaşladıysa Yapabileceğiniz 8 Şey"
 description: "Açılış programlarından depolama doluluğuna kadar, bilgisayarı yeniden akıcı hale getiren pratik adımlar."
 date: 2026-11-19T09:40:00+03:00
-category: donanim
 tur: haber
-image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Bilgisayar performansı"
 featured: false
 popular: false
-tags: "bilgisayar, performans"
+category: "donanim"
+ekKategoriler:
+  - yazilim
+tags: "bilgisayar, performans, ssd, rehber"
+image: "https://images.unsplash.com/photo-1758159234917-0c76ccd29051?q=80&w=1600&h=1000&auto=format&fit=crop&txt=YAVA%C5%9E&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Bilgisayar anakartında işlemci yuvası"
+imageCredit: "Unsplash"
 ---
 Her şey eskisinden yavaş mı geliyor? Bilgisayar almadan önce denemeniz gereken basit adımlar var.
 

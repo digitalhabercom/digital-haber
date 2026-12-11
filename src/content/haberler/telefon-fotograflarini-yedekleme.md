@@ -2,13 +2,16 @@
 title: "Telefondaki Fotoğraflarınızı Yedeklemenin Kolay Yolları"
 description: "Telefon kaybolsa ya da bozulsa bile anılarınızı kaybetmemek için fotoğraf yedeklemenin basit yöntemlerini anlattık."
 date: 2026-11-30T10:30:00+03:00
-category: mobil
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Telefon fotoğraf yedeği"
 featured: false
 popular: false
-tags: "yedekleme, telefon"
+category: "mobil"
+ekKategoriler:
+  - yazilim
+tags: "telefon, yedekleme, fotoğraf, bulut depolama"
+image: "https://images.unsplash.com/photo-1779896411979-35844de55d13?q=80&w=1600&h=1000&auto=format&fit=crop&txt=YEDEK&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Cihaza hafıza kartı takan kişi"
+imageCredit: "Unsplash"
 ---
 Fotoğraflar çoğumuz için telefondaki en değerli veridir. Yine de yedeklemek için çoğu zaman çok geç kalınır.
 

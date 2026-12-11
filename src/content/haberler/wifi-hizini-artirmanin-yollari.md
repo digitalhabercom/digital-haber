@@ -2,13 +2,16 @@
 title: "Wi-Fi Yavaş mı? Evdeki İnternet Hızını Artırmanın 7 Yolu"
 description: "Modemin yeri, bant seçimi ve kanal ayarı gibi küçük değişiklikler evdeki kablosuz internet hızını belirgin biçimde artırabilir."
 date: 2026-11-18T14:05:00+03:00
-category: donanim
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Modem ve kablosuz ağ"
 featured: false
 popular: false
-tags: "wifi, modem, internet"
+category: "akilli-cihazlar"
+ekKategoriler:
+  - donanim
+tags: "wi-fi, modem, internet hızı, rehber"
+image: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?q=80&w=1600&h=1000&auto=format&fit=crop&txt=Wi-Fi&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Masa üzerinde beyaz modem"
+imageCredit: "Unsplash"
 ---
 İnternet paketiniz hızlı olduğu halde Wi-Fi yavaşsa sorun çoğu zaman paket değil, kablosuz ağın kendisidir.
 

@@ -2,13 +2,16 @@
 title: "Wi-Fi 6 ve Wi-Fi 7 Nedir? Modem Yenilemek Gerekir mi?"
 description: "Kablosuz ağ standartlarının farklarını ve ne zaman yenilemenin mantıklı olduğunu sade bir dille anlattık."
 date: 2026-12-04T15:40:00+03:00
-category: donanim
 tur: haber
-image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Kablosuz ağ standartları"
 featured: false
 popular: false
-tags: "wifi, modem"
+category: "akilli-cihazlar"
+ekKategoriler:
+  - donanim
+tags: "wi-fi, wi-fi 6, wi-fi 7, modem"
+image: "https://images.unsplash.com/photo-1516044734145-07ca8eef8731?q=80&w=1600&h=1000&auto=format&fit=crop&txt=Wi-Fi%207&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Işıkları yanan modem"
+imageCredit: "Unsplash"
 ---
 Her yeni Wi-Fi standardı daha yüksek hız ve daha iyi verimlilik vaat eder. Peki sizin işinize yarar mı?
 

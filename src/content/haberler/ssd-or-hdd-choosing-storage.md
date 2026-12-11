@@ -2,13 +2,15 @@
 title: "SSD or HDD? What to Look for When Choosing Storage"
 description: "A short summary of the differences between SSDs and HDDs in terms of speed, capacity, durability and price."
 date: 2026-11-11T18:00:00+03:00
-category: donanim
-image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Computer hardware and storage"
 dil: en
 translationOf: ssd-mi-hdd-mi-depolama-secimi
 featured: true
 tags: "hardware, storage"
+category: "donanim"
+ekKategoriler: []
+image: "https://images.unsplash.com/photo-1758159234917-0c76ccd29051?q=80&w=1600&h=1000&auto=format&fit=crop&txt=SSD%20vs%20HDD&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageCredit: "Unsplash"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

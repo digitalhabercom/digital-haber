@@ -2,13 +2,15 @@
 title: "Python ile Programlamaya Başlamak İçin 5 Adım"
 description: "Hiç kod yazmadıysanız bile Python öğrenmeye nereden başlayacağınızı ve nasıl ilerleyeceğinizi sıraladık."
 date: 2026-12-03T11:00:00+03:00
-category: yazilim
 tur: haber
-image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Kod yazan kişi"
 featured: false
 popular: false
-tags: "python, programlama"
+category: "yazilim"
+ekKategoriler: []
+tags: "python, programlama, kodlama, rehber"
+image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1600&h=1000&auto=format&fit=crop&txt=PYTHON&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Ekranda akan yeşil karakterler"
+imageCredit: "Unsplash"
 ---
 Python, sade yazımı sayesinde programlamaya başlamak için en sık önerilen dillerden biridir.
 

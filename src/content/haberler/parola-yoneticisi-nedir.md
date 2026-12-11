@@ -2,13 +2,16 @@
 title: "Parola Yöneticisi Nedir? Neden Kullanmalısınız?"
 description: "Her hesap için ayrı ve güçlü parola kullanmanın en kolay yolu olan parola yöneticilerini anlattık."
 date: 2026-11-25T09:30:00+03:00
-category: siber-guvenlik
 tur: haber
-image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
-imageAlt: "Parola yöneticisi"
 featured: false
 popular: false
-tags: "parola, güvenlik"
+category: "siber-guvenlik"
+ekKategoriler:
+  - yazilim
+tags: "siber güvenlik, parola, parola yöneticisi, hesap güvenliği"
+image: "https://images.unsplash.com/photo-1548092372-0d1bd40894a3?q=80&w=1600&h=1000&auto=format&fit=crop&txt=KASA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
+imageAlt: "Açık dizüstü bilgisayar ekranı"
+imageCredit: "Unsplash"
 ---
 Onlarca hesap için farklı parolaları aklınızda tutmanız mümkün değil. Parola yöneticisi bu yükü sizin yerinize taşır.
 

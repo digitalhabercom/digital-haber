@@ -4,7 +4,6 @@
       "name": "DigitalHaber",
       "slug": "digitalhaber-editor",
       "role": "Editör ekibi",
-      "role_en": "Editorial team",
       "bio": "digitalhaber editör ekibi; yapay zeka, donanım, siber güvenlik, yazılım ve bulut alanlarında doğrulanmış haber ve rehberler hazırlar.",
       "photo": ""
     },
@@ -12,7 +11,6 @@
       "name": "Yusuf Kaya",
       "slug": "yusuf-kaya",
       "role": "Editör",
-      "role_en": "",
       "bio": "Teknoloji Rehberi",
       "photo": "/uploads/1752061052816.jpg"
     }

@@ -18,7 +18,6 @@ export const SITE_CFG = siteData as {
   bultenBaslik?: string;
   bultenHtml?: string;
   footerAciklama?: string;
-  footerAciklamaEn?: string;
   sosyal?: Record<string, string>;
 };
 
@@ -144,16 +143,8 @@ export const img = (src: string, width: number): string =>
     : src;
 
 /** Aynı haberin diğer dildeki karşılığı (hreflang ve dil değiştirici için). */
-export async function counterpart(entry: Haber, lang: Lang): Promise<string | undefined> {
-  if (lang === 'tr') {
-    const en = await getNews('en');
-    const m = en.find((h) => h.data.translationOf === entry.id);
-    return m ? haberUrl(m.id, 'en') : undefined;
-  }
-  const id = entry.data.translationOf;
-  if (!id) return undefined;
-  const tr = await getNews('tr');
-  return tr.some((h) => h.id === id) ? haberUrl(id, 'tr') : undefined;
+export async function counterpart(_entry: Haber, _lang: Lang): Promise<string | undefined> {
+  return undefined; // site yalnızca Türkçe: karşılık sayfa yok
 }
 
 

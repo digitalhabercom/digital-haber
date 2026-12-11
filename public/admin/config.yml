@@ -28,7 +28,6 @@ collections:
     sortable_fields: ["date", "title", "category"]
     view_filters:
       - { label: Türkçe haberler, field: dil, pattern: tr }
-      - { label: İngilizce haberler, field: dil, pattern: en }
     fields:
       - { label: Başlık, name: title, widget: string, hint: "Net bir başlık yazın. Google için 60-70 karakter idealdir." }
       - { label: Kısa Açıklama (Spot), name: description, widget: text, hint: "Haberin özeti. Google sonuçlarında ve paylaşımlarda görünür (150-160 karakter ideal)." }
@@ -68,8 +67,6 @@ collections:
               - { label: Kod (slug), name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Sadece küçük harf, rakam ve tire kullanın (örn: bilim-teknoloji)"], hint: "Adres kodu. Küçük harf, Türkçe karakter yok. Haber eklendikten sonra değiştirmeyin." }
               - { label: Renk, name: color, widget: color, default: "#2455d6", hint: "Kategori etiketinin rengi. Beyaz yazı okunsun diye koyu bir ton seçin." }
               - { label: Açıklama, name: desc, widget: text, required: false, hint: "Kategori sayfasında ve Google'da görünür." }
-              - { label: "Ad (İngilizce)", name: name_en, widget: string, required: false, hint: "İngilizce sitede görünen ad. Örn: Mobile" }
-              - { label: "Açıklama (İngilizce)", name: desc_en, widget: text, required: false }
 
       - name: reklam
         label: Reklam Ayarları
@@ -194,7 +191,6 @@ collections:
               - { label: Ad Soyad, name: name, widget: string }
               - { label: Kod (slug), name: slug, widget: string, pattern: ["^[a-z0-9-]+$", "Sadece küçük harf, rakam ve tire (örn: ali-yilmaz)"], hint: "Yazar sayfasının adresi: /yazar/ali-yilmaz/. Sonradan değiştirmeyin." }
               - { label: Görevi, name: role, widget: string, required: false, hint: "Örn: Teknoloji editörü" }
-              - { label: "Görevi (İngilizce)", name: role_en, widget: string, required: false }
               - { label: Kısa tanıtım, name: bio, widget: text, required: false, hint: "1-2 cümle: uzmanlık alanı ve deneyim. Haberin altındaki yazar kutusunda görünür (Türkçe ve İngilizce sitede aynı)." }
               - { label: Fotoğraf, name: photo, widget: image, required: false }
 
@@ -211,7 +207,6 @@ collections:
           - { label: "E-posta bülteni başlığı", name: bultenBaslik, widget: string, required: false, hint: "Boşsa varsayılan başlık kullanılır." }
           - { label: "E-posta bülteni formu (Brevo HTML kodu)", name: bultenHtml, widget: text, required: false, hint: "Brevo > Kayıt formları > formu oluşturun > Embed / HTML kodunu yapıştırın. Boşsa kutu görünmez." }
           - { label: "Alt bilgi (footer) açıklaması", name: footerAciklama, widget: text, required: false, hint: "Sitenin en altında, logonun altında görünen yazı. Boşsa varsayılan açıklama kullanılır." }
-          - { label: "Alt bilgi (footer) açıklaması - İngilizce", name: footerAciklamaEn, widget: text, required: false, hint: "İngilizce sitede görünen hali. Boşsa varsayılan kullanılır." }
           - label: "Sosyal hesaplar"
             name: sosyal
             widget: object

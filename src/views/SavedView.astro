@@ -6,7 +6,7 @@ const t = T[lang];
 const r = ROUTES[lang];
 ---
 
-<Base title={t.savedTitle} description={t.savedTitle} noindex={true} ads={false} alternates={{ tr: '/kaydedilenler/', en: '/en/saved/' }}>
+<Base title={t.savedTitle} description={t.savedTitle} noindex={true} ads={false} alternates={{ tr: '/kaydedilenler/' }}>
   <div class="page-head"><h1>{t.savedTitle}</h1></div>
   <p class="result-count" id="saved-empty" hidden>{t.savedEmpty}</p>
   <div class="results" id="saved-list" data-json={r.searchJson}></div>

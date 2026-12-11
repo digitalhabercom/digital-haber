@@ -5,37 +5,28 @@ import cats from '../data/kategoriler.json';
 // llms.txt: yapay zekâ arama ve sohbet araçlarına sitenin ne olduğunu ve en güncel içeriklerini sade metinle anlatır
 export async function GET(context) {
   const origin = context.site.href.replace(/\/$/, '');
-  const load = async (name) =>
-    (await getCollection('haberler', ({ data }) => !data.draft && data.dil === name)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-  const tr = await load('tr');
-  const en = await load('en');
+  const tr = (await getCollection('haberler', ({ data }) => !data.draft && data.dil === 'tr')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const line = (h, prefix) => `- [${h.data.title}](${origin}${prefix}${h.id}/): ${h.data.description}`;
-  const catLines = (cats.categories ?? []).map((c) => `- ${c.name} / ${c.name_en || c.name}: ${c.desc || ''}`).join('\n');
+  const catLines = (cats.categories ?? []).map((c) => `- ${c.name}: ${c.desc || ''}`).join('\n');
 
   const text = `# ${SITE.name}
 
 > ${SITE.description}
-> ${SITE.descriptionEn}
 
-${SITE.name} is an independent Turkish technology news site (with an English edition) covering AI, hardware, cybersecurity, software and cloud. Stories carry author, publication date and update date. Content may be quoted with a link to the source page.
+${SITE.name}, yapay zeka, donanım, siber güvenlik, yazılım ve bulut alanlarını kapsayan bağımsız bir Türkçe teknoloji haber sitesidir. Haberlerde yazar, yayın tarihi ve güncelleme tarihi yer alır. İçerikler kaynak sayfaya bağlantı verilerek alıntılanabilir.
 
-## Sections
+## Bölümler
 ${catLines}
 
-## Latest stories (Türkçe)
+## Son haberler
 ${tr.slice(0, 40).map((h) => line(h, '/haber/')).join('\n')}
 
-## Latest stories (English)
-${en.slice(0, 40).map((h) => line(h, '/en/news/')).join('\n')}
-
-## Feeds
-- [Sitemap](${origin}/sitemap-index.xml)
-- [News sitemap (TR)](${origin}/news-sitemap.xml)
-- [News sitemap (EN)](${origin}/en/news-sitemap.xml)
-- [Full text](${origin}/llms-full.txt)
-- [RSS (TR)](${origin}/rss.xml)
-- [RSS (EN)](${origin}/en/rss.xml)
+## Beslemeler
+- [Site haritası](${origin}/sitemap-index.xml)
+- [Haber site haritası](${origin}/news-sitemap.xml)
+- [Tam metin](${origin}/llms-full.txt)
+- [RSS](${origin}/rss.xml)
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

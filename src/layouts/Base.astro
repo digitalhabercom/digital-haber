@@ -30,7 +30,7 @@ const lang = langOf(Astro.url);
 
 const {
   title,
-  description = lang === 'en' ? SITE.descriptionEn : SITE.description,
+  description = SITE.description,
   image = SITE.defaultImage,
   type = 'website',
   publishedTime,
@@ -62,8 +62,8 @@ const navTurler = lang === 'tr' ? ['rehber', 'karsilastirma', 'analiz', 'incelem
 
 // Dil bağlantıları: sayfanın kendi adresi + (varsa) diğer dildeki karşılığı
 const alt: { tr?: string; en?: string } = { ...(alternates ?? {}), [lang]: path };
-const otherHref = alt[other] ?? ROUTES[other].home;
-const hreflangs = alternates && alternates[other] ? (['tr', 'en'] as const).map((l) => ({ l, href: new URL(alt[l]!, Astro.site).href })) : [];
+// Site yalnızca Türkçe: hreflang üretilmez (sayfa çevirisi Google Translate düğmesiyle yapılır)
+const hreflangs: { l: string; href: string }[] = [];
 const xDefault = hreflangs.find((h) => h.l === 'tr')?.href;
 
 const social = Object.entries(SITE_CFG.sosyal ?? {})
@@ -216,7 +216,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
         <div class="footer-grid">
           <div>
             <div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="22"></circle><circle class="ring r2" cx="28" cy="28" r="22"></circle><circle class="bg" cx="28" cy="28" r="22"></circle><g transform="translate(28 28) scale(1.15) translate(-12 -12)"><path class="arc a1" d="M5 11a8 8 0 0 1 8 8"></path><path class="arc a2" d="M5 5a14 14 0 0 1 14 14"></path><circle class="dot" cx="7" cy="17" r="1.9"></circle></g></svg></span><span class="logo-text">Digital<b>Haber</b></span></div>
-            <p>{lang === 'en' ? (SITE_CFG.footerAciklamaEn || SITE.descriptionEn) : (SITE_CFG.footerAciklama || SITE.description)}</p>
+            <p>{SITE_CFG.footerAciklama || SITE.description}</p>
           </div>
           <div>
             <h3>{t.follow}</h3>

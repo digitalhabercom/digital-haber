@@ -11,7 +11,6 @@ const latest = (await getNews('tr')).slice(0, 6);
     <div class="nf-num" aria-hidden="true">404</div>
     <h1>Bu sayfa bulunamadı</h1>
     <p>Aradığınız sayfa taşınmış ya da kaldırılmış olabilir. Aramayı deneyin ya da aşağıdaki son haberlere göz atın.</p>
-    <p lang="en" class="nf-en">Page not found. Go to the <a href="/en/"><strong>English home page</strong></a> or search the news.</p>
     <form class="search-box" action="/arama/" method="get" role="search">
       <label class="sr-only" for="q404">Haberlerde ara</label>
       <input id="q404" name="q" type="search" placeholder="Haberlerde ara..." autocomplete="off" />

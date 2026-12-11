@@ -1,7 +1,7 @@
 // En cok okunan haberler (Cloudflare Pages Functions + D1).
-// GET /api/top?range=week|month|all  (month = bu ayın en çok okunanları)&lang=tr|en  ->  { items: [{ p: "/haber/slug/", n: 123 }, ...] }
+// GET /api/top?range=week|month|all  (month = bu ayın en çok okunanları)  ->  { items: [{ p: "/haber/slug/", n: 123 }, ...] }
 // DB ya da tablo yoksa bos doner; site sekmeyi kendiliginden gizler.
-const PATH = { tr: /^\/haber\/[a-z0-9-]{1,160}\/$/, en: /^\/en\/news\/[a-z0-9-]{1,160}\/$/ };
+const PATH = { tr: /^\/haber\/[a-z0-9-]{1,160}\/$/ };
 const json = (o) =>
   new Response(JSON.stringify(o), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 
@@ -15,8 +15,8 @@ export async function onRequestGet({ request, env }) {
   const u = new URL(request.url);
   const q = u.searchParams.get('range');
   const range = q === 'week' || q === 'month' ? q : 'all';
-  const re = u.searchParams.get('lang') === 'en' ? PATH.en : PATH.tr;
-  const like = re === PATH.en ? '/en/news/%' : '/haber/%';
+  const re = PATH.tr;
+  const like = '/haber/%';
   try {
     let rows;
     if (range === 'all') {

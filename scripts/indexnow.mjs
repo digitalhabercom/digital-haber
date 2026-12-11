@@ -11,8 +11,8 @@ async function main() {
     console.log('[indexnow] atlandı (yalnızca Cloudflare derlemesinde çalışır)');
     return;
   }
-  const urls = new Set([`${ORIGIN}/`, `${ORIGIN}/en/`]);
-  for (const f of ['dist/news-sitemap.xml', 'dist/en/news-sitemap.xml']) {
+  const urls = new Set([`${ORIGIN}/`]);
+  for (const f of ['dist/news-sitemap.xml']) {
     try {
       const xml = await readFile(f, 'utf8');
       for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) urls.add(m[1]);

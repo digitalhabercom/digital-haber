@@ -8,7 +8,7 @@ export async function GET(context) {
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
   );
   const part = (h) => {
-    const path = h.data.dil === 'en' ? '/en/news/' : '/haber/';
+    const path = '/haber/';
     return `## ${h.data.title}
 URL: ${origin}${path}${h.id}/
 Date: ${h.data.date.toISOString().slice(0, 10)}${h.data.updated ? ` (updated ${h.data.updated.toISOString().slice(0, 10)})` : ''}

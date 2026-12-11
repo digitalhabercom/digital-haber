@@ -38,7 +38,7 @@ const jsonLd = {
   name: SITE.name,
   url: origin + r.home,
   inLanguage: lang,
-  description: lang === 'en' ? SITE.descriptionEn : SITE.description,
+  description: SITE.description,
   potentialAction: {
     '@type': 'SearchAction',
     target: `${origin}${r.search}?q={search_term_string}`,
@@ -50,7 +50,7 @@ const jsonLd = {
 <Base
   title={lang === 'en' ? 'Technology News, AI and Cybersecurity' : 'Teknoloji Haberleri, Yapay Zeka ve Siber Güvenlik'}
   jsonLd={jsonLd}
-  alternates={{ tr: '/', en: '/en/' }}
+  alternates={{ tr: '/' }}
 >
   {
     all.length === 0 ? (

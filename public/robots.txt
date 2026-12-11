@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /arama/
-Disallow: /en/search/
 
 # Yapay zekâ arama ve yanıt motorları: haberlerimizi kaynak göstermelerine izin veriyoruz
 User-agent: OAI-SearchBot
@@ -28,4 +27,3 @@ Allow: /
 
 Sitemap: https://www.digitalhaber.com/sitemap-index.xml
 Sitemap: https://www.digitalhaber.com/news-sitemap.xml
-Sitemap: https://www.digitalhaber.com/en/news-sitemap.xml

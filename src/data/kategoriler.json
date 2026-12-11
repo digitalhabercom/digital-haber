@@ -1,52 +1,52 @@
 {
   "categories": [
     {
-      "name": "Yapay Zeka",
       "slug": "yapay-zeka",
-      "color": "#1199bb",
-      "desc": "",
-      "name_en": "Artificial Intelligence",
-      "desc_en": "AI models, tools and their effect on everyday life."
+      "name": "Yapay Zeka",
+      "color": "#6d28d9",
+      "desc": "Yapay zeka modelleri, araçları ve günlük hayata etkileri."
     },
     {
-      "name": "Donanım",
       "slug": "donanim",
-      "color": "#6fb309",
-      "desc": "Bilgisayar, telefon ve donanım dünyasından haberler ve alım rehberleri.",
-      "name_en": "Hardware",
-      "desc_en": "News and buying guides from the world of computers, phones and hardware."
+      "name": "Donanım",
+      "color": "#b45309",
+      "desc": "Bilgisayar, telefon ve donanım dünyasından haberler ve alım rehberleri."
     },
     {
-      "name": "Siber Güvenlik",
       "slug": "siber-guvenlik",
+      "name": "Siber Güvenlik",
       "color": "#b91c1c",
-      "desc": "Güvenlik açıkları, saldırılar ve korunma yöntemleri.",
-      "name_en": "Cybersecurity",
-      "desc_en": "Vulnerabilities, attacks and ways to protect yourself."
+      "desc": "Güvenlik açıkları, saldırılar ve korunma yöntemleri."
     },
     {
-      "name": "Mobil",
-      "slug": "mobil",
-      "color": "#cb4e0b",
-      "desc": "",
-      "name_en": "Software",
-      "desc_en": ""
+      "slug": "yazilim",
+      "name": "Yazılım",
+      "color": "#047857",
+      "desc": "Yazılım geliştirme, araçlar ve programlamaya dair rehberler."
     },
     {
-      "name": "Bulut Altyapı",
       "slug": "bulut-altyapi",
+      "name": "Bulut Altyapı",
       "color": "#0369a1",
-      "desc": "",
-      "name_en": "Cloud & Infrastructure",
-      "desc_en": ""
+      "desc": "Bulut hizmetleri, sunucular, ağlar ve yedekleme çözümleri."
     },
     {
-      "name": "Bilim",
+      "slug": "mobil",
+      "name": "Mobil",
+      "color": "#be185d",
+      "desc": "Telefonlar, tabletler ve mobil uygulamalardan haberler."
+    },
+    {
+      "slug": "oyun",
+      "name": "Oyun",
+      "color": "#0f766e",
+      "desc": "Oyun dünyasından haberler, incelemeler ve çıkış tarihleri."
+    },
+    {
       "slug": "bilim",
+      "name": "Bilim",
       "color": "#a21caf",
-      "desc": "Bilim ve uzay dünyasından teknoloji odaklı haberler.",
-      "name_en": "Science",
-      "desc_en": "Science and technology discoveries explained simply."
+      "desc": "Bilim ve uzay dünyasından teknoloji odaklı haberler."
     }
   ]
 }

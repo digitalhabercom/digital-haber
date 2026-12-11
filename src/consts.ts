@@ -3,8 +3,6 @@ export const SITE = {
   tagline: 'Teknolojinin gündemi',
   description:
     'Yapay zeka, donanım, siber güvenlik, yazılım ve bulut altyapı alanlarında güncel teknoloji haberleri, analizler ve rehberler.',
-  descriptionEn:
-    'Latest technology news, analysis and guides on artificial intelligence, hardware, cybersecurity, software and cloud infrastructure.',
   email: 'iletisim@digitalhaber.com',
   logo: '/icon-512.png',
   defaultImage: '/og-default.png',

@@ -21,7 +21,7 @@ const desc =
     : 'digitalhaber üzerindeki tüm teknoloji haberleri, yeniden eskiye sıralı.';
 ---
 
-<Base title={title} description={desc} alternates={page.custom ? { tr: `/sayfa/${page.currentPage}/` } : { tr: '/haberler/', en: '/en/latest/' }}>
+<Base title={title} description={desc} alternates={page.custom ? { tr: `/sayfa/${page.currentPage}/` } : { tr: '/haberler/' }}>
   <div class="panel panel--cat">
   <div class="page-head">
     <h1>{page.custom ? `Haberler, sayfa ${page.currentPage}` : t.allNews}</h1>

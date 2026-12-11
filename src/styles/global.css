@@ -1177,3 +1177,8 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .footer { padding: 64px 0 44px; margin-bottom: 28px; }
 .footer-bottom { margin-top: 44px; padding-top: 24px; }
 @media (max-width: 800px) { .footer { padding: 40px 0 32px; } }
+
+/* Arama sayfası: tüm mavi vurgular "Ara" butonuyla aynı renk (#0369a1) */
+.panel:has(.search-box) .page-head { border-left-color: #0369a1; }
+.search-box input:focus { outline-color: #0369a1; }
+:root[data-theme='dark'] .panel:has(.search-box) .page-head { border-left-color: #0369a1; }

@@ -4,7 +4,7 @@
       "name": "Yapay Zeka",
       "slug": "yapay-zeka",
       "color": "#1199bb",
-      "desc": "Yapay zeka modelleri, araçları ve günlük hayata etkileri.",
+      "desc": "",
       "name_en": "Artificial Intelligence",
       "desc_en": "AI models, tools and their effect on everyday life."
     },
@@ -25,36 +25,20 @@
       "desc_en": "Vulnerabilities, attacks and ways to protect yourself."
     },
     {
-      "name": "Yazılım",
-      "slug": "yazilim",
-      "color": "#047857",
-      "desc": "Yazılım geliştirme, araçlar ve programlamaya dair rehberler.",
+      "name": "Mobil",
+      "slug": "mobil",
+      "color": "#cb4e0b",
+      "desc": "",
       "name_en": "Software",
-      "desc_en": "Software development, tools and beginner-friendly guides."
+      "desc_en": ""
     },
     {
       "name": "Bulut Altyapı",
       "slug": "bulut-altyapi",
       "color": "#0369a1",
-      "desc": "Bulut hizmetleri, sunucular, ağlar ve yedekleme çözümleri.",
+      "desc": "",
       "name_en": "Cloud & Infrastructure",
-      "desc_en": "Cloud services, backups and infrastructure."
-    },
-    {
-      "name": "Mobil",
-      "slug": "mobil",
-      "color": "#be185d",
-      "desc": "Telefonlar, tabletler ve mobil uygulamalardan haberler.",
-      "name_en": "Mobile",
-      "desc_en": "Phones, tablets and mobile apps."
-    },
-    {
-      "name": "Oyun",
-      "slug": "oyun",
-      "color": "#0f766e",
-      "desc": "Oyun dünyasından haberler, incelemeler ve çıkış tarihleri.",
-      "name_en": "Gaming",
-      "desc_en": "Game news, hardware and industry trends."
+      "desc_en": ""
     },
     {
       "name": "Bilim",

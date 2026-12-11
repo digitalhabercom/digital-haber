@@ -107,7 +107,6 @@ const jsonLd = [
             {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
             <h1 class="article-title">{d.title}</h1>
             <div class="byline">
-              {d.author && <span>{t.byAuthor}: {author ? <a href={authorUrl(author.slug, lang)}><strong>{d.author}</strong></a> : <strong>{d.author}</strong>}</span>}
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
@@ -190,17 +189,6 @@ const jsonLd = [
             )
           }
 
-          {
-            author && (
-              <aside class="authorbox" aria-label={t.authorBox}>
-                {author.photo ? <img src={author.photo} alt="" width="56" height="56" loading="lazy" /> : <span class="avatar" aria-hidden="true">{author.name.charAt(0)}</span>}
-                <a href={authorUrl(author.slug, lang)}>
-                  <strong>{author.name}</strong>
-                  <small>{author.role}{author.role && author.bio ? ' · ' : ''}{author.bio}</small>
-                </a>
-              </aside>
-            )
-          }
 
           <Newsletter />
           <AdSlot pos="haber-sonu" />

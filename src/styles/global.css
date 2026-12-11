@@ -1172,3 +1172,8 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .footer { width: min(calc(100% - 2 * var(--gp)), calc(var(--wrap) - 2 * var(--gp))); margin: 0 auto 16px; border-radius: 0 0 16px 16px; }
 .footer > .wrap { padding-inline: 18px; }
 @media (max-width: 800px) { .footer > .wrap { padding-inline: 12px; } }
+/* Footer ile panel kesintisiz birleşsin, iç boşluklar rahat olsun */
+.home--panel > .panel:last-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: 32px; box-shadow: none; }
+.footer { padding: 64px 0 44px; margin-bottom: 28px; }
+.footer-bottom { margin-top: 44px; padding-top: 24px; }
+@media (max-width: 800px) { .footer { padding: 40px 0 32px; } }

@@ -29,8 +29,8 @@ const desc =
 
   <div class="cols">
     <section aria-label={t.newsList}>
-      <div class="newslist newslist--cat">
-        {page.data.map((h: any) => <NewsCard item={h} variant="row-big" />)}
+      <div class="grid4 latest5">
+        {page.data.map((h: any) => <NewsCard item={h} excerpt={false} />)}
       </div>
       {page.custom ? (
         <Pager current={page.currentPage} total={page.lastPage} />

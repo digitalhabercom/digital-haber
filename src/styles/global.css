@@ -1471,3 +1471,9 @@ main:not(:has(.panel)) {
   .side--fill .mostread { flex: 1 1 auto; display: flex; flex-direction: column; }
   .side--fill .mostread li { flex: 1 1 auto; align-items: center; }
 }
+
+/* v38: En Çok Okunanlar — ince çerçeve */
+.side > section[aria-labelledby="mostread-title"] { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 6px; }
+.side > section[aria-labelledby="mostread-title"] .sec-head { border-top: 0; padding-top: 0; margin-bottom: 4px; }
+.side > section[aria-labelledby="mostread-title"] .mostread li:first-child { padding-top: 10px; }
+:root[data-theme='dark'] .side > section[aria-labelledby="mostread-title"] { border-color: #2f3440; }

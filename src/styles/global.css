@@ -1488,7 +1488,7 @@ main:not(:has(.panel)) {
 .grid4.cat5 .story .cat { display: none; }
 
 /* Haberi dinle + Haberi paylaş + ikonlar: tek ince çerçeve, içeriği kadar geniş */
-.actions-row { display: flex; width: fit-content; max-width: 100%; flex-wrap: nowrap; align-items: center; gap: 12px; margin: 4px 0 14px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.actions-row { display: flex; width: fit-content; max-width: 100%; flex-wrap: nowrap; align-items: center; gap: 12px; margin: 4px 0 0; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .actions-row .listen { flex: none; margin: 0; padding: 4px 14px 4px 4px; border: 0; background: transparent; white-space: nowrap; }
 .actions-row .sharebar { flex: 0 1 auto; min-width: 0; gap: 12px; padding: 0 0 0 14px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; }
 .actions-row .sharebar-row { flex: 0 1 auto; justify-content: flex-start; }
@@ -1506,3 +1506,6 @@ main:not(:has(.panel)) {
 /* Dinle + paylaş çerçevesi: masaüstünde resmin (640px) üstünde ortalı, tek sütunda sütunun ortasında */
 .actions-wrap { display: flex; justify-content: center; max-width: 640px; }
 @media (max-width: 1040px) { .actions-wrap { max-width: none; } }
+
+/* Dinle + paylaş çerçevesi resme yakın dursun */
+.article-head + .fig-row { margin-top: 10px; }

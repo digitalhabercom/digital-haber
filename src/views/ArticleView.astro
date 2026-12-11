@@ -3,7 +3,6 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ShareBar from '../components/ShareBar.astro';
 import ShareModal from '../components/ShareModal.astro';
-import NewsCard from '../components/NewsCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
@@ -34,7 +33,6 @@ const sameCat = all.filter((h) => h.id !== entry.id && shareCat(h));
 const others = all.filter((h) => h.id !== entry.id && !shareCat(h));
 const pool = [...sameCat, ...others];
 const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
-const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
 
 // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
@@ -222,17 +220,6 @@ const jsonLd = [
 
   </div>
   </div>
-
-  {
-    related.length > 0 && (
-      <section class="sec panel panel--picks" aria-labelledby="ilgi">
-        <div class="sec-head"><h2 id="ilgi">{t.related}</h2></div>
-        <div class="grid4">
-          {related.map((h) => <NewsCard item={h} excerpt={false} />)}
-        </div>
-      </section>
-    )
-  }
 
   <ShareModal />
 </Base>

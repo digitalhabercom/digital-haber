@@ -1499,3 +1499,6 @@ main:not(:has(.panel)) {
   .actions-row .sharebar-row { gap: 6px; }
   .actions-row .sb-ico { width: 34px; height: 34px; flex: none; }
 }
+
+/* Haber görsellerinde köşe yuvarlama yok (ana görsel ve haber içi görseller) */
+.figure, .figure img, .article-body img, .article-body figure { border-radius: 0; }

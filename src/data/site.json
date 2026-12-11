@@ -4,5 +4,16 @@
   "yandexDogrulama": "",
   "cloudflareAnalitikToken": "",
   "gorselOptimizasyon": false,
-  "sosyal": { "x": "", "telegram": "", "whatsapp": "", "instagram": "", "youtube": "" }
+  "onesignalAppId": "",
+  "bultenBaslik": "",
+  "bultenHtml": "",
+  "footerAciklama": "",
+  "footerAciklamaEn": "",
+  "sosyal": {
+    "x": "a",
+    "telegram": "a",
+    "whatsapp": "",
+    "instagram": "a",
+    "youtube": "a"
+  }
 }

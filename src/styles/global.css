@@ -1487,15 +1487,15 @@ main:not(:has(.panel)) {
 @media (max-width: 700px) { .grid4.cat5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .grid4.cat5 .story .cat { display: none; }
 
-/* Haberi dinle + Haberi paylaş + ikonlar: tek ince çerçevenin içinde, aynı satırda */
-.actions-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; margin: 4px 0 14px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+/* Haberi dinle + Haberi paylaş + ikonlar: tek ince çerçeve, içeriği kadar geniş */
+.actions-row { display: flex; width: fit-content; max-width: 100%; flex-wrap: nowrap; align-items: center; gap: 12px; margin: 4px 0 14px; padding: 6px 10px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .actions-row .listen { flex: none; margin: 0; padding: 4px 14px 4px 4px; border: 0; background: transparent; white-space: nowrap; }
-.actions-row .sharebar { flex: 1 1 auto; min-width: 0; gap: 10px; padding: 0 0 0 14px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; }
-.actions-row .sharebar-row { flex: 1; justify-content: flex-end; }
+.actions-row .sharebar { flex: 0 1 auto; min-width: 0; gap: 12px; padding: 0 0 0 14px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: transparent; }
+.actions-row .sharebar-row { flex: 0 1 auto; justify-content: flex-start; }
 @media (max-width: 560px) {
   .actions-row { gap: 6px; padding: 4px 6px; }
   .actions-row .listen { padding: 2px 10px 2px 2px; font-size: 0.82rem; }
   .actions-row .sharebar { padding-left: 8px; }
-  .actions-row .sharebar-row { gap: 6px; justify-content: flex-start; }
+  .actions-row .sharebar-row { gap: 6px; }
   .actions-row .sb-ico { width: 34px; height: 34px; flex: none; }
 }

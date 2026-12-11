@@ -45,6 +45,9 @@ const path = haberUrl(entry.id, lang);
 const url = origin + path;
 const imgAbs = absUrl(d.image, Astro.site);
 const docTitle = `${d.title} | ${SITE.name}`;
+// Yazar seçilmişse künyede "Editör: Ad" görünür; seçilmemişse hiçbir şey gösterilmez
+const editorLabel = lang === 'en' ? 'Editor' : 'Editör';
+const showEditorLabel = Boolean(d.author) && !/edit[öo]r/i.test(d.author ?? '');
 const authorLink = author ? origin + authorUrl(author.slug, lang) : undefined;
 
 const jsonLd = [
@@ -114,6 +117,14 @@ const jsonLd = [
             <div class="byline">
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
+              {
+                d.author && (
+                  <span class="byline-author">
+                    {showEditorLabel && `${editorLabel}: `}
+                    {author ? <a href={authorUrl(author.slug, lang)}>{d.author}</a> : d.author}
+                  </span>
+                )
+              }
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
             </div>
             <button class="listen notranslate" type="button" data-listen data-audio={`/audio/${entry.id}.mp3`} data-lang={lang} data-l-play={lang === 'en' ? 'Listen to this article' : 'Haberi dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>

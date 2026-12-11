@@ -1365,3 +1365,7 @@ main:not(:has(.panel)) {
   .article-wrap { grid-template-columns: minmax(0, 1fr); }
   .article-side { display: none; }
 }
+
+/* v49: künyede editör adı */
+.byline-author a { color: inherit; font-weight: 600; }
+.byline-author a:hover { color: var(--brand); }

@@ -1480,3 +1480,9 @@ main:not(:has(.panel)) {
 
 /* v39: liste sayfalarında kategori ve tür etiketi gösterme (anasayfa ile aynı) */
 .grid4.latest5 .story .cat { display: none; }
+
+/* v40: kategori sayfaları — sırada 5 haber (dar alanda 4, telefonda 2), etiketsiz */
+.grid4.cat5 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 1400px) { .grid4.cat5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .grid4.cat5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.grid4.cat5 .story .cat { display: none; }

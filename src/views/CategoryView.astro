@@ -48,11 +48,11 @@ const jsonLd = {
 
   <div class="cols">
     <section aria-label={cat.name}>
-      <div class="newslist newslist--cat">
-        {items.map((h) => <NewsCard item={h} variant="row-big" />)}
+      <div class="grid4 cat5">
+        {items.map((h) => <NewsCard item={h} excerpt={false} />)}
       </div>
     </section>
-    <aside class="side" aria-label={t.sideAria}>
+    <aside class="side side--fill" aria-label={t.sideAria}>
       <AdSlot pos="yan-ust" />
       <MostRead items={popular} />
     </aside>

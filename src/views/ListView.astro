@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
 import MostRead from '../components/MostRead.astro';
-import AdSlot from '../components/AdSlot.astro';
 import { getNews, getPopular } from '../lib/news';
 import Pager from '../components/Pager.astro';
 import { langOf, T } from '../lib/i18n';
@@ -31,12 +30,7 @@ const desc =
   <div class="cols">
     <section aria-label={t.newsList}>
       <div class="newslist newslist--cat">
-        {page.data.map((h: any, i: number) => (
-          <Fragment>
-            <NewsCard item={h} variant="row-big" />
-            {i === 3 && <AdSlot pos="yan-alt" />}
-          </Fragment>
-        ))}
+        {page.data.map((h: any) => <NewsCard item={h} variant="row-big" />)}
       </div>
       {page.custom ? (
         <Pager current={page.currentPage} total={page.lastPage} />
@@ -48,7 +42,6 @@ const desc =
       )}
     </section>
     <aside class="side side--fill" aria-label={t.sideAria}>
-      <AdSlot pos="yan-ust" />
       <MostRead items={popular} />
     </aside>
   </div>

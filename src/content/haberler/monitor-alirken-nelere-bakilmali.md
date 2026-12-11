@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "monitör, yenileme hızı, donanım, alışveriş rehberi"
 image: "https://images.unsplash.com/photo-1614624532983-4ce03382d63d?q=80&w=1600&h=1000&auto=format&fit=crop&txt=144%20Hz&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Ahşap masada bilgisayar monitörü"
-imageCredit: "Unsplash"
 ---
 Monitör seçerken en çok sorulan şey 'hangi özellik gerçekten işime yarar?' sorusudur.
 

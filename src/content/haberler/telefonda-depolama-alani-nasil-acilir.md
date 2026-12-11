@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "telefon, depolama, android, iphone, rehber"
 image: "https://images.unsplash.com/photo-1779896412110-f4256ee89c8c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=DEPOLAMA%20DOLU&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "USB bellek takılı telefonu tutan el"
-imageCredit: "Unsplash"
 ---
 Telefonun "depolama alanı doldu" uyarısı çoğu zaman en ihtiyaç duyduğunuz anda çıkar. İyi haber şu: hiçbir önemli şeyi kaybetmeden birkaç dakikada yer açabilirsiniz.
 

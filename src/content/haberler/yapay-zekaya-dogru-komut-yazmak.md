@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "yapay zeka, prompt, yapay zeka asistanı, rehber"
 image: "https://images.unsplash.com/photo-1773332585815-f106a5d6ed6c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=PROMPT&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Masada dizüstü bilgisayarla çalışan kişi"
-imageCredit: "Unsplash"
 ---
 Yapay zeka asistanlarından aldığınız cevabın kalitesi, büyük ölçüde sorduğunuz sorunun kalitesine bağlıdır.
 

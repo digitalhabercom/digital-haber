@@ -9,7 +9,6 @@ ekKategoriler: []
 tags: "git, sürüm kontrolü, programlama, rehber"
 image: "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1600&h=1000&auto=format&fit=crop&txt=GIT&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Ekranda program kodu"
-imageCredit: "Unsplash"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

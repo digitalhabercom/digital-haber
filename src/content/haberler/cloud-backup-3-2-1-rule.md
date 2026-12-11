@@ -11,7 +11,6 @@ category: "yazilim"
 ekKategoriler:
   - siber-guvenlik
 image: "https://images.unsplash.com/photo-1698668975271-2ba9a323be6b?q=80&w=1600&h=1000&auto=format&fit=crop&txt=3-2-1&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
-imageCredit: "Unsplash"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

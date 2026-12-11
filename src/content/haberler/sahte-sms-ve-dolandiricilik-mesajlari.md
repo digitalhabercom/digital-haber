@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "siber güvenlik, dolandırıcılık, sms, phishing"
 image: "https://images.unsplash.com/photo-1525446517618-9a9e5430288b?q=80&w=1600&h=1000&auto=format&fit=crop&txt=SAHTE%20SMS&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Akıllı telefon"
-imageCredit: "Unsplash"
 ---
 Dolandırıcılar çoğu zaman sizi telaşlandırarak hızlı karar vermeye iter. Mesajın kendisinden çok, ne yapmanızı istediğine bakın.
 

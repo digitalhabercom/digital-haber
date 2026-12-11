@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "telefon, alışveriş rehberi, pil ömrü, kamera"
 image: "https://images.unsplash.com/photo-1524226108234-3cccbbbfa86d?q=80&w=1600&h=1000&auto=format&fit=crop&txt=HANG%C4%B0S%C4%B0%3F&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Masada iki telefon"
-imageCredit: "Unsplash"
 ---
 Telefon seçerken en yüksek özellik listesine değil, günlük kullanımınıza bakmak daha doğru sonuç verir.
 

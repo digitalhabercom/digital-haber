@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "yapay zeka, halüsinasyon, dil modelleri, doğrulama"
 image: "https://images.unsplash.com/photo-1757466762489-52fea38071ad?q=80&w=1600&h=1000&auto=format&fit=crop&txt=HATA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Soyut mavi ışık dalgaları"
-imageCredit: "Unsplash"
 ---
 Dil modelleri metni olasılıklara göre üretir. Bu yüzden bazen gerçekte olmayan bir bilgiyi de akıcı ve kendinden emin biçimde yazabilir.
 

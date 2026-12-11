@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "telefon, yedekleme, fotoğraf, bulut depolama"
 image: "https://images.unsplash.com/photo-1779896411979-35844de55d13?q=80&w=1600&h=1000&auto=format&fit=crop&txt=YEDEK&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Cihaza hafıza kartı takan kişi"
-imageCredit: "Unsplash"
 ---
 Fotoğraflar çoğumuz için telefondaki en değerli veridir. Yine de yedeklemek için çoğu zaman çok geç kalınır.
 

@@ -6,7 +6,6 @@ ekKategoriler: []
 tur: haber
 image: "https://images.unsplash.com/photo-1608377205619-03a0b4c4e270?q=80&w=1600&h=1000&auto=format&fit=crop&txt=AKILLI%20EV&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Elinde telefon tutan kişi"
-imageCredit: "Unsplash"
 tags: "akıllı ev, nesnelerin interneti, matter, rehber"
 ---
 Akıllı ev, ışık, priz, termostat ve kamera gibi cihazların telefondan ya da sesle yönetilebildiği bir düzendir. Her şeyi bir anda almak gerekmez.

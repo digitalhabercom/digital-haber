@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "telefon, pil ömrü, android, iphone, rehber"
 image: "https://images.unsplash.com/photo-1536692192939-f1547f1cde39?q=80&w=1600&h=1000&auto=format&fit=crop&txt=%255&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Düşük pilli telefonu tutan el"
-imageCredit: "Unsplash"
 ---
 Telefonun şarjı gün sonunu getirmiyorsa pil değiştirmek zorunda değilsiniz. Birkaç ayar çoğu zaman yeterlidir.
 

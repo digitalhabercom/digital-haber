@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "ssd, nvme, sata, depolama"
 image: "https://images.unsplash.com/photo-1583474884909-230dac058b63?q=80&w=1600&h=1000&auto=format&fit=crop&txt=NVMe%20%C2%B7%20SATA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Elektronik devre cihazı"
-imageCredit: "Unsplash"
 ---
 İki SSD de HDD'den çok daha hızlıdır. Aralarındaki fark ise bağlantı biçiminden gelir.
 

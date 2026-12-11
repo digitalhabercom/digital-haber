@@ -6,7 +6,6 @@ ekKategoriler: []
 tur: haber
 image: "https://images.unsplash.com/photo-1654441895019-62a3d20846dd?q=80&w=1600&h=1000&auto=format&fit=crop&txt=TELESKOP&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Yıldızlar altında teleskop başında bir kişi"
-imageCredit: "Unsplash"
 tags: "teleskop, astronomi, gözlem, rehber"
 ---
 Gökyüzü gözlemi için pahalı bir ekipmanla başlamak şart değildir. Önce çıplak gözle ve bir dürbünle gökyüzünü tanımak işinizi kolaylaştırır.

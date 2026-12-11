@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "wi-fi, modem, internet hızı, rehber"
 image: "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?q=80&w=1600&h=1000&auto=format&fit=crop&txt=Wi-Fi&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Masa üzerinde beyaz modem"
-imageCredit: "Unsplash"
 ---
 İnternet paketiniz hızlı olduğu halde Wi-Fi yavaşsa sorun çoğu zaman paket değil, kablosuz ağın kendisidir.
 

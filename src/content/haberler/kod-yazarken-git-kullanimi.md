@@ -17,7 +17,6 @@ ekKategoriler: []
 tags: "git, git komutları, sürüm kontrolü, programlama"
 image: "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?q=80&w=1600&h=1000&auto=format&fit=crop&txt=git%20commit&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Dizüstü bilgisayarda çalışan kişi"
-imageCredit: "Unsplash"
 ---
 
 Git ile çalışmaya yeni başlıyorsanız bu komutlar günlük işlerin büyük kısmını karşılar.

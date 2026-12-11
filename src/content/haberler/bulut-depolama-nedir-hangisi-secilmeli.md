@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "bulut depolama, bulut, yedekleme, rehber"
 image: "https://images.unsplash.com/photo-1762163516269-3c143e04175c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=CLOUD&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Yeşil ışıklı sunucu kabini"
-imageCredit: "Unsplash"
 ---
 Bulut depolama, dosyalarınızı yalnızca bilgisayarınızda değil, internet üzerindeki güvenli sunucularda da saklamanıza imkân verir.
 

@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "oyun, fps, performans, ekran kartı"
 image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?q=80&w=1600&h=1000&auto=format&fit=crop&txt=FPS&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Bilgisayarda FPS oyunu oynayan kişi"
-imageCredit: "Unsplash"
 ---
 Oyunlarda kareler aniden düşüyor ve takılmalar başlıyorsa, donanımı değiştirmeden önce bu listeye bakın.
 

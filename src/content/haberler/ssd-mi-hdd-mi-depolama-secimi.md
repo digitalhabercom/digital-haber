@@ -8,7 +8,6 @@ ekKategoriler: []
 tags: "ssd, hdd, depolama, donanım"
 image: "https://images.unsplash.com/photo-1758159234917-0c76ccd29051?q=80&w=1600&h=1000&auto=format&fit=crop&txt=SSD%20vs%20HDD&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Anakart yakın çekimi"
-imageCredit: "Unsplash"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

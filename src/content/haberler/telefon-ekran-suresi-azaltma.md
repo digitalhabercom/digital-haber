@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "telefon, ekran süresi, dijital sağlık, rehber"
 image: "https://images.unsplash.com/photo-1622534138722-895a7deb9f49?q=80&w=1600&h=1000&auto=format&fit=crop&txt=EKRAN%20S%C3%9CRES%C4%B0&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Elinde telefon tutan kişi"
-imageCredit: "Unsplash"
 ---
 Telefonu bırakmak zorunda değilsiniz. Ama bilinçli kullanmak, günlük zamanınızı geri kazandırabilir.
 

@@ -6,7 +6,6 @@ ekKategoriler: []
 tur: haber
 image: "https://images.unsplash.com/photo-1532798369041-b33eb576ef16?q=80&w=1600&h=1000&auto=format&fit=crop&txt=KANLI%20AY&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Gece gökyüzünde kızıl Ay"
-imageCredit: "Unsplash"
 tags: "ay, ay tutulması, astronomi, gökbilim"
 ---
 Ay tutulması, Dünya'nın Güneş ile Ay arasına girip gölgesini Ay'ın üzerine düşürmesiyle oluşur. Yalnızca dolunay evresinde gerçekleşebilir.

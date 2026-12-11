@@ -6,7 +6,6 @@ ekKategoriler: []
 tur: haber
 image: "https://images.unsplash.com/photo-1548625361-58a9b86aa83b?q=80&w=1600&h=1000&auto=format&fit=crop&txt=I%C5%9EIK%20YILI&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Dağların üzerinde Samanyolu"
-imageCredit: "Unsplash"
 tags: "uzay, astronomi, ışık yılı, gökbilim"
 ---
 Işık yılı bir zaman değil, mesafe birimidir: ışığın boşlukta bir yılda aldığı yoldur. Bu da yaklaşık 9,46 trilyon kilometre eder.

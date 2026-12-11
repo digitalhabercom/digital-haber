@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "siber güvenlik, windows, güncelleme, şifreleme"
 image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=1600&h=1000&auto=format&fit=crop&txt=G%C3%9CVENL%C4%B0K&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Açık dizüstü bilgisayar"
-imageCredit: "Unsplash"
 ---
 Güvenlik için pahalı bir yazılıma ihtiyacınız olmayabilir. Çoğu zaman doğru ayarlar yeterlidir.
 

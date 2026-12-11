@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "wi-fi, wi-fi 6, wi-fi 7, modem"
 image: "https://images.unsplash.com/photo-1516044734145-07ca8eef8731?q=80&w=1600&h=1000&auto=format&fit=crop&txt=Wi-Fi%207&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Işıkları yanan modem"
-imageCredit: "Unsplash"
 ---
 Her yeni Wi-Fi standardı daha yüksek hız ve daha iyi verimlilik vaat eder. Peki sizin işinize yarar mı?
 

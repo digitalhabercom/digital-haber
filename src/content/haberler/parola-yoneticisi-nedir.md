@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "siber güvenlik, parola, parola yöneticisi, hesap güvenliği"
 image: "https://images.unsplash.com/photo-1548092372-0d1bd40894a3?q=80&w=1600&h=1000&auto=format&fit=crop&txt=KASA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Açık dizüstü bilgisayar ekranı"
-imageCredit: "Unsplash"
 ---
 Onlarca hesap için farklı parolaları aklınızda tutmanız mümkün değil. Parola yöneticisi bu yükü sizin yerinize taşır.
 

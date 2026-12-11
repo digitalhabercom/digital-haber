@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "ekran kartı, gpu, donanım, oyun"
 image: "https://images.unsplash.com/photo-1741392075937-bb51b543aa18?q=80&w=1600&h=1000&auto=format&fit=crop&txt=GPU&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Bilgisayara takılı ekran kartı"
-imageCredit: "Unsplash"
 ---
 Her bilgisayarda bir grafik birimi vardır, ama herkesin güçlü bir ekran kartına ihtiyacı yoktur.
 

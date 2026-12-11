@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "whatsapp, iki adımlı doğrulama, hesap güvenliği, rehber"
 image: "https://images.unsplash.com/photo-1627673587924-179964288db6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=WhatsApp%20PIN&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Akıllı telefon"
-imageCredit: "Unsplash"
 ---
 WhatsApp hesaplarının ele geçirilmesindeki en yaygın yol, doğrulama kodunun bir dolandırıcıya verilmesidir. İki adımlı doğrulama, koda ek olarak sizin belirlediğiniz bir PIN istediği için bu saldırıyı büyük ölçüde engeller.
 

@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "siber güvenlik, iki adımlı doğrulama, hesap güvenliği"
 image: "https://images.unsplash.com/photo-1512439408685-2e399291a4e6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=2FA&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Siyah akıllı telefon"
-imageCredit: "Unsplash"
 ---
 Parola tek başına yeterli değildir. İkinci bir adım, hesabınızı ele geçirmeyi çok daha zorlaştırır.
 

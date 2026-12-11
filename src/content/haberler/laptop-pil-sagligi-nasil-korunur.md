@@ -10,7 +10,6 @@ ekKategoriler: []
 tags: "dizüstü bilgisayar, pil ömrü, donanım, rehber"
 image: "https://images.unsplash.com/photo-1773332585815-f106a5d6ed6c?q=80&w=1600&h=1000&auto=format&fit=crop&txt=P%C4%B0L%20%2580&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Dizüstü bilgisayarla çalışan kişi"
-imageCredit: "Unsplash"
 ---
 Dizüstü bilgisayar pilleri zamanla yıpranır. Ama doğru alışkanlıklar bu süreyi yavaşlatır.
 

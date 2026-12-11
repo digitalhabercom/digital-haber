@@ -11,7 +11,6 @@ ekKategoriler:
 tags: "siber güvenlik, vpn, gizlilik, internet"
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1600&h=1000&auto=format&fit=crop&txt=VPN&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Turkuaz ışıklı elektronik panel"
-imageCredit: "Unsplash"
 ---
 VPN, internet trafiğinizi şifreleyerek bir sunucu üzerinden geçiren bir hizmettir. Doğru anlaşıldığında yararlı, yanlış anlaşıldığında yanıltıcı olabilir.
 

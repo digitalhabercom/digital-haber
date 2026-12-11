@@ -7,7 +7,6 @@ ekKategoriler:
 tur: haber
 image: "https://images.unsplash.com/photo-1519558260268-cde7e03a0152?q=80&w=1600&h=1000&auto=format&fit=crop&txt=AKILLI%20HOPARL%C3%96R&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Akıllı hoparlör ve telefon"
-imageCredit: "Unsplash"
 tags: "akıllı hoparlör, sesli asistan, gizlilik, akıllı ev"
 ---
 Akıllı hoparlörler, uyandırma sözcüğünü duyabilmek için mikrofonlarıyla ortamı dinlemede bekler. Birkaç ayar, kontrolün sizde kalmasını sağlar.

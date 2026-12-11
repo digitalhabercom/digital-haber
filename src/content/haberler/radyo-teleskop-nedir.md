@@ -6,7 +6,6 @@ ekKategoriler: []
 tur: haber
 image: "https://images.unsplash.com/photo-1609000142140-fb449c139c82?q=80&w=1600&h=1000&auto=format&fit=crop&txt=RADYO%20TELESKOP&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
 imageAlt: "Gece arazide çanak anten"
-imageCredit: "Unsplash"
 tags: "radyo teleskop, astronomi, uzay araştırmaları, gökbilim"
 ---
 Gök cisimleri yalnızca görünür ışık yaymaz. Radyo teleskoplar, evrenden gelen radyo dalgalarını büyük çanaklar veya anten dizileriyle toplar.

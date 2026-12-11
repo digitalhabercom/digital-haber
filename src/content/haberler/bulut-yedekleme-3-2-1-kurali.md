@@ -6,7 +6,7 @@ image: https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&
 imageAlt: Devre kartı üzerinde işlemci
 imageCredit: ''
 date: 2026-11-10T16:00:00+03:00
-author: digitalhaber Editör
+author: ''
 featured: true
 popular: false
 draft: false

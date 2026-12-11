@@ -115,14 +115,7 @@ const jsonLd = [
             <div class="byline">
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
-              {
-                d.author && (
-                  <span class="byline-author">
-                    {showEditorLabel && `${editorLabel}: `}
-                    {author ? <a href={authorUrl(author.slug, lang)}>{d.author}</a> : d.author}
-                  </span>
-                )
-              }
+              {/* Editör/yazar yukarıda gösterilmez; seçilirse haberin altındaki yazar kutusunda görünür */}
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
             </div>
             <div class="actions-wrap">

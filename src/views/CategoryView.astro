@@ -39,7 +39,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={lang === 'en' ? `${cat.name} News` : `${cat.name} Haberleri`} description={desc} jsonLd={jsonLd} alternates={alternates}>
+<Base title={lang === 'en' ? `${cat.name} News` : `${cat.name} Haberleri`} description={desc} jsonLd={jsonLd} alternates={alternates} noindex={items.length === 0}>
   <div class="panel panel--cat">
   <div class="page-head">
     <h1>{cat.name}</h1>
@@ -51,6 +51,7 @@ const jsonLd = {
       <div class="grid4 cat5">
         {items.map((h) => <NewsCard item={h} excerpt={false} />)}
       </div>
+      {items.length === 0 && <p class="cat-empty">Bu kategoride henüz haber yok. Çok yakında burada olacak.</p>}
     </section>
     <aside class="side side--fill" aria-label={t.sideAria}>
       <AdSlot pos="yan-ust" />

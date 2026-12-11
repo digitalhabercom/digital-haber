@@ -2,10 +2,9 @@
 import CategoryView from '../../views/CategoryView.astro';
 import { CATEGORIES, getNews } from '../../lib/news';
 
-// Yalnızca haberi olan kategoriler için sayfa üretilir (boş sayfa Google'da değersiz görünür)
 export async function getStaticPaths() {
-  const all = await getNews('tr');
-  return CATEGORIES.filter((c) => all.some((h) => h.data.categories.includes(c.slug))).map((c) => ({
+  // Menüde göründükleri için yazısı olmayan kategoriler için de sayfa üretilir (boş sayfa noindex'tir)
+  return CATEGORIES.map((c) => ({
     params: { cat: c.slug },
     props: { slug: c.slug },
   }));

@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import HeaderSearch from '../components/HeaderSearch.astro';
 import Markets from '../components/Markets.astro';
 import { SITE } from '../consts';
-import { activeCategories, getNews, TURLER, turUrl, haberUrl, absUrl, catUrl, SITE_CFG } from '../lib/news';
+import { catsFor, getNews, TURLER, turUrl, haberUrl, absUrl, catUrl, SITE_CFG } from '../lib/news';
 import { langOf, T, ROUTES } from '../lib/i18n';
 
 interface Props {
@@ -57,7 +57,7 @@ const origin = Astro.site?.href.replace(/\/$/, '') ?? '';
 
 const all = await getNews(lang);
 const latest = all.slice(0, 8);
-const navCats = activeCategories(all, lang);
+const navCats = catsFor(lang); // tüm kategoriler menüde görünür (yazısı olmasa da)
 const navTurler = lang === 'tr' ? ['rehber', 'karsilastirma', 'analiz', 'inceleme'].filter((k) => all.some((h) => h.data.tur === k)) : [];
 
 // Dil bağlantıları: sayfanın kendi adresi + (varsa) diğer dildeki karşılığı

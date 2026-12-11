@@ -26,7 +26,7 @@ const r = ROUTES[lang];
 
 <script>
   // Her sayfa yenilemesinde farklı haberler gösterir. Sayfa HTML'inde hazır gelen liste, tarayıcıda karıştırılır.
-  type Item = { id: string; t: string; u: string; c: string; col: string; i: string; dt: string; rm: number };
+  type Item = { id: string; t: string; u: string; c: string; col: string; i: string; dt: string; iso?: string; rm: number };
   const grid = document.getElementById('picks');
   if (grid) {
     const count = Number(grid.dataset.count) || 8;
@@ -58,6 +58,7 @@ const r = ROUTES[lang];
       const h3 = document.createElement('h3'); h3.textContent = it.t;
       const meta = document.createElement('div'); meta.className = 'meta';
       const time = document.createElement('time'); time.textContent = it.dt;
+      if (it.iso) { time.setAttribute('datetime', it.iso); time.setAttribute('data-rel', ''); }
       meta.append(time);
       body.append(cat, h3, meta);
       a.append(wrap, body);
@@ -73,6 +74,7 @@ const r = ROUTES[lang];
         const picks = shuffle([...pool]).slice(0, count);
         if (!picks.length) return;
         grid.replaceChildren(...picks.map(card));
+        (window as unknown as { __rel?: () => void }).__rel?.(); // "2 saat önce" / "Dün" biçimine çevir
       })
       .catch(() => { /* hazır liste kalır */ });
   }

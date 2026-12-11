@@ -400,6 +400,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
     });
   };
   rel();
+  (window as unknown as { __rel?: () => void }).__rel = rel;
 
   // Mobil menü (hamburger): tıklayınca kategoriler açılır
   const navBtn = document.getElementById('nav-toggle');

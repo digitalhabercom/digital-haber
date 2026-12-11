@@ -20,6 +20,7 @@ export async function GET() {
     i: h.data.image,
     s: h.data.tags.join(' '),
     dt: h.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', timeZone: TZ }),
+    iso: h.data.date.toISOString(),
     rm: mins(h.body),
   }));
   return new Response(JSON.stringify(items), {

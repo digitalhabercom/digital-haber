@@ -1463,3 +1463,23 @@ main:not(:has(.panel)) {
 @media (max-width: 700px) { .grid4.latest5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cols > .main-col { min-width: 0; }
 .main-col .sec { margin: 0; }
+
+/* v37: sayfa listeleri — reklam haber listesinin içinde, En Çok Okunanlar listenin sonuna kadar uzar */
+.newslist.newslist--cat { grid-auto-flow: dense; }
+.newslist--cat > .ad { grid-column: 2; grid-row: span 4; width: 100%; max-width: none; margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+.newslist--cat > .ad > a,
+.newslist--cat > .ad > .ad-custom { position: relative; flex: 1 1 auto; min-height: 0; display: block; overflow: hidden; }
+.newslist--cat > .ad > a img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; }
+.newslist--cat > .ad .ad-box { min-height: 0; flex: 1 1 auto; }
+@media (min-width: 981px) {
+  .side--fill { display: flex; flex-direction: column; }
+  .side--fill > section { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .side--fill .mostread { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .side--fill .mostread li { flex: 1 1 auto; align-items: center; }
+}
+@media (max-width: 720px) {
+  .newslist.newslist--cat { grid-template-columns: 1fr; }
+  .newslist--cat > .ad { grid-column: 1; grid-row: span 1; min-height: 0; }
+  .newslist--cat > .ad > a { min-height: 0; }
+  .newslist--cat > .ad > a img { position: static; margin-inline: auto; display: block; max-height: 300px; }
+}

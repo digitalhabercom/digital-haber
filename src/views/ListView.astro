@@ -32,7 +32,12 @@ const desc =
   <div class="cols">
     <section aria-label={t.newsList}>
       <div class="newslist newslist--cat">
-        {page.data.map((h: any) => <NewsCard item={h} variant="row-big" />)}
+        {page.data.map((h: any, i: number) => (
+          <Fragment>
+            <NewsCard item={h} variant="row-big" />
+            {i === 3 && <AdSlot pos="yan-alt" />}
+          </Fragment>
+        ))}
       </div>
       {page.custom ? (
         <Pager current={page.currentPage} total={page.lastPage} />
@@ -43,10 +48,9 @@ const desc =
         </nav>
       )}
     </section>
-    <aside class="side" aria-label={t.sideAria}>
+    <aside class="side side--fill" aria-label={t.sideAria}>
       <AdSlot pos="yan-ust" />
       <MostRead items={popular} />
-      <div class="stick"><AdSlot pos="yan-alt" /></div>
     </aside>
   </div>
   </div>

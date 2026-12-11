@@ -1182,3 +1182,6 @@ a.pg:hover { border-color: #0369a1; color: #0369a1; }
 .panel:has(.search-box) .page-head { border-left-color: #0369a1; }
 .search-box input:focus { outline-color: #0369a1; }
 :root[data-theme='dark'] .panel:has(.search-box) .page-head { border-left-color: #0369a1; }
+
+/* Aşağı kayınca gelen sonraki haberlerde yandaki benzer haber kutuları gösterilmez, o alan boş kalır */
+#stream > article.art ~ article.art .sim-grid { display: none; }

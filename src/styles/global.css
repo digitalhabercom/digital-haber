@@ -1250,3 +1250,37 @@ main:not(:has(.panel)) {
 :root[data-theme='dark'] .newslist.newslist--cat > .story-row.story-row--big,
 :root[data-theme='dark'] .grid4 > .story { background: #20242d; border-color: #2f3440; }
 :root[data-theme='dark'] .panel .page-head { background: #1d2129; border-color: #2a2f3a; border-left-color: var(--brand); }
+
+/* ---------- v39: haber sayfası görsel alanı küçüldü (Öneri 1) ---------- */
+/* Ana görsel: en çok 300 px yüksekliğinde, kırpılarak sığar */
+.media-row { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; align-items: start; }
+.media-row .figure img { aspect-ratio: 16 / 9; height: auto; max-height: 300px; width: 100%; object-fit: cover; }
+/* Yan haberler: büyük görsel kartlar yerine küçük resimli satırlar */
+.sim-grid { display: flex; flex-direction: column; grid-template-rows: none; gap: 8px; }
+.sim { display: flex; align-items: center; gap: 12px; min-height: 0; height: 68px; padding: 6px; border-radius: 10px; background: #f6f7f9; border: 1px solid #e6e8ec; color: var(--ink); }
+.sim::after { display: none; }
+.sim img { position: static; flex: none; width: 88px; height: 100%; border-radius: 7px; object-fit: cover; }
+.sim:hover img { transform: none; }
+.sim-body { position: static; padding: 0; gap: 2px; min-width: 0; }
+.sim-cat { padding: 0; background: none; color: var(--c, var(--brand)); font-size: 0.68rem; }
+.sim-title { font-size: 0.88rem; font-weight: 600; -webkit-line-clamp: 2; }
+.sim:hover .sim-title { color: var(--brand); }
+:root[data-theme='dark'] .sim { background: #20242d; border-color: #2f3440; }
+@media (max-width: 900px) {
+  .media-row { grid-template-columns: 1fr; }
+  .sim-grid { grid-auto-rows: auto; }
+  .media-row .figure img { max-height: 240px; }
+}
+
+/* ---------- v40: görsel ve yan haberler aynı yükseklikte, ikisi de daha küçük ---------- */
+.media-row { --mh: clamp(210px, 17vw, 250px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.media-row .figure img { aspect-ratio: auto; height: var(--mh); max-height: none; width: 100%; object-fit: cover; object-position: center 30%; }
+.sim-grid { display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; height: var(--mh); }
+.sim { height: auto; min-height: 0; padding: 5px; gap: 10px; }
+.sim img { width: 76px; }
+.sim-title { font-size: 0.84rem; line-height: 1.25; }
+.sim-cat { font-size: 0.64rem; }
+@media (max-width: 900px) {
+  .media-row { --mh: 200px; grid-template-columns: 1fr; }
+  .sim-grid { height: auto; grid-template-rows: none; grid-auto-rows: 56px; }
+}

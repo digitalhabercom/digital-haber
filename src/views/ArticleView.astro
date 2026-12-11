@@ -210,7 +210,7 @@ const jsonLd = [
           <p class="tp-cap" data-cap></p>
           {tpPopular.map((h, k) => (
             <a class="tp-it" href={haberUrl(h.id, lang)}>
-              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /><span class="tp-n">{k + 1}</span></span>
+              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
               <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
             </a>
           ))}
@@ -542,7 +542,7 @@ const jsonLd = [
         var a = el('a', 'tp-it'); a.href = it.p;
         var im = el('span', 'tp-img'); var g = document.createElement('img');
         g.src = d[1]; g.alt = ''; g.width = 160; g.height = 114; g.loading = 'lazy'; g.decoding = 'async';
-        im.appendChild(g); im.appendChild(el('span', 'tp-n', String(k + 1)));
+        im.appendChild(g);
         var b = el('span', 'tp-b'); b.appendChild(el('span', 'tp-t', d[0]));
         b.appendChild(el('span', 'tp-m', fmt(it.n) + ' ' + reads));
         a.appendChild(im); a.appendChild(b); panel.appendChild(a);

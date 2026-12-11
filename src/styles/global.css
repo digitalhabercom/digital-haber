@@ -1561,3 +1561,6 @@ main:not(:has(.panel)) {
 @media (max-width: 1000px) { .grid5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .grid5 .story .cat { display: none; }
+
+/* Yan sütundaki sıra numaraları kaldırıldı */
+.tp-n { display: none; }

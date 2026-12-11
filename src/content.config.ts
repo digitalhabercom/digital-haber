@@ -14,7 +14,8 @@ const base = z.object({
   date: z.coerce.date(),
   updated: optDate,
   category: z.string(), // ANA kategori (listedeki ilk kategori); liste panelden yönetilir (Ayarlar → Kategoriler)
-  categories: z.array(z.string()).default([]), // haberin tüm kategorileri (ana kategori dahil)
+  ekKategoriler: z.array(z.string()).default([]), // panelden seçilen ek kategoriler (isteğe bağlı)
+  categories: z.array(z.string()).default([]), // haberin tüm kategorileri (ana kategori + ekler)
   image: z.string(), // manşet / kapak görseli: /uploads/dosya.jpg veya https://...
   imageAlt: z.string().optional(),
   imageCredit: z.string().optional(),
@@ -35,15 +36,15 @@ const base = z.object({
   translationOf: z.string().optional(), // İngilizce haberde: Türkçe haberin kodu (dil bağlantısı için)
 });
 
-// Kategori tek değer ya da liste olabilir: category: yazilim  veya  category: [yazilim, siber-guvenlik]
+// Ana kategori: category. Ek kategoriler: ekKategoriler (liste). category tek değer ya da liste olabilir.
 const schema = z.preprocess((raw) => {
   if (!raw || typeof raw !== 'object') return raw;
   const o = { ...(raw as Record<string, unknown>) };
-  const list = (Array.isArray(o.category) ? o.category : [o.category])
-    .map((x) => String(x ?? '').trim())
-    .filter((x, i, a) => x && a.indexOf(x) === i);
+  const toList = (v: unknown) => (Array.isArray(v) ? v : [v]).map((x) => String(x ?? '').trim()).filter(Boolean);
+  const list = [...toList(o.category), ...toList(o.ekKategoriler)].filter((x, i, a) => a.indexOf(x) === i);
   o.categories = list;
   o.category = list[0];
+  o.ekKategoriler = toList(o.ekKategoriler);
   return o;
 }, base);
 

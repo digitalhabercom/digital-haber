@@ -1355,3 +1355,13 @@ main:not(:has(.panel)) {
 /* v47b: kart zemini sayfayla aynı renk, sadece ince çerçeve */
 .article-col { background: transparent; box-shadow: none; border: 1px solid #dfe3ea; }
 :root[data-theme='dark'] .article-col { background: transparent; border-color: #2f3440; }
+
+/* ---------- v48: sağ sütun = reklam alanı (300x600, sticky) ---------- */
+.article-wrap { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.article-wrap--solo { grid-template-columns: minmax(0, 1fr); }
+.article-col { max-width: none; }
+.article-side { min-width: 0; align-self: stretch; }
+@media (max-width: 1040px) {
+  .article-wrap { grid-template-columns: minmax(0, 1fr); }
+  .article-side { display: none; }
+}

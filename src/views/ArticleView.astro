@@ -5,6 +5,7 @@ import ShareBar from '../components/ShareBar.astro';
 import ShareModal from '../components/ShareModal.astro';
 import NewsCard from '../components/NewsCard.astro';
 import AdSlot from '../components/AdSlot.astro';
+import ads from '../data/reklam.json';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
 import {
@@ -34,6 +35,10 @@ const pool = [...sameCat, ...others];
 const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
 const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
 const queue = queueFor(all, entry, 12, lang);
+
+// Sağ sütun: panelden yönetilen 300x600 reklam alanı ("Yan sütun alt"); tanımlı değilse sütun hiç açılmaz
+const sideCfg = ((ads as any).alanlar?.['yan-alt'] ?? {}) as { banner?: string; link?: string; html?: string };
+const hasSideAd = Boolean((sideCfg.html && sideCfg.html.trim()) || (sideCfg.banner && sideCfg.link) || (ads as any).showPlaceholders || import.meta.env.DEV);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const path = haberUrl(entry.id, lang);
@@ -97,7 +102,7 @@ const jsonLd = [
   <nav class="crumbs" aria-label={t.breadcrumb}>
     <a href={r.home}>{t.homeCrumb}</a> / <a href={catUrl(c.slug, lang)}>{c.name}</a>
   </nav>
-  <div class="article-wrap">
+  <div class={`article-wrap${hasSideAd ? '' : ' article-wrap--solo'}`}>
 
     <div class="article-col">
       <div id="stream" data-queue={JSON.stringify(queue)} data-json={r.searchJson}>
@@ -195,6 +200,14 @@ const jsonLd = [
         <button class="btn btn--ghost" id="loadmore-btn" type="button">{t.loadMore}</button>
       </div>
     </div>
+
+    {
+      hasSideAd && (
+        <div class="article-side">
+          <div class="stick"><AdSlot pos="yan-alt" /></div>
+        </div>
+      )
+    }
 
 
   </div>

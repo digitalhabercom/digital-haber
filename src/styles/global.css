@@ -1409,3 +1409,10 @@ main:not(:has(.panel)) {
 .tp-cap { margin: 8px 0 2px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em; text-transform: capitalize; color: var(--muted); }
 .side-ad { position: sticky; top: 72px; margin-top: 16px; }
 .side-ad:empty { display: none; }
+
+/* v52: haber sayfası sağ sütun reklamı resmin boyutuna uyar (kısa ya da uzun); sabit 600px yükseklik yok */
+.side-ad .ad { max-width: 320px; }
+.side-ad .ad--tall > a, .side-ad .ad--tall > .ad-custom { min-height: 0; display: block; }
+.side-ad .ad img { display: block; width: 100%; height: auto; max-width: 320px; margin-inline: auto; }
+.side-ad .ad--tall .ad-box { min-height: 250px; }
+.side-ad.is-tall { position: static; }

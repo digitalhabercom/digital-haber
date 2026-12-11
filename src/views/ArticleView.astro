@@ -599,6 +599,19 @@ const jsonLd = [
 </script>
 
 <script is:inline>
+  // Sağ sütun reklamı ekrandan uzunsa sabitlenmez (altı kesilmesin), kısaysa kaydırırken ekranda kalır.
+  (function () {
+    var box = document.querySelector('.side-ad');
+    if (!box) return;
+    function check() { box.classList.toggle('is-tall', box.offsetHeight > window.innerHeight - 96); }
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+    box.addEventListener('load', check, true);
+    check();
+  })();
+</script>
+
+<script is:inline>
   // Okunma sayısı: bir haber oturum başına bir kez sayılır. Sayaç kurulu değilse hiçbir şey göstermez.
   (function () {
     var el = document.querySelector('[data-views]');

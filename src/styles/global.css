@@ -1307,3 +1307,18 @@ main:not(:has(.panel)) {
 @media (max-width: 900px) {
   .media-row { --mh: 200px; grid-template-columns: 1fr; }
 }
+
+/* ---------- v44: yan taraf "İlginizi çekebilir" çerçevesi, 3 haber, daha dar sütun ---------- */
+.media-row { --mh: clamp(260px, 21vw, 310px); grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.sim-grid { grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: 0; padding: 10px 12px 6px; background: #f6f7f9; border: 1px solid #e6e8ec; border-radius: 12px; }
+.sim-grid::before { content: attr(data-title); display: block; padding: 0 2px 8px; font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+.sim { background: transparent; border: 0; border-top: 1px solid #e6e8ec; border-radius: 0; padding: 6px 2px; }
+.sim:hover { background: transparent; }
+.sim img { width: 92px; }
+:root[data-theme='dark'] .sim-grid { background: #20242d; border-color: #2f3440; }
+:root[data-theme='dark'] .sim { background: transparent; border-top-color: #2f3440; }
+@media (max-width: 900px) {
+  .media-row { --mh: 200px; grid-template-columns: 1fr; }
+  .sim-grid { height: auto; grid-template-rows: auto; }
+  .sim { height: 64px; }
+}

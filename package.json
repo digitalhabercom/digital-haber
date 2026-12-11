@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/indexnow.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "tts": "node scripts/tts.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.0",

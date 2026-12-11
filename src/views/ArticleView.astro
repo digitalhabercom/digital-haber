@@ -111,7 +111,7 @@ const jsonLd = [
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
             </div>
-            <button class="listen notranslate" type="button" data-listen data-lang={lang} data-l-play={lang === 'en' ? 'Listen to this article' : 'Haberi dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>
+            <button class="listen notranslate" type="button" data-listen data-audio={`/audio/${entry.id}.mp3`} data-lang={lang} data-l-play={lang === 'en' ? 'Listen to this article' : 'Haberi dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>
               <span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
               <span class="listen-txt">{lang === 'en' ? 'Listen to this article' : 'Haberi dinle'}</span> <small>· {readMins(entry.body)} {t.readMin}</small>
             </button>
@@ -125,8 +125,8 @@ const jsonLd = [
             </figure>
             {
               similar.length > 0 && (
-                <div class="sim-grid" aria-label={t.related}>
-                  {similar.map((h) => {
+                <div class="sim-grid" aria-label={t.related} data-title={t.related}>
+                  {similar.slice(0, 3).map((h) => {
                     const hc = catOf(h.data.category, lang);
                     return (
                       <a class="sim" href={haberUrl(h.id, lang)} style={`--c:${hc.color}`}>
@@ -219,55 +219,95 @@ const jsonLd = [
 </Base>
 
 <script>
-  // Haberi dinle: tarayıcının kendi sesiyle okur (ek hizmet yok)
+  // Haberi dinle: önce hazır kadın sesi mp3 (/audio/<haber>.mp3: tr = Emel, en = Ava), yoksa tarayıcının sesi
   const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
   let activeBtn: HTMLElement | null = null;
+  let audioEl: HTMLAudioElement | null = null;
   const resetBtn = (b: HTMLElement | null) => {
     if (!b) return;
     b.classList.remove('is-on');
     const txt = b.querySelector('.listen-txt');
     if (txt) txt.textContent = b.dataset.lPlay || '';
   };
-  const stopListen = () => { try { synth?.cancel(); } catch {} resetBtn(activeBtn); activeBtn = null; };
-  if (!synth) {
-    document.querySelectorAll<HTMLElement>('[data-listen]').forEach((b) => (b.hidden = true));
-  } else {
-    document.addEventListener('click', (e) => {
-      const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-listen]');
-      if (!btn) return;
-      if (activeBtn === btn) { stopListen(); return; }
-      stopListen();
-      const art = btn.closest('article.art');
-      if (!art) return;
-      const lang = btn.dataset.lang === 'en' ? 'en-US' : 'tr-TR';
-      const text = [
-        art.querySelector('.article-title')?.textContent,
-        art.querySelector('.lead')?.textContent,
-        art.querySelector('.article-body')?.textContent,
-      ].filter(Boolean).join('. ').replace(/\s+/g, ' ').trim();
-      // Uzun metin bazı tarayıcılarda yarıda kesilir; cümle cümle okut
-      const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
-      const chunks: string[] = [];
-      let cur = '';
-      for (const p of parts) {
-        if ((cur + p).length > 200 && cur) { chunks.push(cur); cur = p; } else cur += p;
-      }
-      if (cur) chunks.push(cur);
-      const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)));
-      activeBtn = btn;
-      btn.classList.add('is-on');
-      const txt = btn.querySelector('.listen-txt');
-      if (txt) txt.textContent = btn.dataset.lStop || '';
-      chunks.forEach((c, i) => {
-        const u = new SpeechSynthesisUtterance(c);
-        u.lang = lang;
-        if (voice) u.voice = voice;
-        if (i === chunks.length - 1) { u.onend = () => { if (activeBtn === btn) { resetBtn(btn); activeBtn = null; } }; }
-        synth.speak(u);
-      });
+  const stopListen = () => {
+    try { synth?.cancel(); } catch {}
+    if (audioEl) { try { audioEl.pause(); } catch {} audioEl = null; }
+    resetBtn(activeBtn);
+    activeBtn = null;
+  };
+  const finish = (btn: HTMLElement) => { if (activeBtn === btn) { resetBtn(btn); activeBtn = null; audioEl = null; } };
+
+  const speakText = (btn: HTMLElement, art: Element) => {
+    if (!synth) { finish(btn); return; }
+    const lang = btn.dataset.lang === 'en' ? 'en-US' : 'tr-TR';
+    const text = [
+      art.querySelector('.article-title')?.textContent,
+      art.querySelector('.lead')?.textContent,
+      art.querySelector('.article-body')?.textContent,
+    ].filter(Boolean).join('. ').replace(/\s+/g, ' ').trim();
+    // Uzun metin bazı tarayıcılarda yarıda kesilir; cümle cümle okut
+    const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+    const chunks: string[] = [];
+    let cur = '';
+    for (const p of parts) {
+      if ((cur + p).length > 200 && cur) { chunks.push(cur); cur = p; } else cur += p;
+    }
+    if (cur) chunks.push(cur);
+    // En doğal kadın sesi seç: önce "Natural/Online" (Edge), sonra Emel, Yelda, Google; erkek seslerden kaçın
+    const score = (v: SpeechSynthesisVoice) => {
+      const n = v.name.toLowerCase();
+      let sc = 0;
+      if (/natural|online|neural/.test(n)) sc += 100;
+      if (/emel|yelda|filiz|seda|zeynep|aria|jenny|ava|samantha|zira|female|kad[ıi]n/.test(n)) sc += 50;
+      if (/google/.test(n)) sc += 30;
+      if (/tolga|cem|ahmet|hamdi|david|mark|guy|male|erkek/.test(n) && !/female/.test(n)) sc -= 80;
+      if (!v.localService) sc += 5;
+      return sc;
+    };
+    const voice = synth.getVoices()
+      .filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(lang.slice(0, 2)))
+      .sort((a, b) => score(b) - score(a))[0];
+    chunks.forEach((c, i) => {
+      const u = new SpeechSynthesisUtterance(c);
+      u.lang = lang;
+      if (voice) u.voice = voice;
+      u.rate = 0.95;
+      u.pitch = 1;
+      if (i === chunks.length - 1) u.onend = () => finish(btn);
+      synth.speak(u);
     });
-    window.addEventListener('pagehide', stopListen);
+  };
+
+  if (!synth) {
+    document.querySelectorAll<HTMLElement>('[data-listen]').forEach((b) => { if (!b.dataset.audio) b.hidden = true; });
   }
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-listen]');
+    if (!btn) return;
+    if (activeBtn === btn) { stopListen(); return; }
+    stopListen();
+    const art = btn.closest('article.art');
+    if (!art) return;
+    activeBtn = btn;
+    btn.classList.add('is-on');
+    const txt = btn.querySelector('.listen-txt');
+    if (txt) txt.textContent = btn.dataset.lStop || '';
+    const src = btn.dataset.audio;
+    const fallback = () => { if (activeBtn === btn) speakText(btn, art); };
+    if (!src) { fallback(); return; }
+    fetch(src, { method: 'HEAD' })
+      .then((r) => {
+        if (activeBtn !== btn) return;
+        if (r.ok && (r.headers.get('content-type') || '').includes('audio')) {
+          audioEl = new Audio(src);
+          audioEl.onended = () => finish(btn);
+          audioEl.onerror = fallback;
+          audioEl.play().catch(fallback);
+        } else fallback();
+      })
+      .catch(fallback);
+  });
+  window.addEventListener('pagehide', stopListen);
 </script>
 
 <script>
@@ -358,7 +398,7 @@ const jsonLd = [
           const j = Math.floor(Math.random() * (i + 1));
           [cand[i], cand[j]] = [cand[j], cand[i]];
         }
-        const picks = cand.slice(0, 4);
+        const picks = cand.slice(0, 3);
         if (picks.length < 2) return;
         picks.forEach((it) => usedSim.add(it.id));
         grid.replaceChildren(...picks.map((it) => {

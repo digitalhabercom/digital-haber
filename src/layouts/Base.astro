@@ -69,7 +69,7 @@ const xDefault = hreflangs.find((h) => h.l === 'tr')?.href;
 const social = Object.entries(SITE_CFG.sosyal ?? {})
   .map(([k, v]) => [k, typeof v === 'string' ? v.trim().replace(/^(?!https?:[/][/])(?=[^\s]+[.][^\s]+)/, 'https://') : ''] as [string, string])
   .filter(([, v]) => /^https?:[/][/][^\s]+[.][^\s]+/.test(v));
-const SOCIAL_NAMES: Record<string, string> = { x: 'X', telegram: 'Telegram', whatsapp: 'WhatsApp', instagram: 'Instagram', youtube: 'YouTube' };
+const SOCIAL_NAMES: Record<string, string> = { x: 'X', telegram: 'Telegram', whatsapp: 'WhatsApp', instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads', youtube: 'YouTube' };
 
 const orgLd = {
   '@context': 'https://schema.org',

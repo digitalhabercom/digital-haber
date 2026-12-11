@@ -214,5 +214,7 @@ collections:
               - { label: X (Twitter), name: x, widget: string, required: false }
               - { label: Telegram kanalı, name: telegram, widget: string, required: false }
               - { label: WhatsApp kanalı, name: whatsapp, widget: string, required: false }
+              - { label: Facebook, name: facebook, widget: string, required: false }
               - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: Threads, name: threads, widget: string, required: false }
               - { label: YouTube, name: youtube, widget: string, required: false }

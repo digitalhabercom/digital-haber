@@ -51,7 +51,7 @@ const jsonLd = [
     image: [imgAbs],
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
-    author: { '@type': 'Person', name: d.author, ...(authorLink ? { url: authorLink } : {}) },
+    author: d.author ? { '@type': 'Person', name: d.author, ...(authorLink ? { url: authorLink } : {}) } : { '@type': 'Organization', name: SITE.name },
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
@@ -108,7 +108,7 @@ const jsonLd = [
             {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
             <h1 class="article-title">{d.title}</h1>
             <div class="byline">
-              <span>{t.byAuthor}: {author ? <a href={authorUrl(author.slug, lang)}><strong>{d.author}</strong></a> : <strong>{d.author}</strong>}</span>
+              {d.author && <span>{t.byAuthor}: {author ? <a href={authorUrl(author.slug, lang)}><strong>{d.author}</strong></a> : <strong>{d.author}</strong>}</span>}
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
               <span class="views notranslate" data-views data-lang={lang} hidden></span>

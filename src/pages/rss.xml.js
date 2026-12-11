@@ -17,7 +17,7 @@ export async function GET(context) {
       pubDate: h.data.date,
       link: `/haber/${h.id}/`,
       categories: [h.data.category, ...h.data.tags],
-      author: h.data.author,
+      ...(h.data.author ? { author: h.data.author } : {}),
       customData: h.data.image ? `<media:content url="${new URL(h.data.image, context.site).href}" medium="image" />` : '',
     })),
     xmlns: { media: 'http://search.yahoo.com/mrss/' },

@@ -14,7 +14,7 @@ const other = lang === 'tr' ? 'en' : 'tr';
 const t = T[lang];
 const author = authorsFor(lang).find((a) => a.slug === slug)!;
 const all = await getNews(lang);
-const items = all.filter((h) => h.data.author.toLowerCase() === author.name.toLowerCase());
+const items = all.filter((h) => h.data.author?.toLowerCase() === author.name.toLowerCase());
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',

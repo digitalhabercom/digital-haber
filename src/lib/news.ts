@@ -121,7 +121,8 @@ const locAuthor = (a: RawAuthor, lang: Lang): Author => ({
   photo: a.photo || '',
 });
 export const authorsFor = (lang: Lang): Author[] => RAW_AUTHORS.map((a) => locAuthor(a, lang));
-export const authorByName = (name: string, lang: Lang = 'tr'): Author | undefined => {
+export const authorByName = (name: string | undefined, lang: Lang = 'tr'): Author | undefined => {
+  if (!name) return undefined;
   const a = RAW_AUTHORS.find((x) => x.name.toLowerCase() === name.toLowerCase());
   return a ? locAuthor(a, lang) : undefined;
 };

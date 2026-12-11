@@ -32,7 +32,7 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
             <p>{h.data.description}</p>
             <div class="meta">
               <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
-              <span>{h.data.author}</span>
+              {h.data.author && <span>{h.data.author}</span>}
             </div>
           </div>
         </a>

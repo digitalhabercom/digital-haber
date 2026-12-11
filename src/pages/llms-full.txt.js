@@ -12,8 +12,8 @@ export async function GET(context) {
     return `## ${h.data.title}
 URL: ${origin}${path}${h.id}/
 Date: ${h.data.date.toISOString().slice(0, 10)}${h.data.updated ? ` (updated ${h.data.updated.toISOString().slice(0, 10)})` : ''}
-Author: ${h.data.author}
-${h.data.source ? `Source: ${h.data.source}\n` : ''}
+${h.data.author ? `Author: ${h.data.author}
+` : ''}${h.data.source ? `Source: ${h.data.source}\n` : ''}
 ${h.data.description}
 
 ${(h.body ?? '').trim()}

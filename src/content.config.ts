@@ -22,7 +22,7 @@ const schema = z.object({
   faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   source: z.string().optional(), // kaynak adı (ör. The Verge)
   sourceUrl: z.string().optional(), // kaynak bağlantısı
-  author: z.string().default('digitalhaber Editör'),
+  author: z.string().optional(), // boşsa haberde editör adı gösterilmez
   summary: z.array(z.string()).default([]), // "Kısaca" kutusu maddeleri
   featured: z.boolean().default(false), // manşette göster
   popular: z.boolean().default(false), // en çok okunanlarda göster

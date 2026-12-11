@@ -1564,3 +1564,13 @@ main:not(:has(.panel)) {
 
 /* Yan sütundaki sıra numaraları kaldırıldı */
 .tp-n { display: none; }
+
+/* ===== Paylaş satırı ana görselin altında; "Haberi Dinle" görselin üstünde tek başına ===== */
+.fig-main { min-width: 0; }
+.actions-row.actions-row--listen { margin-top: 4px; padding: 0; border: 0; background: transparent; }
+.actions-row--listen { justify-content: flex-start; }
+.actions-wrap { justify-content: flex-start; }
+.actions-row.actions-row--share .sharebar { width: 100%; margin: 0; padding: 0; border: 0; flex: 1 1 100%; justify-content: space-between; }
+@media (max-width: 640px) {
+  .actions-row.actions-row--listen .listen { width: auto; }
+}

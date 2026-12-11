@@ -121,21 +121,25 @@ const jsonLd = [
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
             </div>
             <div class="actions-wrap">
-            <div class="actions-row">
+            <div class="actions-row actions-row--listen">
             <button class="listen notranslate" type="button" data-listen data-audio={`/audio/${entry.id}.mp3`} data-lang={lang} data-l-play={lang === 'en' ? 'Listen to This Article' : 'Haberi Dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>
               <span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
               <span class="listen-txt">{lang === 'en' ? 'Listen to This Article' : 'Haberi Dinle'}</span>
             </button>
-            <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
             </div>
             </div>
           </header>
 
           <div class="fig-row">
+            <div class="fig-main">
             <figure class="figure">
               <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
               {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
             </figure>
+            <div class="actions-row actions-row--share">
+              <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
+            </div>
+            </div>
             {
               similar.length > 0 && (
                 <aside class="fig-side" aria-label={t.related}>

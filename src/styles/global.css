@@ -1512,3 +1512,7 @@ main:not(:has(.panel)) {
 
 /* Dinle + paylaş çerçevesi resme yakın dursun */
 .article-head + .fig-row { margin-top: 10px; }
+
+/* Yan sütun sekmeleri (Son Eklenenler / En Çok Okunanlar): kalın yazı, sayfanın yazı tipiyle */
+.tp-tab { font-family: inherit; font-weight: 700; }
+.tp-tab[aria-selected='true'] { font-weight: 800; }

@@ -16,7 +16,7 @@ const t = T[langOf(Astro.url)];
   Sayfa aşağı kayınca hangi haber ekrandaysa onu paylaşır (sürekli haber akışı için).
 -->
 <div class="dock" id="dock" role="group" aria-label={t.shareNews} data-url={url} data-title={title} data-image={image}>
-  <span class="dock-label">{t.share}</span>
+  <span class="dock-label">{t.shareNews}</span>
   <button class="dock-btn" style="--bc:#1fa855" type="button" data-net="whatsapp" aria-label={`WhatsApp ${t.shareOn}`}><Icon name="whatsapp" size={20} /></button>
   <button class="dock-btn" style="--bc:#1877f2" type="button" data-net="facebook" aria-label={`Facebook ${t.shareOn}`}><Icon name="facebook" size={20} /></button>
   <button class="dock-btn" style="--bc:#111111" type="button" data-net="x" aria-label={`X ${t.shareOn}`}><Icon name="x" size={20} /></button>

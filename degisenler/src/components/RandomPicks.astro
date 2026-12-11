@@ -58,7 +58,9 @@ const r = ROUTES[lang];
       const h3 = document.createElement('h3'); h3.textContent = it.t;
       const meta = document.createElement('div'); meta.className = 'meta';
       const time = document.createElement('time'); time.textContent = it.dt;
-      if (it.iso) { time.setAttribute('datetime', it.iso); time.setAttribute('data-rel', ''); }
+      if (it.iso) {
+        time.setAttribute('datetime', it.iso); time.setAttribute('data-rel', '');
+      }
       meta.append(time);
       body.append(cat, h3, meta);
       a.append(wrap, body);

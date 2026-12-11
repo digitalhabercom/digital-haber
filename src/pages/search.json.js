@@ -19,7 +19,7 @@ export async function GET() {
     col: byslug[h.data.category]?.color ?? '#2455d6',
     i: h.data.image,
     s: h.data.tags.join(' '),
-    dt: h.data.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', timeZone: TZ }),
+    dt: h.data.date.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }),
     iso: h.data.date.toISOString(),
     rm: mins(h.body),
   }));

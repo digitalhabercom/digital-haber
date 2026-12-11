@@ -1416,3 +1416,7 @@ main:not(:has(.panel)) {
 .side-ad .ad img { display: block; width: 100%; height: auto; max-width: 320px; margin-inline: auto; }
 .side-ad .ad--tall .ad-box { min-height: 250px; }
 .side-ad.is-tall { position: static; }
+
+/* v53: menü altı yuvarlak; içerik panelinin üst köşeleri de aynı yuvarlaklıkta olsun (sivri uç kalmasın) */
+main > .panel:first-child,
+main > .progress + .panel { border-top-left-radius: 14px; border-top-right-radius: 14px; }

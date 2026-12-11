@@ -1293,3 +1293,10 @@ main:not(:has(.panel)) {
 @media (max-width: 900px) {
   .media-row { --mh: 200px; grid-template-columns: 1fr; }
 }
+
+/* ---------- v42: üzerine gelince alt çizgi yok (haber başlıkları, bağlantılar) ---------- */
+.story:hover h3, .story-row:hover h3,
+.newslist--cat > .story-row:hover h3,
+.ticker-grp a:hover, .sec-head a:hover, .footer a:hover,
+.crumbs a:hover, .article-foot .tag:hover,
+.mrw-card:hover h3, .mostread a:hover { text-decoration: none; }

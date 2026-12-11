@@ -225,13 +225,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
         <div class="footer-grid">
           <div>
             <div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="ring" cx="28" cy="28" r="22"></circle><circle class="ring r2" cx="28" cy="28" r="22"></circle><circle class="bg" cx="28" cy="28" r="22"></circle><g transform="translate(28 28) scale(1.15) translate(-12 -12)"><path class="arc a1" d="M5 11a8 8 0 0 1 8 8"></path><path class="arc a2" d="M5 5a14 14 0 0 1 14 14"></path><circle class="dot" cx="7" cy="17" r="1.9"></circle></g></svg></span><span class="logo-text">Digital<b>Haber</b></span></div>
-            {social.length > 0 ? (
-              <div class="foot-social">
-                {social.map(([k, v]) => <a href={v} rel="me noopener" target="_blank" aria-label={SOCIAL_NAMES[k] ?? k} title={SOCIAL_NAMES[k] ?? k}><Icon name={k} size={18} /></a>)}
-              </div>
-            ) : (
-              <p>{SITE_CFG.footerAciklama || SITE.description}</p>
-            )}
+            <p>© 2026-2027 {SITE.name}.com {t.rights}</p>
           </div>
           <div>
             <h3>{t.follow}</h3>
@@ -241,7 +235,11 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
             </ul>
           </div>
         </div>
-        <p class="footer-bottom">© 2026-2027 {SITE.name}.com {t.rights}</p>
+        {social.length > 0 && (
+          <div class="footer-bottom foot-social">
+            {social.map(([k, v]) => <a href={v} rel="me noopener" target="_blank" aria-label={SOCIAL_NAMES[k] ?? k} title={SOCIAL_NAMES[k] ?? k}><Icon name={k} size={18} /></a>)}
+          </div>
+        )}
       </div>
     </footer>
 

@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "Parola yöneticisi"
 featured: false
 popular: false
-tags: ["parola", "güvenlik"]
-summary:
-  - "Parola yöneticisi tüm parolalarınızı şifreli bir kasada saklar."
-  - "Her hesap için farklı ve uzun parola oluşturmanızı sağlar."
-  - "Ana parolanız güçlü olmalı ve iki adımlı doğrulama açılmalıdır."
-faq:
-  - q: "Parola yöneticisi hacklenirse ne olur?"
-    a: "Kasa şifreli saklandığı için ana parolanız olmadan içerik okunamaz. Yine de güçlü bir ana parola ve iki adımlı doğrulama çok önemlidir."
+tags: "parola, güvenlik"
 ---
 Onlarca hesap için farklı parolaları aklınızda tutmanız mümkün değil. Parola yöneticisi bu yükü sizin yerinize taşır.
 

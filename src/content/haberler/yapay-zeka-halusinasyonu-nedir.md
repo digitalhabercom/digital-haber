@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200
 imageAlt: "Yapay zeka yanlış bilgi"
 featured: false
 popular: false
-tags: ["yapay zeka", "doğrulama"]
-summary:
-  - "Halüsinasyon, yapay zekanın doğru görünen ama yanlış bilgi üretmesidir."
-  - "Kaynak, sayı ve alıntılar en sık hata yapılan alanlardır."
-  - "Önemli bilgileri her zaman güvenilir bir kaynaktan doğrulayın."
-faq:
-  - q: "Yeni modeller hâlâ halüsinasyon yapar mı?"
-    a: "Oranı azalmış olsa da tamamen ortadan kalkmış değildir. Bu yüzden kontrol alışkanlığı önemlidir."
+tags: "yapay zeka, doğrulama"
 ---
 Dil modelleri metni olasılıklara göre üretir. Bu yüzden bazen gerçekte olmayan bir bilgiyi de akıcı ve kendinden emin biçimde yazabilir.
 

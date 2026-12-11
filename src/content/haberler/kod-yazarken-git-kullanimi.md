@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200
 imageAlt: "Kod ve sürüm kontrolü"
 featured: false
 popular: false
-tags: ["git", "yazılım"]
-summary:
-  - "Git, kod değişikliklerini kaydeden bir sürüm kontrol sistemidir."
-  - "Çoğu iş yedi sekiz komutla yürür."
-  - "Dal açmak, ana kodu bozmadan denemeye imkân verir."
-faq:
-  - q: "Git ile GitHub aynı şey mi?"
-    a: "Hayır. Git bir araçtır, GitHub ise Git depolarını barındıran bir hizmettir."
+tags: "git, yazılım"
 ---
 Git ile çalışmaya yeni başlıyorsanız bu komutlar günlük işlerin büyük kısmını karşılar.
 

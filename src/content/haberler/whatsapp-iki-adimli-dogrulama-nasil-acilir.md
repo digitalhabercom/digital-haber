@@ -8,16 +8,7 @@ image: "/og-default.png"
 imageAlt: "WhatsApp iki adımlı doğrulama rehberi"
 featured: false
 popular: true
-tags: ["whatsapp", "iki adımlı doğrulama", "siber güvenlik"]
-summary:
-  - "İki adımlı doğrulama, hesabınıza girerken kısa mesajdaki koda ek olarak kendi belirlediğiniz bir PIN ister."
-  - "Ayarlar > Hesap > İki adımlı doğrulama yolundan birkaç dakikada açılır."
-  - "PIN'i ve kurtarma e-postasını kimseyle paylaşmayın; doğrulama kodunu da asla vermeyin."
-faq:
-  - q: "İki adımlı doğrulama PIN'ini unutursam ne olur?"
-    a: "Kurulum sırasında e-posta adresi eklediyseniz PIN'i sıfırlamak için size bir bağlantı gönderilir. E-posta eklemediyseniz PIN'i unutma durumunda hesaba bir süre giriş yapılamayabilir, bu yüzden e-posta eklemeniz önerilir."
-  - q: "WhatsApp hesabımın ele geçirildiğini nasıl anlarım?"
-    a: "Hesabınız başka bir cihazda açıldığında uygulamadan çıkış yapılır ve yeniden doğrulama istenir. Beklemediğiniz bir doğrulama kodu SMS'i alıyorsanız bu kodu kimseye vermeyin ve iki adımlı doğrulamayı hemen açın."
+tags: "whatsapp, iki adımlı doğrulama, siber güvenlik"
 ---
 WhatsApp hesaplarının ele geçirilmesindeki en yaygın yol, doğrulama kodunun bir dolandırıcıya verilmesidir. İki adımlı doğrulama, koda ek olarak sizin belirlediğiniz bir PIN istediği için bu saldırıyı büyük ölçüde engeller.
 

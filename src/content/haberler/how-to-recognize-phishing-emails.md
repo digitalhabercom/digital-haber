@@ -8,11 +8,7 @@ imageAlt: "Cybersecurity image"
 dil: en
 translationOf: oltalama-epostalarini-tanimak
 popular: true
-tags: ["cybersecurity", "phishing"]
-summary:
-  - "Phishing emails create urgency."
-  - "Read the sender address in full and hover over links before clicking."
-  - "If in doubt, contact the organization through its official site."
+tags: "cybersecurity, phishing"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

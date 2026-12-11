@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "Bilgisayar güvenliği"
 featured: false
 popular: false
-tags: ["windows", "güvenlik"]
-summary:
-  - "Güncellemeleri açık tutmak en önemli adımdır."
-  - "Standart kullanıcı hesabı ve güçlü parola riski azaltır."
-  - "Yedek almak, fidye yazılımına karşı en iyi savunmadır."
-faq:
-  - q: "Ek antivirüs şart mı?"
-    a: "Birçok kullanıcı için yerleşik koruma yeterlidir. Güvenli alışkanlıklar yazılımdan daha önemlidir."
+tags: "windows, güvenlik"
 ---
 Güvenlik için pahalı bir yazılıma ihtiyacınız olmayabilir. Çoğu zaman doğru ayarlar yeterlidir.
 

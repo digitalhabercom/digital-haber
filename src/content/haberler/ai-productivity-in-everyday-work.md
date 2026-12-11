@@ -8,11 +8,7 @@ imageAlt: "Team working at laptops"
 dil: en
 translationOf: yapay-zeka-ile-gunluk-verimlilik
 featured: true
-tags: ["artificial intelligence", "productivity"]
-summary:
-  - "AI is a good helper for repetitive tasks."
-  - "Use it for drafts, summaries, meeting notes and brainstorming."
-  - "Always read the output yourself before sending."
+tags: "artificial intelligence, productivity"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

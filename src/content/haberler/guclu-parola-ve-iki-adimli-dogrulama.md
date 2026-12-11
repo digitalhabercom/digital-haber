@@ -7,7 +7,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "Siber güvenliği temsil eden devre kartı görseli"
 featured: true
 popular: true
-tags: ["siber güvenlik", "parola"]
+tags: "siber güvenlik, parola"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

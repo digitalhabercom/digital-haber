@@ -6,7 +6,7 @@ category: siber-guvenlik
 image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Siber güvenlik görseli"
 popular: true
-tags: ["siber güvenlik", "phishing"]
+tags: "siber güvenlik, phishing"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

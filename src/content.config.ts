@@ -19,17 +19,15 @@ const schema = z.object({
   imageCredit: z.string().optional(),
   imageCaption: z.string().optional(),
   tur: z.enum(['haber', 'analiz', 'rehber', 'karsilastirma', 'inceleme']).default('haber'),
-  faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   source: z.string().optional(), // kaynak adı (ör. The Verge)
   sourceUrl: z.string().optional(), // kaynak bağlantısı
   author: z.string().optional(), // boşsa haberde editör adı gösterilmez
-  summary: z.array(z.string()).default([]), // "Kısaca" kutusu maddeleri
   featured: z.boolean().default(false), // manşette göster
   popular: z.boolean().default(false), // en çok okunanlarda göster
   draft: z.boolean().default(false),
-  // Tek kutuya virgülle yazılmış etiketleri otomatik ayırır, uzun/boş etiketleri eler (build'i düşürmesin)
+  // Etiketler tek kutuya virgülle yazılır ("vpn, gizlilik"); eski liste biçimi de çalışır. Uzun/boş etiketleri eler.
   tags: z.preprocess(
-    (v) => (Array.isArray(v) ? v : []).flatMap((x) => String(x).split(',')).map((x) => x.trim()).filter((x) => x && x.length <= 60),
+    (v) => (Array.isArray(v) ? v : typeof v === 'string' ? [v] : []).flatMap((x) => String(x).split(',')).map((x) => x.trim()).filter((x) => x && x.length <= 60),
     z.array(z.string()),
   ).default([]),
   dil: z.enum(['tr', 'en']).default('tr'), // haberin dili: tr = Türkçe site, en = İngilizce site (/en/)

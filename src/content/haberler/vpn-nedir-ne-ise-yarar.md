@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "Güvenli bağlantı"
 featured: false
 popular: false
-tags: ["vpn", "gizlilik"]
-summary:
-  - "VPN, trafiğinizi şifreleyip başka bir sunucu üzerinden geçirir."
-  - "Herkese açık Wi-Fi ağlarında ek koruma sağlar."
-  - "Sizi virüslerden ya da kimlik avı sayfalarından korumaz."
-faq:
-  - q: "VPN bağlantıyı yavaşlatır mı?"
-    a: "Genellikle bir miktar yavaşlatır, çünkü trafik ek bir sunucudan geçer. Yakın bir sunucu seçmek farkı azaltır."
+tags: "vpn, gizlilik"
 ---
 VPN, internet trafiğinizi şifreleyerek bir sunucu üzerinden geçiren bir hizmettir. Doğru anlaşıldığında yararlı, yanlış anlaşıldığında yanıltıcı olabilir.
 

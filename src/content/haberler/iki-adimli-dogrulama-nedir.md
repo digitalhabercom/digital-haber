@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "İki adımlı doğrulama"
 featured: false
 popular: false
-tags: ["güvenlik", "hesap"]
-summary:
-  - "İki adımlı doğrulama, parolaya ek olarak ikinci bir kanıt ister."
-  - "Doğrulama uygulaması, SMS'e göre daha güvenlidir."
-  - "Yedek kodlarınızı güvenli bir yerde saklayın."
-faq:
-  - q: "Her hesapta açmalı mıyım?"
-    a: "E-posta, banka ve sosyal medya gibi önemli hesaplarda mutlaka açın."
+tags: "güvenlik, hesap"
 ---
 Parola tek başına yeterli değildir. İkinci bir adım, hesabınızı ele geçirmeyi çok daha zorlaştırır.
 

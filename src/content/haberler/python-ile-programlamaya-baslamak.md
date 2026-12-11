@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200
 imageAlt: "Kod yazan kişi"
 featured: false
 popular: false
-tags: ["python", "programlama"]
-summary:
-  - "Python okunması kolay bir dildir ve yeni başlayanlar için uygundur."
-  - "Küçük projeler yaparak öğrenmek en kalıcı yoldur."
-  - "Hata mesajlarını okumayı öğrenmek, hızlı ilerlemenin anahtarıdır."
-faq:
-  - q: "Python için matematik bilmek gerekir mi?"
-    a: "Temel işler için gerekmez. İlerleyen alanlarda, örneğin veri bilimi ya da yapay zekada, matematik ihtiyacı artar."
+tags: "python, programlama"
 ---
 Python, sade yazımı sayesinde programlamaya başlamak için en sık önerilen dillerden biridir.
 

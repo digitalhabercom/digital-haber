@@ -9,11 +9,7 @@ dil: en
 translationOf: yeni-baslayanlar-icin-git
 featured: true
 popular: true
-tags: ["software", "git"]
-summary:
-  - "Git records changes to your files over time."
-  - "A commit is a snapshot of the project; a branch lets you experiment safely."
-  - "Merging combines the changes of two branches."
+tags: "software, git"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

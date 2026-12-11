@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Telefon seçimi"
 featured: false
 popular: false
-tags: ["telefon", "alışveriş rehberi"]
-summary:
-  - "Pil, ekran, kamera ve güncelleme süresi en önemli ölçütlerdir."
-  - "Depolama alanını gelecekteki ihtiyaçlara göre seçin."
-  - "Yüksek fiyat her zaman sizin için en iyi seçim anlamına gelmez."
-faq:
-  - q: "Amiral gemisi telefon almak şart mı?"
-    a: "Hayır. Çoğu kullanıcı için orta segment bir telefon günlük ihtiyaçları rahatça karşılar."
+tags: "telefon, alışveriş rehberi"
 ---
 Telefon seçerken en yüksek özellik listesine değil, günlük kullanımınıza bakmak daha doğru sonuç verir.
 

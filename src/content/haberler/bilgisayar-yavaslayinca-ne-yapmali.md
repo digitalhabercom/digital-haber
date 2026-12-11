@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200
 imageAlt: "Bilgisayar performansı"
 featured: false
 popular: false
-tags: ["bilgisayar", "performans"]
-summary:
-  - "Yavaşlığın nedeni çoğu zaman açılışta çalışan programlar ve dolu depolama alanıdır."
-  - "Yeniden başlatmak ve güncellemeleri yüklemek ilk adımdır."
-  - "Eski bir HDD'yi SSD ile değiştirmek en büyük hız farkını verir."
-faq:
-  - q: "RAM eklemek hızlandırır mı?"
-    a: "Bellek yetersizse evet. Bilgisayarınız sık sık donuyor ve Görev Yöneticisi'nde bellek tamamen doluyorsa RAM eklemek fark yaratır."
+tags: "bilgisayar, performans"
 ---
 Her şey eskisinden yavaş mı geliyor? Bilgisayar almadan önce denemeniz gereken basit adımlar var.
 

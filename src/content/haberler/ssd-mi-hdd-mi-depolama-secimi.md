@@ -6,7 +6,7 @@ category: donanim
 image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Bilgisayar donanımı ve depolama"
 featured: true
-tags: ["donanım", "depolama"]
+tags: "donanım, depolama"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

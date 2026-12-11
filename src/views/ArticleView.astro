@@ -9,7 +9,7 @@ import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
 import {
   turLabel, turUrl, absUrl, authorByName, authorUrl, catOf, catUrl, counterpart, fmtDate, getNews, haberUrl, img,
-  queueFor, readMins,
+  queueFor,
 } from '../lib/news';
 import { langOf, T, ROUTES } from '../lib/i18n';
 
@@ -75,11 +75,6 @@ const jsonLd = [
     ...(d.source ? { isBasedOn: { '@type': 'CreativeWork', name: d.source, ...(d.sourceUrl && /^https?:\/\//.test(d.sourceUrl) ? { url: d.sourceUrl } : {}) } } : {}),
     inLanguage: lang,
   },
-  ...(d.faq.length > 0 ? [{
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: d.faq.map((f: { q: string; a: string }) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  }] : []),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -133,7 +128,7 @@ const jsonLd = [
             </div>
             <button class="listen notranslate" type="button" data-listen data-audio={`/audio/${entry.id}.mp3`} data-lang={lang} data-l-play={lang === 'en' ? 'Listen to this article' : 'Haberi dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>
               <span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
-              <span class="listen-txt">{lang === 'en' ? 'Listen to this article' : 'Haberi dinle'}</span> <small>· {readMins(entry.body)} {t.readMin}</small>
+              <span class="listen-txt">{lang === 'en' ? 'Listen to this article' : 'Haberi dinle'}</span>
             </button>
             <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
           </header>
@@ -159,14 +154,6 @@ const jsonLd = [
           </div>
 
           {
-            d.summary.length > 0 && (
-              <section class="tldr" aria-label={t.summary}>
-                <h2>{t.summary}</h2>
-                <ul>{d.summary.map((p: string) => <li>{p}</li>)}</ul>
-              </section>
-            )
-          }
-          {
             toc.length >= 3 && (
               <details class="toc">
                 <summary>{t.toc}</summary>
@@ -180,20 +167,6 @@ const jsonLd = [
           </div>
           <template class="ad-t" data-n="1"><AdSlot pos="haber-ici-1" /></template>
           <template class="ad-t" data-n="2"><AdSlot pos="haber-ici-2" /></template>
-
-          {
-            d.faq.length > 0 && (
-              <section class="faq" aria-label={t.faq}>
-                <h2>{t.faq}</h2>
-                {d.faq.map((f: { q: string; a: string }) => (
-                  <details>
-                    <summary>{f.q}</summary>
-                    <p>{f.a}</p>
-                  </details>
-                ))}
-              </section>
-            )
-          }
 
           {
             d.source && (

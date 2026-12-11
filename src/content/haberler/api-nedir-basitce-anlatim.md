@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200
 imageAlt: "Kod yazan geliştirici"
 featured: false
 popular: false
-tags: ["api", "yazılım"]
-summary:
-  - "API, iki yazılımın birbirinden istekte bulunmasını sağlayan kurallar bütünüdür."
-  - "Hava durumu, harita ve ödeme gibi hizmetler API'lerle uygulamalara bağlanır."
-  - "Güvenlik için çoğu API anahtar ve yetki gerektirir."
-faq:
-  - q: "Her API ücretli mi?"
-    a: "Hayır. Birçok API ücretsiz katman sunar, yoğun kullanımda ise ücret isteyebilir."
+tags: "api, yazılım"
 ---
 Telefonunuzdaki hava durumu uygulaması verileri nereden alıyor? Cevap çoğunlukla bir API'dir.
 

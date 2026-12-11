@@ -8,11 +8,7 @@ imageAlt: "Computer hardware and storage"
 dil: en
 translationOf: ssd-mi-hdd-mi-depolama-secimi
 featured: true
-tags: ["hardware", "storage"]
-summary:
-  - "SSDs are faster and silent; HDDs cost less per gigabyte."
-  - "Use an SSD for the system disk."
-  - "Use an HDD or external drive for archives and backups."
+tags: "hardware, storage"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

@@ -8,11 +8,7 @@ imageAlt: "Processor on a circuit board"
 dil: en
 translationOf: bulut-yedekleme-3-2-1-kurali
 featured: true
-tags: ["cloud", "backup"]
-summary:
-  - "Keep 3 copies: the original plus two backups."
-  - "Use 2 different media, for example a local disk and cloud storage."
-  - "Keep 1 copy off-site, away from fire, theft or hardware failure."
+tags: "cloud, backup"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

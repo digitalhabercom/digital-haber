@@ -1,5 +1,5 @@
 ---
-import { catOf, fmtShort, haberUrl, img, readMins, type Haber } from '../lib/news';
+import { catOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -28,7 +28,6 @@ const t = T[lang];
                 <h3>{h.data.title}</h3>
                 <div class="meta">
                   <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
-                  <span>{readMins(h.body)} {t.readMin}</span>
                 </div>
               </a>
             </li>

@@ -10,9 +10,7 @@ author: digitalhaber Editör
 featured: true
 popular: false
 draft: false
-tags:
-  - bulut
-  - yedekleme
+tags: "bulut, yedekleme"
 updated: ''
 ---
 

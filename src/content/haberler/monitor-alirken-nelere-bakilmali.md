@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Monitör seçimi"
 featured: false
 popular: false
-tags: ["monitör", "donanım"]
-summary:
-  - "Çözünürlük ve ekran boyutu birlikte değerlendirilmelidir."
-  - "Yenileme hızı oyun için, renk doğruluğu tasarım için daha önemlidir."
-  - "IPS, VA ve OLED panellerin güçlü ve zayıf yönleri farklıdır."
-faq:
-  - q: "Kavisli monitör şart mı?"
-    a: "Hayır. Daha çok zevk meselesidir. Geniş ekranlarda ve oyun kullanımında bazı kullanıcılar daha sürükleyici bulur."
+tags: "monitör, donanım"
 ---
 Monitör seçerken en çok sorulan şey 'hangi özellik gerçekten işime yarar?' sorusudur.
 

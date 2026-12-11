@@ -8,16 +8,7 @@ image: "/og-default.png"
 imageAlt: "Telefon depolama alanı rehberi"
 featured: false
 popular: true
-tags: ["telefon", "depolama", "rehber"]
-summary:
-  - "En çok yer kaplayan şeyler çoğu zaman fotoğraf, video ve mesajlaşma uygulamalarının indirdiği dosyalardır."
-  - "Kullanmadığınız uygulamaları kaldırmak ve önbelleği temizlemek hızlı sonuç verir."
-  - "Fotoğrafları buluta yedekleyip telefondaki kopyayı silmek en büyük alanı açar."
-faq:
-  - q: "Önbelleği temizlemek verilerimi siler mi?"
-    a: "Hayır. Önbellek, uygulamanın daha hızlı açılmak için sakladığı geçici dosyalardır. Temizlemek hesabınızı ve kayıtlarınızı silmez, uygulama bu dosyaları gerektiğinde yeniden oluşturur."
-  - q: "Telefonun belleği ne kadar boş kalmalı?"
-    a: "Genel olarak toplam belleğin yaklaşık yüzde 10-15'ini boş bırakmak, telefonun akıcı çalışması ve güncellemelerin sorunsuz yüklenmesi için iyi bir hedeftir."
+tags: "telefon, depolama, rehber"
 ---
 Telefonun "depolama alanı doldu" uyarısı çoğu zaman en ihtiyaç duyduğunuz anda çıkar. İyi haber şu: hiçbir önemli şeyi kaybetmeden birkaç dakikada yer açabilirsiniz.
 

@@ -6,7 +6,7 @@ category: yapay-zeka
 image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1200&auto=format&fit=crop"
 imageAlt: "Dizüstü bilgisayar başında çalışan ekip"
 featured: true
-tags: ["yapay zeka", "verimlilik"]
+tags: "yapay zeka, verimlilik"
 ---
 > Bu içerik örnek haberdir. Editör panelinden silebilir veya kendi içeriğinizle değiştirebilirsiniz.
 

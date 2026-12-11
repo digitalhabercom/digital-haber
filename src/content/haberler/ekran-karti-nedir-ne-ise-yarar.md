@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200
 imageAlt: "Ekran kartı"
 featured: false
 popular: false
-tags: ["ekran kartı", "donanım"]
-summary:
-  - "Ekran kartı görüntüyü ve grafik işlemleri üretir."
-  - "Ofis işleri için işlemciye bütünleşik grafik çoğu zaman yeterlidir."
-  - "Oyun, video düzenleme ve 3D işlerde ayrık ekran kartı fark yaratır."
-faq:
-  - q: "Ekran kartı ömrü ne kadardır?"
-    a: "Doğru soğutulduğunda yıllarca çalışır. Performans ihtiyaçları arttıkça yenileme zamanı gelir."
+tags: "ekran kartı, donanım"
 ---
 Her bilgisayarda bir grafik birimi vardır, ama herkesin güçlü bir ekran kartına ihtiyacı yoktur.
 

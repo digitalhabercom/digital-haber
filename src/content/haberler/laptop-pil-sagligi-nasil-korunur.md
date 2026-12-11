@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200
 imageAlt: "Dizüstü bilgisayar pili"
 featured: false
 popular: false
-tags: ["laptop", "pil"]
-summary:
-  - "Aşırı ısı pilin en büyük düşmanıdır."
-  - "Sürekli yüzde 100'de ya da sıfıra yakın tutmak pili yıpratır."
-  - "Üretici şarj sınırı özelliği sunuyorsa kullanın."
-faq:
-  - q: "Pili çıkarıp prizle çalışabilir miyim?"
-    a: "Pili çıkarılabilen eski modellerde evet, ama yeni modellerde pil genellikle sabittir."
+tags: "laptop, pil"
 ---
 Dizüstü bilgisayar pilleri zamanla yıpranır. Ama doğru alışkanlıklar bu süreyi yavaşlatır.
 

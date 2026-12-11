@@ -9,11 +9,7 @@ dil: en
 translationOf: guclu-parola-ve-iki-adimli-dogrulama
 featured: true
 popular: true
-tags: ["cybersecurity", "password"]
-summary:
-  - "Use a different password for every account."
-  - "Turn on two-step verification, preferably with an authenticator app or security key."
-  - "Review active sessions and connected apps from time to time."
+tags: "cybersecurity, password"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

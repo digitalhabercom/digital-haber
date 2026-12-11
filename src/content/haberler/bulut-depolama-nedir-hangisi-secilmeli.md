@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200
 imageAlt: "Bulut depolama kavramı"
 featured: false
 popular: false
-tags: ["bulut", "yedekleme"]
-summary:
-  - "Bulut depolama, dosyalarınızı internet üzerindeki sunucularda saklar."
-  - "Seçerken alan, fiyat, güvenlik ve diğer cihazlarla uyumluluğa bakın."
-  - "Bulut, yedeklemenin yerine değil, onu tamamlayan bir katmandır."
-faq:
-  - q: "Bulut depolama ücretsiz mi?"
-    a: "Çoğu hizmet sınırlı bir ücretsiz alan sunar. Daha fazlası için aylık ya da yıllık ücretli paketler vardır."
+tags: "bulut, yedekleme"
 ---
 Bulut depolama, dosyalarınızı yalnızca bilgisayarınızda değil, internet üzerindeki güvenli sunucularda da saklamanıza imkân verir.
 

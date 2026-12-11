@@ -11,12 +11,8 @@ author: Yusuf Kaya
 featured: true
 popular: true
 draft: false
-tags:
-  - yapay zeka
-  - rehber
+tags: "yapay zeka, rehber"
 updated: ''
-summary: []
-faq: []
 source: ''
 sourceUrl: ''
 dil: tr

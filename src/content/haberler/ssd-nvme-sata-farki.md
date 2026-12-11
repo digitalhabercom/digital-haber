@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "SSD türleri"
 featured: false
 popular: false
-tags: ["ssd", "nvme", "depolama"]
-summary:
-  - "NVMe SSD, SATA'ya göre çok daha hızlı bağlantı kullanır."
-  - "Günlük kullanımda fark küçük kalabilir, büyük dosyalarda belirginleşir."
-  - "Anakartınızın hangi bağlantıyı desteklediğini önce kontrol edin."
-faq:
-  - q: "NVMe, oyunlarda fark yaratır mı?"
-    a: "Yükleme sürelerini kısaltabilir ama kare hızını doğrudan artırmaz."
+tags: "ssd, nvme, depolama"
 ---
 İki SSD de HDD'den çok daha hızlıdır. Aralarındaki fark ise bağlantı biçiminden gelir.
 

@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Kablosuz ağ standartları"
 featured: false
 popular: false
-tags: ["wifi", "modem"]
-summary:
-  - "Yeni standartlar daha hızlı ve çok cihazlı ortamlarda daha verimlidir."
-  - "Cihazlarınız yeni standardı desteklemiyorsa fark göremezsiniz."
-  - "Önce paketinizi ve mevcut modeminizi kontrol edin."
-faq:
-  - q: "Eski cihazlar yeni modemle çalışır mı?"
-    a: "Evet. Yeni modemler eski standartları da destekler."
+tags: "wifi, modem"
 ---
 Her yeni Wi-Fi standardı daha yüksek hız ve daha iyi verimlilik vaat eder. Peki sizin işinize yarar mı?
 

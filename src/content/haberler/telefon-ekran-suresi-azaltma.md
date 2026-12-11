@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Telefon kullanımı"
 featured: false
 popular: false
-tags: ["telefon", "alışkanlık"]
-summary:
-  - "Önce ne kadar kullandığınızı görün."
-  - "Bildirimleri azaltmak en etkili adımdır."
-  - "Uyku saatinde telefonu yataktan uzak tutun."
-faq:
-  - q: "Bu ayarlar işe yarıyor mu?"
-    a: "Her kullanıcıda farklıdır, ama farkındalık çoğu zaman kullanımı azaltmaya yardımcı olur."
+tags: "telefon, alışkanlık"
 ---
 Telefonu bırakmak zorunda değilsiniz. Ama bilinçli kullanmak, günlük zamanınızı geri kazandırabilir.
 

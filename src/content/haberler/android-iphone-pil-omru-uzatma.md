@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Telefon pil ayarları"
 featured: false
 popular: false
-tags: ["pil", "telefon", "rehber"]
-summary:
-  - "Pili en çok ekran ve arka planda çalışan uygulamalar tüketir."
-  - "Otomatik parlaklık ve kısa ekran zaman aşımı kolay kazançlardır."
-  - "Pili sık sık yüzde 0 ya da yüzde 100'de tutmamak uzun vadede pil sağlığına yardım eder."
-faq:
-  - q: "Pil tasarruf modu gerçekten işe yarar mı?"
-    a: "Evet. Arka plan etkinliğini ve bazı görsel efektleri kısıtladığı için şarjın daha uzun dayanmasını sağlar. Bunun karşılığında bazı uygulamalar geç bildirim gösterebilir."
+tags: "pil, telefon, rehber"
 ---
 Telefonun şarjı gün sonunu getirmiyorsa pil değiştirmek zorunda değilsiniz. Birkaç ayar çoğu zaman yeterlidir.
 

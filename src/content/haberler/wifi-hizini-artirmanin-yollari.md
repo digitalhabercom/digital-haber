@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Modem ve kablosuz ağ"
 featured: false
 popular: false
-tags: ["wifi", "modem", "internet"]
-summary:
-  - "Modemin konumu hız için en önemli etkenlerden biridir."
-  - "5 GHz bant daha hızlı, 2,4 GHz bant daha geniş menzillidir."
-  - "Eski modemi yenilemek ve kabloyla bağlanmak, sorunun kaynağını bulmanıza yardım eder."
-faq:
-  - q: "Hız testinde düşük çıkıyorsa ne yapmalıyım?"
-    a: "Önce cihazı modeme yaklaştırarak ve mümkünse kabloyla test edin. Kabloyla da düşükse sorun paket ya da hat tarafında olabilir, operatörünüzle görüşün."
+tags: "wifi, modem, internet"
 ---
 İnternet paketiniz hızlı olduğu halde Wi-Fi yavaşsa sorun çoğu zaman paket değil, kablosuz ağın kendisidir.
 

@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&au
 imageAlt: "Sahte mesaj uyarısı"
 featured: false
 popular: false
-tags: ["dolandırıcılık", "sms"]
-summary:
-  - "Acele ettiren ve bağlantıya tıklatan mesajlara şüpheyle yaklaşın."
-  - "Bankalar parola ya da tek kullanımlık kod istemez."
-  - "Şüpheli bağlantıya tıklamadan resmi uygulama veya siteden kontrol edin."
-faq:
-  - q: "Yanlışlıkla tıkladım, ne yapmalıyım?"
-    a: "Bilgi girmediyseniz tarayıcıyı kapatın ve cihazınızı tarayın. Parola girdiyseniz hemen değiştirin, bankanızı arayın."
+tags: "dolandırıcılık, sms"
 ---
 Dolandırıcılar çoğu zaman sizi telaşlandırarak hızlı karar vermeye iter. Mesajın kendisinden çok, ne yapmanızı istediğine bakın.
 

@@ -7,11 +7,7 @@ image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200
 imageAlt: "Computer hardware"
 dil: en
 translationOf: dizustu-alirken-ram-islemci-ekran
-tags: ["hardware", "laptop"]
-summary:
-  - "Look for balance instead of chasing a single spec."
-  - "Enough RAM matters more than the fastest processor for daily use."
-  - "Check real-world battery life if you travel often."
+tags: "hardware, laptop"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

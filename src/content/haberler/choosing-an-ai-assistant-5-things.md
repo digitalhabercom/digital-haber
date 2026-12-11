@@ -9,11 +9,7 @@ dil: en
 translationOf: yapay-zeka-asistani-secerken-5-nokta
 featured: true
 popular: true
-tags: ["artificial intelligence", "guide"]
-summary:
-  - "Define what you want to do first."
-  - "Read the privacy policy, especially for company data."
-  - "Always verify important answers from reliable sources."
+tags: "artificial intelligence, guide"
 ---
 > This is a sample story. You can delete it or replace it with your own content from the editor panel.
 

@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200
 imageAlt: "Bulut güvenliği"
 featured: false
 popular: false
-tags: ["bulut", "güvenlik"]
-summary:
-  - "Güçlü parola ve iki adımlı doğrulama ilk koşuldur."
-  - "Paylaşım bağlantılarını ve izinleri düzenli kontrol edin."
-  - "Çok hassas dosyaları yüklemeden önce şifreleyin."
-faq:
-  - q: "Bulutta veriler kaybolabilir mi?"
-    a: "Nadiren de olsa mümkündür. Bu yüzden önemli veriler için ayrıca yedek tutun."
+tags: "bulut, güvenlik"
 ---
 Bulut hizmetleri güvenlidir ama hesabınızın güvenliği büyük ölçüde sizin alışkanlıklarınıza bağlıdır.
 

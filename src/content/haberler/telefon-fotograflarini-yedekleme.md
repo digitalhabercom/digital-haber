@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200
 imageAlt: "Telefon fotoğraf yedeği"
 featured: false
 popular: false
-tags: ["yedekleme", "telefon"]
-summary:
-  - "Fotoğraflar için otomatik bulut yedeği en pratik çözümdür."
-  - "Ek olarak bilgisayara ya da harici diske kopya almak güvenliği artırır."
-  - "Yedeğin gerçekten çalıştığını ara sıra kontrol edin."
-faq:
-  - q: "Yedek aldıktan sonra telefondan silebilir miyim?"
-    a: "Yedeğin tamamlandığını ve fotoğrafların başka yerde açıldığını doğruladıktan sonra silebilirsiniz."
+tags: "yedekleme, telefon"
 ---
 Fotoğraflar çoğumuz için telefondaki en değerli veridir. Yine de yedeklemek için çoğu zaman çok geç kalınır.
 

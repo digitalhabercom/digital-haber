@@ -8,14 +8,7 @@ image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1200
 imageAlt: "Çeviri ve özet"
 featured: false
 popular: false
-tags: ["yapay zeka", "çeviri"]
-summary:
-  - "Özet ve çeviri için yapay zeka zaman kazandırır."
-  - "Önemli sayılar, adlar ve hukuki ifadeleri kontrol edin."
-  - "Gizli belgeleri herkese açık araçlara yüklemeyin."
-faq:
-  - q: "Resmi belgeler için yapay zeka çevirisi yeterli mi?"
-    a: "Genellikle değil. Resmi ve hukuki belgelerde yeminli tercüman gerekebilir."
+tags: "yapay zeka, çeviri"
 ---
 Yapay zeka çeviri ve özet işlerinde güçlü bir yardımcıdır. Ama sonucun sorumluluğu hâlâ sizdedir.
 

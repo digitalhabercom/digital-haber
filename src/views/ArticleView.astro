@@ -8,7 +8,7 @@ import AdSlot from '../components/AdSlot.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
 import {
-  turLabel, turUrl, absUrl, authorByName, authorUrl, catOf, catUrl, counterpart, fmtDate, getNews, haberUrl, img,
+  descOf, turLabel, turUrl, absUrl, authorByName, authorUrl, catOf, catUrl, counterpart, fmtDate, getNews, haberUrl, img,
   queueFor,
 } from '../lib/news';
 import { langOf, T, ROUTES } from '../lib/i18n';
@@ -19,6 +19,8 @@ const t = T[lang];
 const r = ROUTES[lang];
 const d = entry.data;
 const c = catOf(d.category, lang);
+const moreCats = d.categories.slice(1).map((s) => catOf(s, lang)); // ana kategoriden sonraki ek kategoriler
+const desc = descOf(entry);
 const { Content } = await render(entry);
 const author = authorByName(d.author, lang);
 
@@ -27,8 +29,9 @@ const counter = await counterpart(entry, lang);
 const alternates = counter ? { [lang === 'tr' ? 'en' : 'tr']: counter } : undefined;
 
 const all = await getNews(lang);
-const sameCat = all.filter((h) => h.id !== entry.id && h.data.category === d.category);
-const others = all.filter((h) => h.id !== entry.id && h.data.category !== d.category);
+const shareCat = (h: (typeof all)[number]) => h.data.categories.some((x) => d.categories.includes(x));
+const sameCat = all.filter((h) => h.id !== entry.id && shareCat(h));
+const others = all.filter((h) => h.id !== entry.id && !shareCat(h));
 const pool = [...sameCat, ...others];
 const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
 const related = pool.slice(4, 8); // sayfa altındaki "İlginizi çekebilir" (üsttekilerle tekrar etmesin)
@@ -58,7 +61,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: d.title,
-    description: d.description,
+    description: desc,
     image: [imgAbs],
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
@@ -88,7 +91,7 @@ const jsonLd = [
 
 <Base
   title={d.title}
-  description={d.description}
+  description={desc}
   image={d.image}
   type="article"
   publishedTime={d.date}
@@ -110,6 +113,7 @@ const jsonLd = [
         <article class="art" data-url={url} data-title={d.title} data-image={imgAbs} data-path={path} data-doctitle={docTitle}>
           <header class="article-head" style={`--c:${c.color}`}>
             <a class="chip" href={catUrl(c.slug, lang)}>{c.name}</a>
+            {moreCats.map((mc) => <a class="chip" style={`--c:${mc.color};margin-left:6px`} href={catUrl(mc.slug, lang)}>{mc.name}</a>)}
             {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
             <h1 class="article-title">{d.title}</h1>
             <div class="byline">

@@ -62,7 +62,7 @@ export async function getNews(lang: Lang = 'tr'): Promise<Haber[]> {
 
 /** En az bir haberi olan kategoriler (menüde boş sekme görünmesin diye). */
 export const activeCategories = (all: Haber[], lang: Lang = 'tr'): Category[] =>
-  catsFor(lang).filter((c) => all.some((h) => h.data.category === c.slug));
+  catsFor(lang).filter((c) => all.some((h) => h.data.categories.includes(c.slug)));
 
 /** "popular" işaretliler önce, eksik kalırsa en yeniler tamamlar. */
 export function getPopular(all: Haber[], n = 5, excludeId?: string): Haber[] {
@@ -76,8 +76,9 @@ export const tagUrl = (slug: string, lang: Lang = 'tr') => `${ROUTES[lang].tag}$
 
 /** Haber sayfasında aşağı inince sırayla yüklenecek haberler: önce aynı kategori, sonra diğerleri. */
 export function queueFor(all: Haber[], entry: Haber, n = 12, lang: Lang = 'tr'): string[] {
-  const same = all.filter((h) => h.id !== entry.id && h.data.category === entry.data.category);
-  const rest = all.filter((h) => h.id !== entry.id && h.data.category !== entry.data.category);
+  const share = (h: Haber) => h.data.categories.some((c) => entry.data.categories.includes(c));
+  const same = all.filter((h) => h.id !== entry.id && share(h));
+  const rest = all.filter((h) => h.id !== entry.id && !share(h));
   return [...same, ...rest].slice(0, n).map((h) => haberUrl(h.id, lang));
 }
 
@@ -157,3 +158,24 @@ export function homeSets(all: Haber[]) {
   for (const h of all) { if (feed.length >= 4) break; if (!feed.includes(h)) feed.push(h); }
   return { slides, feed };
 }
+
+/** Haber açıklaması: elle yazılmışsa o, yoksa haber metninin ilk cümlelerinden otomatik üretilir (Google/özet için ~160 karakter). */
+export function excerptOf(body: string | undefined, max = 160): string {
+  const text = (body ?? '')
+    .replace(/^---[\s\S]*?---/, '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
+    .replace(/[*_`~]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+  if (stop > max * 0.5) return cut.slice(0, stop + 1);
+  return cut.replace(/\s+\S*$/, '').replace(/[,;:\-–]$/, '') + '…';
+}
+export const descOf = (h: { data: { description?: string }; body?: string }): string =>
+  (h.data.description ?? '').trim() || excerptOf(h.body);

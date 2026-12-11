@@ -8,12 +8,13 @@ const optDate = z.preprocess((v) => {
   return isNaN(d.getTime()) ? undefined : d;
 }, z.date().optional());
 
-const schema = z.object({
+const base = z.object({
   title: z.string(),
-  description: z.string(),
+  description: z.string().optional(), // artık panelde sorulmuyor; boşsa haber metninden otomatik üretilir
   date: z.coerce.date(),
   updated: optDate,
-  category: z.string(), // kategori kodu; liste panelden yönetilir (Ayarlar → Kategoriler)
+  category: z.string(), // ANA kategori (listedeki ilk kategori); liste panelden yönetilir (Ayarlar → Kategoriler)
+  categories: z.array(z.string()).default([]), // haberin tüm kategorileri (ana kategori dahil)
   image: z.string(), // manşet / kapak görseli: /uploads/dosya.jpg veya https://...
   imageAlt: z.string().optional(),
   imageCredit: z.string().optional(),
@@ -33,6 +34,18 @@ const schema = z.object({
   dil: z.enum(['tr', 'en']).default('tr'), // haberin dili: tr = Türkçe site, en = İngilizce site (/en/)
   translationOf: z.string().optional(), // İngilizce haberde: Türkçe haberin kodu (dil bağlantısı için)
 });
+
+// Kategori tek değer ya da liste olabilir: category: yazilim  veya  category: [yazilim, siber-guvenlik]
+const schema = z.preprocess((raw) => {
+  if (!raw || typeof raw !== 'object') return raw;
+  const o = { ...(raw as Record<string, unknown>) };
+  const list = (Array.isArray(o.category) ? o.category : [o.category])
+    .map((x) => String(x ?? '').trim())
+    .filter((x, i, a) => x && a.indexOf(x) === i);
+  o.categories = list;
+  o.category = list[0];
+  return o;
+}, base);
 
 const haberler = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/haberler' }),

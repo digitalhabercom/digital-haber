@@ -16,7 +16,7 @@ const t = T[lang];
 const r = ROUTES[lang];
 const cat = catOf(slug, lang);
 const all = await getNews(lang);
-const items = all.filter((h) => h.data.category === cat.slug);
+const items = all.filter((h) => h.data.categories.includes(cat.slug));
 const popular = getPopular(all, 10);
 const origin = Astro.site!.href.replace(/\/$/, '');
 const desc =
@@ -27,7 +27,7 @@ const desc =
 
 // Diğer dilde de bu kategoride haber varsa dil bağlantısı verilir
 const otherAll = await getNews(other);
-const alternates = otherAll.some((h) => h.data.category === slug) ? { [other]: catUrl(slug, other) } : undefined;
+const alternates = otherAll.some((h) => h.data.categories.includes(slug)) ? { [other]: catUrl(slug, other) } : undefined;
 
 const jsonLd = {
   '@context': 'https://schema.org',

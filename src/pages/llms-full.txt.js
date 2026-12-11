@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
+import { descOf } from '../lib/news';
 
 // llms-full.txt: son haberlerin tam metni (yapay zekâ araçları için tek dosyada)
 export async function GET(context) {
@@ -14,7 +15,7 @@ URL: ${origin}${path}${h.id}/
 Date: ${h.data.date.toISOString().slice(0, 10)}${h.data.updated ? ` (updated ${h.data.updated.toISOString().slice(0, 10)})` : ''}
 ${h.data.author ? `Author: ${h.data.author}
 ` : ''}${h.data.source ? `Source: ${h.data.source}\n` : ''}
-${h.data.description}
+${descOf(h)}
 
 ${(h.body ?? '').trim()}
 `;

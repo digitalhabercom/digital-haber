@@ -1,5 +1,5 @@
 ---
-import { catOf, turLabel, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { catOf, descOf, turLabel, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -26,7 +26,7 @@ const isRow = variant === 'row' || variant === 'row-big';
   <div class="story-body">
     <span class="cat">{c.name}{d.tur && d.tur !== 'haber' && <em class="tur">{turLabel(d.tur, lang)}</em>}</span>
     <h3>{d.title}</h3>
-    {excerpt && variant !== 'row' && <p>{d.description}</p>}
+    {excerpt && variant !== 'row' && <p>{descOf(item)}</p>}
     <div class="meta">
       <time datetime={d.date.toISOString()} data-rel>{fmtShort(d.date, lang)}</time>
     </div>

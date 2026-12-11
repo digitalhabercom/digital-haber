@@ -1,5 +1,5 @@
 ---
-import { fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -29,7 +29,7 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
           <div class="hero-shade" />
           <div class="hero-copy">
             <h2>{h.data.title}</h2>
-            <p>{h.data.description}</p>
+            <p>{descOf(h)}</p>
             <div class="meta">
               <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
             </div>

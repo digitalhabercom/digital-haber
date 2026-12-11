@@ -1453,3 +1453,24 @@ main:not(:has(.panel)) {
   font-family: inherit; font-size: 1em; font-weight: 700; line-height: inherit; letter-spacing: normal;
   margin: 0 0 1.2em; color: var(--ink);
 }
+
+/* v36: Son Haberler — tam genişlikte tek sıra, yan yana 5 kart (dar ekranda 4 / 2 / 1) */
+.newslist.newslist--latest { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.newslist--latest > .story-row.story-row--big { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; padding: 10px; align-items: start; }
+.newslist--latest > .story-row--big .story-img { aspect-ratio: 1 / 1; }
+.newslist--latest > .story-row--big h3 { font-size: 0.95rem; line-height: 1.28; margin: 0 0 6px; }
+@media (max-width: 1399px) {
+  .newslist.newslist--latest { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .newslist--latest > .story-row:nth-child(5) { display: none; }
+}
+@media (max-width: 900px) {
+  .newslist.newslist--latest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .newslist--latest > .story-row:nth-child(5) { display: grid; }
+}
+@media (max-width: 560px) {
+  .newslist.newslist--latest { grid-template-columns: 1fr; }
+  .newslist--latest > .story-row.story-row--big { grid-template-columns: 104px minmax(0, 1fr); }
+}
+/* İlginizi çekebilir: artık sol sütunda, 3 sütun */
+.cols > .picks-in .grid4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cols > .picks-in .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

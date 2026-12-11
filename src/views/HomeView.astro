@@ -63,26 +63,26 @@ const jsonLd = {
         </div>
         <AdSlot pos="manset-alti" />
 
-        <div class="cols">
-          <section class="sec" style="margin-top:16px" aria-labelledby="son-haberler">
-            <div class="sec-head">
-              <h2 id="son-haberler">{t.latestNews}</h2>
-            </div>
-            <div class="newslist newslist--home">
-              {feed.map((h) => <NewsCard item={h} variant="row-big" />)}
-            </div>
-          </section>
+        <section class="sec latest-row" style="margin-top:16px" aria-labelledby="son-haberler">
+          <div class="sec-head">
+            <h2 id="son-haberler">{t.latestNews}</h2>
+          </div>
+          <div class="newslist newslist--home newslist--latest">
+            {feed.map((h) => <NewsCard item={h} variant="row-big" />)}
+          </div>
+        </section>
 
-          <aside class="side" style="margin-top:16px" aria-label={t.sideAria}>
+        <div class="cols">
+          <div class="picks-in">
+            <RandomPicks items={picks} excludeIds={[...used]} count={12} />
+          </div>
+
+          <aside class="side" aria-label={t.sideAria}>
             <AdSlot pos="yan-ust" />
             <MostRead items={popular} />
           </aside>
         </div>
         {lang === 'tr' && totalPages > 1 && <Pager current={1} total={totalPages} />}
-
-        <div class="picks-in">
-          <RandomPicks items={picks} excludeIds={[...used]} count={12} />
-        </div>
         </div>
 
         <AdSlot pos="anasayfa-orta" />

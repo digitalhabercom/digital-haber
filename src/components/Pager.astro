@@ -1,8 +1,8 @@
 ---
 // Sayfa numaraları: 1 2 3 ... (ana sayfa = 1, devamı /sayfa/2/, /sayfa/3/ ...)
-interface Props { current: number; total: number; }
-const { current, total } = Astro.props;
-const href = (n: number) => (n === 1 ? '/' : `/sayfa/${n}/`);
+interface Props { current: number; total: number; base?: string; }
+const { current, total, base = '/' } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}sayfa/${n}/`);
 const nums: (number | '…')[] = [];
 for (let i = 1; i <= total; i++) {
   if (i === 1 || i === total || Math.abs(i - current) <= 1) nums.push(i);

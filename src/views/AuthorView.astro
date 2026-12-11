@@ -1,20 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { authorByName, authorsFor, authorUrl, getNews } from '../lib/news';
+import Pager from '../components/Pager.astro';
+import { authorsFor, authorUrl } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 import { SITE } from '../consts';
 
 interface Props {
   slug: string;
+  page: { data: any[]; currentPage: number; lastPage: number };
 }
-const { slug } = Astro.props;
+const { slug, page } = Astro.props;
 const lang = langOf(Astro.url);
 const other = lang === 'tr' ? 'en' : 'tr';
 const t = T[lang];
 const author = authorsFor(lang).find((a) => a.slug === slug)!;
-const all = await getNews(lang);
-const items = all.filter((h) => authorByName(h.data.author, lang)?.slug === author.slug);
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ const jsonLd = {
 ---
 
 <Base
-  title={author.name}
+  title={page.currentPage > 1 ? `${author.name} - Sayfa ${page.currentPage}` : author.name}
   description={author.bio || author.name}
   jsonLd={jsonLd}
   alternates={{ [other]: authorUrl(slug, other) }}
@@ -44,8 +44,9 @@ const jsonLd = {
     </div>
   </div>
   <section class="sec" style="margin-top:24px" aria-label={author.name}>
-    <div class="grid3">
-      {items.map((h) => <NewsCard item={h} />)}
+    <div class="grid5">
+      {page.data.map((h) => <NewsCard item={h} excerpt={false} />)}
     </div>
+    {page.lastPage > 1 && <Pager current={page.currentPage} total={page.lastPage} base={authorUrl(slug, lang)} />}
   </section>
 </Base>

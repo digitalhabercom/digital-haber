@@ -1,0 +1,25 @@
+---
+import AuthorView from '../../../views/AuthorView.astro';
+import { authorByName, authorsFor, getNews } from '../../../lib/news';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 15; // Astro getStaticPaths'i bileşenden ayrı çalıştırır, sabit burada olmalı (sırada 5 haber × 3 sıra)
+  const all = await getNews('tr');
+  const paths = [];
+  for (const a of authorsFor('tr')) {
+    const items = all.filter((h) => authorByName(h.data.author, 'tr')?.slug === a.slug);
+    const lastPage = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+    for (let n = 1; n <= lastPage; n++) {
+      paths.push({
+        // 1. sayfa /yazar/ad/, devamı /yazar/ad/sayfa/2/
+        params: { slug: a.slug, page: n === 1 ? undefined : `sayfa/${n}` },
+        props: { slug: a.slug, page: { data: items.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE), currentPage: n, lastPage } },
+      });
+    }
+  }
+  return paths;
+}
+const { slug, page } = Astro.props;
+---
+
+<AuthorView slug={slug} page={page} />

@@ -1342,3 +1342,12 @@ main:not(:has(.panel)) {
   .fig-row .figure img { max-height: 240px; }
   .side-it { flex: none; }
 }
+
+/* ---------- v47: haber alanı beyaz kart + ince çerçeve ---------- */
+.article-col { background: #fff; border: 1px solid #dfe3ea; border-radius: 14px; box-shadow: 0 2px 10px rgba(20, 30, 50, 0.06); padding: 18px 20px 16px; }
+.fig-side { background: #f6f7f9; }
+:root[data-theme='dark'] .article-col { background: #171a21; border-color: #2f3440; box-shadow: none; }
+@media (max-width: 1040px) {
+  .article-col { padding: 14px 14px 12px; border-radius: 12px; }
+}
+.fig-row { margin-bottom: 18px; }

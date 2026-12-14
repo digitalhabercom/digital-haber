@@ -1,17 +1,17 @@
-// Editör girişi: Sveltia CMS bu adrese yönlenir. Kullanıcı adı + şifre doğruysa panele GitHub erişimi verilir
-// (GitHub token'ı yalnızca Cloudflare'de gizli değişken olarak durur; editörler GitHub hesabı açmaz).
-import { esc, html, sayfa, hazirla, sifreDogruMu, engelliMi, hataKaydet, hataTemizle } from './_lib/kullanici.js';
+// Tek giriş sayfası (/auth): kullanıcı adı + şifre.
+// - Editör: haber paneline (/admin) girer. GitHub token'ı yalnızca Cloudflare'de gizli durur.
+// - Yönetici (kullanıcı adı "admin", şifre = ADMIN_PASSWORD): kullanıcı yönetimine (/yonetim) girer, haber paneline de girebilir.
+import { esc, html, sayfa, hazirla, sifreDogruMu, yoneticiMi, engelliMi, hataKaydet, hataTemizle, oturumYap, eksikler, kurulumSayfa } from './_lib/kullanici.js';
 
-const form = (hata = '') => html(sayfa('Editör girişi', `<div class="k"><h1>digitalhaber.com Editör Girişi</h1>${hata ? `<div class="h">${esc(hata)}</div>` : ''}
+const form = (hata = '') => html(sayfa('Giriş', `<div class="k"><h1>digitalhaber.com Giriş</h1>${hata ? `<div class="h">${esc(hata)}</div>` : ''}
 <form method="post"><label>Kullanıcı adı</label><input type="text" name="u" autocomplete="username" required autofocus><label>Şifre</label><input type="password" name="p" autocomplete="current-password" required><button>Giriş yap</button></form></div>`));
 
 export async function onRequestGet({ env }) {
-  if (!env.DB || !env.GITHUB_TOKEN) return html(sayfa('Kurulum eksik', '<div class="k"><h1>Kurulum eksik</h1><p>Cloudflare\'de DB bağlantısı ve GITHUB_TOKEN gizli değişkeni tanımlanmalı.</p></div>'), 500);
-  return form();
+  return eksikler(env).length ? kurulumSayfa(env) : form();
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.DB || !env.GITHUB_TOKEN) return html('Kurulum eksik', 500);
+  if (eksikler(env).length) return kurulumSayfa(env);
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return html('Yasak', 403);
   const f = await request.formData();
@@ -22,19 +22,29 @@ export async function onRequestPost({ request, env }) {
   const keys = ['u:' + u, 'ip:' + ip];
   for (const k of keys) if (await engelliMi(env, k)) return form('Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.');
 
-  const row = await env.DB.prepare('SELECT salt, hash, active FROM editor_users WHERE username = ?').bind(u).first();
-  const ok = row ? await sifreDogruMu(p, row.salt, row.hash) : (await sifreDogruMu(p, 'AAAAAAAAAAAAAAAAAAAAAA==', 'x'), false);
-  if (!ok || !row.active) {
+  let yonetici = false, ok = false;
+  if (u === 'admin') {
+    yonetici = ok = await yoneticiMi(env, p);
+  } else {
+    const row = await env.DB.prepare('SELECT salt, hash, active FROM editor_users WHERE username = ?').bind(u).first();
+    ok = row ? (await sifreDogruMu(p, row.salt, row.hash)) && !!row.active : (await sifreDogruMu(p, 'AAAAAAAAAAAAAAAAAAAAAA==', 'x'), false);
+    if (ok) await env.DB.prepare('UPDATE editor_users SET last_login = ? WHERE username = ?').bind(new Date().toISOString(), u).run();
+  }
+  if (!ok) {
     for (const k of keys) await hataKaydet(env, k);
     return form('Kullanıcı adı veya şifre hatalı.');
   }
   for (const k of keys) await hataTemizle(env, k);
-  await env.DB.prepare('UPDATE editor_users SET last_login = ? WHERE username = ?').bind(new Date().toISOString(), u).run();
 
-  // Sveltia/Decap CMS ile aynı protokol: açılır pencere, token'ı ana pencereye iletir.
+  const headers = {};
+  if (yonetici) headers['set-cookie'] = `dh_yonetim=${encodeURIComponent(await oturumYap(env))}; Path=/yonetim; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`;
+  const hedef = yonetici ? '/yonetim' : '/admin/';
+
+  // Haber panelinin açtığı pencereyse token'ı panele iletir; doğrudan açıldıysa ilgili sayfaya yönlendirir.
   const veri = JSON.stringify({ token: env.GITHUB_TOKEN, provider: 'github' }).replace(/</g, '\\u003c');
   return html(`<!doctype html><meta charset="utf-8"><body>Giriş yapılıyor…<script>
 (function(){
+  if(!window.opener){location.replace(${JSON.stringify(hedef)});return;}
   var data=${veri};
   function recv(e){
     window.opener.postMessage('authorization:github:success:'+JSON.stringify(data), e.origin);
@@ -44,5 +54,5 @@ export async function onRequestPost({ request, env }) {
   window.addEventListener('message', recv, false);
   window.opener.postMessage('authorizing:github','*');
 })();
-</script>`);
+</script>`, 200, headers);
 }

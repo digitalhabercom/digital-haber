@@ -1,9 +1,8 @@
 // Kullanıcı yönetim paneli (/yonetim): editör ekle, şifre değiştir, kapat, sil.
 // Giriş şifresi Cloudflare'deki ADMIN_PASSWORD gizli değişkenidir.
-import { esc, html, sayfa, hazirla, sifreOzeti, yoneticiMi, oturumYap, oturumVarMi, engelliMi, hataKaydet, hataTemizle } from './_lib/kullanici.js';
+import { esc, html, sayfa, hazirla, sifreOzeti, oturumVarMi, eksikler, kurulumSayfa } from './_lib/kullanici.js';
 
-const giris = (hata = '') => html(sayfa('Yönetici girişi', `<div class="k"><h1>Yönetici Girişi</h1>${hata ? `<div class="h">${esc(hata)}</div>` : ''}
-<form method="post"><input type="hidden" name="a" value="giris"><label>Yönetici şifresi</label><input type="password" name="p" required autofocus><button>Giriş</button></form></div>`));
+const girisSayfasi = (cerez = '') => new Response(null, { status: 302, headers: { location: '/auth', 'cache-control': 'no-store', ...(cerez ? { 'set-cookie': cerez } : {}) } });
 
 async function panel(env, mesaj = '', hata = '') {
   const { results } = await env.DB.prepare('SELECT username, active, created, last_login FROM editor_users ORDER BY username').all();
@@ -14,42 +13,32 @@ async function panel(env, mesaj = '', hata = '') {
   return html(sayfa('Kullanıcı yönetimi', `<div class="k g"><h1>Editör Kullanıcıları</h1>${mesaj ? `<div class="o">${esc(mesaj)}</div>` : ''}${hata ? `<div class="h">${esc(hata)}</div>` : ''}
 <form method="post"><input type="hidden" name="a" value="ekle"><label>Yeni kullanıcı adı (harf, rakam, . _ -)</label><input type="text" name="u" pattern="[a-zA-Z0-9._-]{3,30}" required><label>Şifre (en az 8 karakter)</label><input type="password" name="p" minlength="8" required><button>Kullanıcı ekle</button></form>
 <table>${satirlar || '<tr><td><small>Henüz kullanıcı yok.</small></td></tr>'}</table>
-<p><small>Editörler <a href="/admin/">/admin</a> adresinden girer.</small></p>
+<p><small>Editörler <a href="/auth">/auth</a> adresinden (veya /admin) girer.</small></p>
 <form method="post"><input type="hidden" name="a" value="cikis"><button class="n">Çıkış</button></form></div>`));
 }
 
-const kurulumYok = (env) => !env.DB || !env.ADMIN_PASSWORD || !env.GITHUB_TOKEN;
-const kurulumSayfa = () => html(sayfa('Kurulum eksik', '<div class="k"><h1>Kurulum eksik</h1><p>Cloudflare\'de DB bağlantısı ile ADMIN_PASSWORD ve GITHUB_TOKEN gizli değişkenleri tanımlanmalı.</p></div>'), 500);
-
 export async function onRequestGet({ request, env }) {
-  if (kurulumYok(env)) return kurulumSayfa();
+  if (eksikler(env).length) return kurulumSayfa(env);
   await hazirla(env);
-  return (await oturumVarMi(env, request)) ? panel(env) : giris();
+  return (await oturumVarMi(env, request)) ? panel(env) : girisSayfasi();
 }
 
 export async function onRequestPost({ request, env }) {
-  if (kurulumYok(env)) return kurulumSayfa();
+  if (eksikler(env).length) return kurulumSayfa(env);
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return html('Yasak', 403);
   await hazirla(env);
   const f = await request.formData();
   const a = String(f.get('a') || '');
 
-  if (a === 'giris') {
-    const key = 'admin:' + (request.headers.get('cf-connecting-ip') || 'x');
-    if (await engelliMi(env, key)) return giris('Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.');
-    if (!(await yoneticiMi(env, String(f.get('p') || '')))) { await hataKaydet(env, key); return giris('Şifre hatalı.'); }
-    await hataTemizle(env, key);
-    const c = await oturumYap(env);
-    return html(await (await panel(env)).text(), 200, { 'set-cookie': `dh_yonetim=${encodeURIComponent(c)}; Path=/yonetim; HttpOnly; Secure; SameSite=Strict; Max-Age=28800` });
-  }
-  if (a === 'cikis') return html(await (await giris()).text(), 200, { 'set-cookie': 'dh_yonetim=; Path=/yonetim; HttpOnly; Secure; SameSite=Strict; Max-Age=0' });
-  if (!(await oturumVarMi(env, request))) return giris('Oturum süresi doldu, tekrar giriş yapın.');
+  if (a === 'cikis') return girisSayfasi('dh_yonetim=; Path=/yonetim; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
+  if (!(await oturumVarMi(env, request))) return girisSayfasi();
 
   const u = String(f.get('u') || '').trim().toLowerCase();
   const p = String(f.get('p') || '');
   if (a === 'ekle') {
     if (!/^[a-z0-9._-]{3,30}$/.test(u)) return panel(env, '', 'Kullanıcı adı 3-30 karakter olmalı (harf, rakam, . _ -).');
+    if (u === 'admin') return panel(env, '', '"admin" adı yönetici için ayrılmıştır.');
     if (p.length < 8) return panel(env, '', 'Şifre en az 8 karakter olmalı.');
     if (await env.DB.prepare('SELECT 1 FROM editor_users WHERE username = ?').bind(u).first()) return panel(env, '', 'Bu kullanıcı adı zaten var.');
     const { salt, hash } = await sifreOzeti(p);

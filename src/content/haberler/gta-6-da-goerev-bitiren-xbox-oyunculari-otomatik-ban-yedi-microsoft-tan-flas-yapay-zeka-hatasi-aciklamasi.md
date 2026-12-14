@@ -9,7 +9,7 @@ imageCaption: ''
 imageCredit: ''
 date: 2026-12-14T21:56:00+03:00
 author: ''
-featured: false
+featured: true
 popular: false
 draft: false
 tags: GTA 6, GTA 6 indir, GTA 6 nereden indirilir, GTA 6 satın al, GTA 6 PC indir, GTA 6 download, GTA 6 çıkış tarihi, GTA 6 sistem gereksinimleri, GTA 6 Xbox ban, GTA 6 haberleri, GTA 6 Xbox, GTA 6 oyna, GTA 6 fiyatı, Grand Theft Auto 6, GTA 6 resmi indirme, GTA 6 Türkçe, oyun haberleri, teknoloji haberleri

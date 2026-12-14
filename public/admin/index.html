@@ -6,13 +6,14 @@
     <meta name="robots" content="noindex" />
     <title>digitalhaber.com Editör Paneli</title>
     <style>
-      *{box-sizing:border-box}
-      body{font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111;margin:0}
-      #giris{display:none;max-width:420px;margin:10vh auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 12px #0001}
-      h1{font-size:1.25rem;margin:0 0 12px}
-      label{display:block;font-size:.85rem;margin:12px 0 4px;color:#444}
-      input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}
-      button{margin-top:16px;padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font:inherit;cursor:pointer;width:100%}
+      /* Bu stiller yalnızca giriş formuna uygulanır; panelin (Sveltia CMS) kendi düğmelerini bozmasın */
+      #giris, #giris * {box-sizing:border-box}
+      body{background:#f3f4f6;margin:0}
+      #giris{display:none;max-width:420px;margin:10vh auto;background:#fff;color:#111;font:16px/1.5 system-ui,sans-serif;border-radius:12px;padding:28px;box-shadow:0 2px 12px #0001}
+      #giris h1{font-size:1.25rem;margin:0 0 12px}
+      #giris label{display:block;font-size:.85rem;margin:12px 0 4px;color:#444}
+      #giris input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+      #giris button{margin-top:16px;padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font:inherit;cursor:pointer;width:100%}
       #hata{display:none;background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-bottom:8px}
     </style>
   </head>
@@ -29,6 +30,28 @@
     <script>
       // Kullanıcı adı + şifre girişi. Doğruysa panel (Sveltia CMS) GitHub erişimiyle açılır.
       (function () {
+      // Sekme başlığındaki görünmez yön karakterleri (U+2066-2069, U+200E/F, U+202A-E) bazı yazı tiplerinde kutucuk görünür; temizle.
+      var BIDI = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+      var temizleniyor = false;
+      function baslikTemizle() {
+        if (temizleniyor) return;
+        var t = document.title || '';
+        if (BIDI.test(t)) {
+          BIDI.lastIndex = 0;
+          temizleniyor = true;
+          document.title = t.replace(BIDI, '');
+          temizleniyor = false;
+        }
+        BIDI.lastIndex = 0;
+      }
+      var tEl = document.querySelector('title');
+      if (tEl) new MutationObserver(baslikTemizle).observe(tEl, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(function () {
+        var yeni = document.querySelector('title');
+        if (yeni && yeni !== tEl) { tEl = yeni; new MutationObserver(baslikTemizle).observe(tEl, { childList: true, characterData: true, subtree: true }); baslikTemizle(); }
+      }).observe(document.head, { childList: true });
+      setInterval(baslikTemizle, 500);
+      baslikTemizle();
       // Panelin kendi giriş ekranı çıkarsa "GitHub" ibaresini gizle: düğme "Kullanıcı Adı ile Giriş Yap" olur. Token ile giriş düğmesi yedek olarak kalır.
       function temizle() {
         document.querySelectorAll('button, [role="button"], a').forEach(function (b) {

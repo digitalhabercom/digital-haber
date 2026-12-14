@@ -1,5 +1,7 @@
 export const SITE = {
   name: 'digitalhaber',
+  /** Ana sayfa başlığında görünen ad */
+  domain: 'DigitalHaber.com',
   tagline: 'Teknolojinin gündemi',
   description:
     'Yapay zeka, donanım, siber güvenlik, yazılım ve bulut altyapı alanlarında güncel teknoloji haberleri, analizler ve rehberler.',

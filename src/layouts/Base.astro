@@ -24,6 +24,8 @@ interface Props {
   bottomNav?: boolean;
   /** false: üst/alt reklam ve kenar reklamları gösterme (404, yasal sayfalar) */
   ads?: boolean;
+  /** Ana sayfa gibi sayfalarda sekme başlığını "DigitalHaber.com | başlık" biçiminde yazar */
+  siteFirst?: boolean;
 }
 
 const lang = langOf(Astro.url);
@@ -41,6 +43,7 @@ const {
   alternates,
   bottomNav = true,
   ads = true,
+  siteFirst = false,
 } = Astro.props;
 
 const t = T[lang];
@@ -48,7 +51,9 @@ const r = ROUTES[lang];
 const other = lang === 'tr' ? 'en' : 'tr';
 const isArticle = type === 'article';
 
-const fullTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const fullTitle = title
+  ? (siteFirst ? `${SITE.domain} | ${title}` : `${title} | ${SITE.name}`)
+  : SITE.name;
 let path = Astro.url.pathname;
 if (!path.endsWith('/') && !/\.[a-z0-9]+$/i.test(path)) path += '/';
 const canonical = new URL(path, Astro.site).href;
@@ -132,7 +137,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
     <meta property="og:locale" content={t.locale} />
     {hreflangs.length > 0 && <meta property="og:locale:alternate" content={T[other].locale} />}
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:title" content={siteFirst ? fullTitle : (title ?? fullTitle)} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -140,7 +145,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
     {section && <meta property="article:section" content={section} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? fullTitle} />
+    <meta name="twitter:title" content={siteFirst ? fullTitle : (title ?? fullTitle)} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 

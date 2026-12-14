@@ -5,7 +5,7 @@ category: yapay-zeka
 ekKategoriler: []
 image: /uploads/deepseek-v4-1-flash-1214-acik-kaynak-yapay-zeka-modeli.jpeg
 imageAlt: DeepSeek V4.1-Flash-1214 yapay zeka modeli mimarisini, masaüstü otomasyonunu ve veri ağlarını temsil eden modern teknoloji görseli
-imageCaption: DeepSeek V4.1-Flash-1214 yapay zeka modeli mimarisini, masaüstü otomasyonunu ve veri ağlarını temsil eden modern teknoloji görseli
+imageCaption: ''
 imageCredit: ''
 date: 2026-12-14T22:09:00+03:00
 author: ''

@@ -1571,5 +1571,5 @@ main:not(:has(.panel)) {
 /* v41: masaüstünde sayfa %80 ölçekte açılsın (tarayıcı %80 zoom görünümü).
    Telefon ve tablette (<1100px) etkilenmez. Geri almak için bu bloğu sil. */
 @media (min-width: 1100px) {
-  html { zoom: 0.8; }
+  html { zoom: 0.85; }
 }

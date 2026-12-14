@@ -1649,3 +1649,7 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 @media (min-width: 768px) {
   .author-hero h1 { font-size: 1.5rem; }
 }
+
+/* ---------- Haber sayfası sağ banner: kaydırınca sayfayla birlikte iner, kısa ekranda altı kesilmez ---------- */
+.side-ad { position: sticky; top: min(72px, calc(100vh - 690px)); }
+@media (max-width: 1040px) { .side-ad { position: static; } }

@@ -5,6 +5,8 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 
 const KEY = process.env.AZURE_SPEECH_KEY;
 const REGION = process.env.AZURE_SPEECH_REGION || 'westeurope';
@@ -13,10 +15,13 @@ const SRC = 'src/content/haberler';
 const OUT = 'public/audio';
 const MANIFEST = join(OUT, '_manifest.json');
 
-if (!KEY) {
-  console.log('AZURE_SPEECH_KEY tanımlı değil, seslendirme atlandı (site tarayıcı sesiyle çalışmaya devam eder).');
+// Anahtar varsa Azure, yoksa ücretsiz Edge sesi (pip install edge-tts) kullanılır; ikisi de aynı kadın sesi: Emel
+const EDGE = !KEY && spawnSync('edge-tts', ['--version'], { stdio: 'ignore' }).status === 0;
+if (!KEY && !EDGE) {
+  console.log('AZURE_SPEECH_KEY yok ve edge-tts kurulu değil, seslendirme atlandı (site cihaz sesiyle çalışmaya devam eder).');
   process.exit(0);
 }
+const LIMIT = Number(process.env.TTS_LIMIT || 30); // en yeni kaç haber seslendirilsin
 mkdirSync(OUT, { recursive: true });
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
 
@@ -55,8 +60,15 @@ function split(text, max = 2500) {
   if (cur.trim()) out.push(cur.trim());
   return out;
 }
+function synthEdge(text, v) {
+  const tmp = join(tmpdir(), `tts-${process.pid}`);
+  writeFileSync(tmp + '.txt', text);
+  execFileSync('edge-tts', ['--voice', v.name, '--rate=+4%', '--pitch=+2Hz', '--file', tmp + '.txt', '--write-media', tmp + '.mp3'], { stdio: 'pipe' });
+  return readFileSync(tmp + '.mp3');
+}
 async function synth(text, v) {
-  const ssml = `<speak version="1.0" xml:lang="${v.locale}"><voice name="${v.name}"><prosody rate="-3%">${esc(text)}</prosody></voice></speak>`;
+  if (EDGE) return synthEdge(text, v);
+  const ssml = `<speak version="1.0" xml:lang="${v.locale}"><voice name="${v.name}"><prosody rate="+4%" pitch="+2%">${esc(text)}</prosody></voice></speak>`;
   const r = await fetch(`https://${REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
@@ -72,7 +84,11 @@ async function synth(text, v) {
 }
 
 let made = 0, skipped = 0;
-for (const file of readdirSync(SRC).filter((f) => f.endsWith('.md'))) {
+const files = readdirSync(SRC).filter((f) => f.endsWith('.md')).map((file) => {
+  const d = parse(readFileSync(join(SRC, file), 'utf8'));
+  return { file, t: d ? Date.parse(d.fm.date) || 0 : 0 };
+}).sort((a, b) => b.t - a.t).slice(0, LIMIT).map((x) => x.file);
+for (const file of files) {
   const id = file.replace(/\.md$/, '');
   const doc = parse(readFileSync(join(SRC, file), 'utf8'));
   if (!doc || doc.fm.draft === 'true') continue;

@@ -1,0 +1,716 @@
+---
+import { render } from 'astro:content';
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import ShareBar from '../components/ShareBar.astro';
+import ShareModal from '../components/ShareModal.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE } from '../consts';
+import {
+  descOf, turLabel, turUrl, absUrl, authorByName, authorUrl, catOf, catUrl, counterpart, fmtDate, getNews, haberUrl, img,
+  queueFor,
+} from '../lib/news';
+import { langOf, T, ROUTES } from '../lib/i18n';
+
+const { entry } = Astro.props;
+const lang = langOf(Astro.url);
+const t = T[lang];
+const r = ROUTES[lang];
+const d = entry.data;
+const hasAudio = existsSync(`public/audio/${entry.id}.mp3`);
+const c = catOf(d.category, lang);
+const moreCats = d.categories.slice(1).map((s) => catOf(s, lang)); // ana kategoriden sonraki ek kategoriler
+const desc = descOf(entry);
+const { Content } = await render(entry);
+const author = authorByName(d.author, lang);
+
+// Aynı haberin diğer dildeki karşılığı (varsa) hreflang ve dil değiştirici için kullanılır
+const counter = await counterpart(entry, lang);
+const alternates = counter ? { [lang === 'tr' ? 'en' : 'tr']: counter } : undefined;
+
+const all = await getNews(lang);
+const shareCat = (h: (typeof all)[number]) => h.data.categories.some((x) => d.categories.includes(x));
+const sameCat = all.filter((h) => h.id !== entry.id && shareCat(h));
+const others = all.filter((h) => h.id !== entry.id && !shareCat(h));
+const pool = [...sameCat, ...others];
+const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
+const queue = queueFor(all, entry, 12, lang);
+
+// Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
+const tpLabels = lang === 'en'
+  ? { latest: 'Latest', month: 'Most Read', reads: 'views' }
+  : { latest: 'Son Eklenenler', month: 'En Çok Okunanlar', reads: 'okunma' };
+const tpLatest = all.filter((h) => h.id !== entry.id).slice(0, 5);
+// Sayaç verisi gelmezse (ya da henüz yoksa) panelde "En çok okunanlarda göster" işaretli haberler görünür
+const tpPopular = all.filter((h) => h.data.popular).slice(0, 5);
+const tpMap = Object.fromEntries(all.map((h) => [haberUrl(h.id, lang), [h.data.title, img(h.data.image, 160), fmtDate(h.data.date, lang)]]));
+
+const origin = Astro.site!.href.replace(/\/$/, '');
+const path = haberUrl(entry.id, lang);
+const url = origin + path;
+const imgAbs = absUrl(d.image, Astro.site);
+const docTitle = `${d.title} | ${SITE.name}`;
+// Yazar seçilmişse künyede "Editör: Ad" görünür; seçilmemişse hiçbir şey gösterilmez
+const editorLabel = lang === 'en' ? 'Editor' : 'Editör';
+const showEditorLabel = Boolean(d.author) && !/edit[öo]r/i.test(d.author ?? '');
+const authorLink = author ? origin + authorUrl(author.slug, lang) : undefined;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: d.title,
+    description: desc,
+    image: [imgAbs],
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    author: d.author ? { '@type': 'Person', name: d.author, ...(authorLink ? { url: authorLink } : {}) } : { '@type': 'Organization', name: SITE.name },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      logo: { '@type': 'ImageObject', url: absUrl(SITE.logo, Astro.site) },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    articleSection: c.name,
+    keywords: d.tags.join(', '),
+    ...(d.source ? { isBasedOn: { '@type': 'CreativeWork', name: d.source, ...(d.sourceUrl && /^https?:\/\//.test(d.sourceUrl) ? { url: d.sourceUrl } : {}) } } : {}),
+    inLanguage: lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t.homeCrumb, item: origin + r.home },
+      { '@type': 'ListItem', position: 2, name: c.name, item: `${origin}${catUrl(c.slug, lang)}` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+
+<Base
+  title={d.title}
+  description={desc}
+  image={d.image}
+  type="article"
+  publishedTime={d.date}
+  modifiedTime={d.updated ?? d.date}
+  section={c.name}
+  jsonLd={jsonLd}
+  alternates={alternates}
+>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="panel panel--article">
+  <nav class="crumbs" aria-label={t.breadcrumb}>
+    <a href={r.home}>{t.homeCrumb}</a> / <a href={catUrl(c.slug, lang)}>{c.name}</a>
+  </nav>
+  <div class="article-wrap">
+
+    <div class="article-col">
+      <div id="stream" data-queue={JSON.stringify(queue)} data-json={r.searchJson}>
+        <article class="art" data-url={url} data-title={d.title} data-image={imgAbs} data-path={path} data-doctitle={docTitle}>
+          <header class="article-head" style={`--c:${c.color}`}>
+            <a class="chip" href={catUrl(c.slug, lang)}>{c.name}</a>
+            {moreCats.map((mc) => <a class="chip" style={`--c:${mc.color};margin-left:6px`} href={catUrl(mc.slug, lang)}>{mc.name}</a>)}
+            {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
+            <h1 class="article-title">{d.title}</h1>
+            <div class="byline">
+              <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
+              {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
+              {/* Editör/yazar yukarıda gösterilmez; seçilirse haberin altındaki yazar kutusunda görünür */}
+              <span class="views notranslate" data-views data-lang={lang} hidden></span>
+            </div>
+          </header>
+
+          <div class="fig-row">
+            <div class="fig-main">
+            <figure class="figure">
+              <img src={img(d.image, 1200)} alt={d.imageAlt ?? d.title} width="1200" height="675" fetchpriority="high" decoding="async" />
+              {(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit && `${t.imageBy}: ${d.imageCredit}`].filter(Boolean).join(' · ')}</figcaption>}
+            </figure>
+            <div class="actions-wrap">
+            <div class="actions-row">
+            <button class="listen notranslate" type="button" data-listen data-audio={hasAudio ? `/audio/${entry.id}.mp3` : undefined} data-lang={lang} data-l-play={lang === 'en' ? 'Listen to This Article' : 'Haberi Dinle'} data-l-stop={lang === 'en' ? 'Stop' : 'Durdur'}>
+              <span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+              <span class="listen-txt">{lang === 'en' ? 'Listen to This Article' : 'Haberi Dinle'}</span>
+            </button>
+            <ShareBar url={url} title={d.title} image={imgAbs} id={entry.id} />
+            </div>
+            </div>
+            </div>
+            {
+              similar.length > 0 && (
+                <aside class="fig-side" aria-label={t.related}>
+                  <h2 class="side-title">{t.related}</h2>
+                  {similar.map((h) => (
+                    <a class="side-it" href={haberUrl(h.id, lang)}>
+                      <img src={img(h.data.image, 240)} alt="" width="240" height="170" loading="lazy" decoding="async" />
+                      <span>{h.data.title}</span>
+                    </a>
+                  ))}
+                </aside>
+              )
+            }
+          </div>
+
+          <div class="article-body">
+            <Content />
+          </div>
+          <template class="ad-t" data-n="1"><AdSlot pos="haber-ici-1" /></template>
+          <template class="ad-t" data-n="2"><AdSlot pos="haber-ici-2" /></template>
+
+          {
+            d.source && (
+              <p class="source">
+                {t.source}:{' '}
+                {d.sourceUrl && /^https?:\/\//.test(d.sourceUrl) ? <a href={d.sourceUrl} rel="noopener nofollow" target="_blank">{d.source}</a> : <span>{d.source}</span>}
+              </p>
+            )
+          }
+
+          {
+            author && (
+              <aside class="authorbox" aria-label={author.name}>
+                {author.photo ? <img src={author.photo} alt={author.name} width="56" height="56" loading="lazy" decoding="async" /> : <span class="avatar" aria-hidden="true">{author.name.charAt(0)}</span>}
+                <div>
+                  <a href={authorUrl(author.slug, lang)}><strong>{author.name}</strong></a>
+                  {author.role && <small class="authorbox-role">{author.role}</small>}
+                  {author.bio && <small>{author.bio}</small>}
+                </div>
+              </aside>
+            )
+          }
+
+          <Newsletter />
+          <AdSlot pos="haber-sonu" />
+        </article>
+      </div>
+
+      <div id="stream-end" aria-hidden="true"></div>
+      <div class="loadmore" id="loadmore" hidden>
+        <button class="btn btn--ghost" id="loadmore-btn" type="button">{t.loadMore}</button>
+      </div>
+    </div>
+
+    <div class="article-side">
+      <div class="tp" data-tp data-lang={lang} data-reads={tpLabels.reads}>
+        <div class="tp-tabs" role="tablist">
+          <button class="tp-tab" role="tab" type="button" id="tp-t0" aria-controls="tp-p0" aria-selected="true">{tpLabels.latest}</button>
+          <button class="tp-tab" role="tab" type="button" id="tp-t1" aria-controls="tp-p1" aria-selected="false" tabindex="-1" data-range="month" hidden={tpPopular.length === 0}>{tpLabels.month}</button>
+        </div>
+        <div class="tp-panel" role="tabpanel" id="tp-p0" aria-labelledby="tp-t0">
+          {tpLatest.map((h) => (
+            <a class="tp-it" href={haberUrl(h.id, lang)}>
+              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
+              <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
+            </a>
+          ))}
+        </div>
+        <div class="tp-panel" role="tabpanel" id="tp-p1" aria-labelledby="tp-t1" hidden>
+          <p class="tp-cap" data-cap></p>
+          {tpPopular.map((h, k) => (
+            <a class="tp-it" href={haberUrl(h.id, lang)}>
+              <span class="tp-img"><img src={img(h.data.image, 160)} alt="" width="160" height="114" loading="lazy" decoding="async" /></span>
+              <span class="tp-b"><span class="tp-t">{h.data.title}</span><span class="tp-m">{fmtDate(h.data.date, lang)}</span></span>
+            </a>
+          ))}
+        </div>
+        <script type="application/json" id="tp-map" set:html={JSON.stringify(tpMap).replace(/</g, '\\u003c')}></script>
+      </div>
+      <div class="side-ad"><AdSlot pos="yan-alt" /></div>
+    </div>
+
+  </div>
+  </div>
+
+  <ShareModal />
+</Base>
+
+<script>
+  // Haberi dinle: önce hazır kadın sesi mp3 (varsa), yoksa cihazın Türkçe kadın sesi
+  const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+  let activeBtn: HTMLElement | null = null;
+  let audioEl: HTMLAudioElement | null = null;
+  const keep: SpeechSynthesisUtterance[] = []; // tarayıcı çöp toplayıcısı konuşmayı yarıda kesmesin
+  let voices: SpeechSynthesisVoice[] = [];
+  const loadVoices = () => { try { voices = synth ? synth.getVoices() : []; } catch { voices = []; } };
+  if (synth) {
+    loadVoices();
+    synth.addEventListener?.('voiceschanged', loadVoices);
+  }
+  const resetBtn = (b: HTMLElement | null) => {
+    if (!b) return;
+    b.classList.remove('is-on');
+    const txt = b.querySelector('.listen-txt');
+    if (txt) txt.textContent = b.dataset.lPlay || '';
+  };
+  const stopListen = () => {
+    try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch {}
+    keep.length = 0;
+    if (audioEl) { try { audioEl.pause(); } catch {} audioEl = null; }
+    resetBtn(activeBtn);
+    activeBtn = null;
+  };
+  const finish = (btn: HTMLElement) => { if (activeBtn === btn) { resetBtn(btn); activeBtn = null; audioEl = null; keep.length = 0; } };
+  const noVoice = (btn: HTMLElement) => {
+    const txt = btn.querySelector('.listen-txt');
+    if (txt) txt.textContent = btn.dataset.lang === 'en' ? 'No voice on this device' : 'Bu cihazda Türkçe ses yok';
+    activeBtn = null;
+    window.setTimeout(() => resetBtn(btn), 2500);
+  };
+
+  const speakText = (btn: HTMLElement, art: Element) => {
+    if (!synth) { finish(btn); return; }
+    const lang = btn.dataset.lang === 'en' ? 'en-US' : 'tr-TR';
+    const text = [
+      art.querySelector('.article-title')?.textContent,
+      art.querySelector('.lead')?.textContent,
+      art.querySelector('.article-body')?.textContent,
+    ].filter(Boolean).join('. ').replace(/\s+/g, ' ').trim();
+    // Uzun metin bazı tarayıcılarda yarıda kesilir; cümle cümle okut
+    const parts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+    const chunks: string[] = [];
+    let cur = '';
+    for (const p of parts) {
+      if ((cur + p).length > 180 && cur) { chunks.push(cur); cur = p; } else cur += p;
+    }
+    if (cur) chunks.push(cur);
+    // Kadın sesi seç: önce Emel (Edge/Windows), Yelda (iPhone/Mac), Google Türkçe (Android/Chrome); erkek seslerden kaçın
+    const score = (v: SpeechSynthesisVoice) => {
+      const n = v.name.toLowerCase();
+      let sc = 0;
+      if (/emel|yelda|filiz|seda|zeynep|aria|jenny|ava|samantha|zira|female|kad[ıi]n/.test(n)) sc += 100;
+      if (/natural|online|neural/.test(n)) sc += 40;
+      if (/google/.test(n)) sc += 30;
+      if (/tolga|cem|ahmet|hamdi|david|mark|guy|male|erkek/.test(n) && !/female/.test(n)) sc -= 200;
+      if (!v.localService) sc += 5;
+      return sc;
+    };
+    if (!voices.length) loadVoices();
+    const pref = lang.slice(0, 2);
+    const cands = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(pref)).sort((x, y) => score(y) - score(x));
+    if (voices.length && !cands.length) { noVoice(btn); return; }
+    // Sırayla dene: en iyi kadın sesi, olmazsa sıradaki, en sonda tarayıcının varsayılanı. Bir ses 2 sn içinde başlamazsa diğerine geçer.
+    const order: (SpeechSynthesisVoice | null)[] = [...cands.slice(0, 3), null];
+    let ci = 0;
+    const attempt = () => {
+      if (activeBtn !== btn) return;
+      if (ci >= order.length) { noVoice(btn); return; }
+      const voice = order[ci];
+      try { if (synth.speaking || synth.pending) synth.cancel(); } catch {}
+      try { synth.resume(); } catch {}
+      keep.length = 0;
+      let started = false;
+      let timer = 0;
+      const next = () => {
+        if (started || activeBtn !== btn) return;
+        window.clearTimeout(timer);
+        try { synth.cancel(); } catch {}
+        ci++;
+        window.setTimeout(attempt, 200);
+      };
+      chunks.forEach((c, i) => {
+        const u = new SpeechSynthesisUtterance(c);
+        u.lang = lang;
+        if (voice) u.voice = voice;
+        u.rate = 0.95;
+        u.pitch = 1;
+        if (i === 0) {
+          u.onstart = () => { started = true; window.clearTimeout(timer); };
+          u.onerror = next;
+        }
+        if (i === chunks.length - 1) u.onend = () => finish(btn);
+        keep.push(u);
+        synth.speak(u);
+      });
+      timer = window.setTimeout(next, 2000);
+    };
+    attempt();
+  };
+
+  if (!synth) {
+    document.querySelectorAll<HTMLElement>('[data-listen]').forEach((b) => { if (!b.dataset.audio) b.hidden = true; });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-listen]');
+    if (!btn) return;
+    if (activeBtn === btn) { stopListen(); return; }
+    const busy = !!(synth && (synth.speaking || synth.pending)) || !!audioEl;
+    stopListen();
+    const art = btn.closest('article.art');
+    if (!art) return;
+    activeBtn = btn;
+    btn.classList.add('is-on');
+    const txt = btn.querySelector('.listen-txt');
+    if (txt) txt.textContent = btn.dataset.lStop || '';
+    const src = btn.dataset.audio;
+    const fallback = () => { if (activeBtn === btn) speakText(btn, art); };
+    const start = () => {
+      if (activeBtn !== btn) return;
+      if (!src) { fallback(); return; }
+      audioEl = new Audio(src);
+      audioEl.onended = () => finish(btn);
+      audioEl.onerror = () => { audioEl = null; fallback(); };
+      audioEl.play().catch(() => { audioEl = null; fallback(); });
+    };
+    // mp3 yoksa tıklamayla aynı anda başlat (iPhone/Safari ancak böyle ses verir); başka bir okuma kesildiyse kısa bekle
+    if (busy) window.setTimeout(start, 120); else start();
+  });
+  window.addEventListener('pagehide', stopListen);
+</script>
+
+<script>
+  import { shareHref } from '../lib/share';
+
+  const stream = document.getElementById('stream');
+  if (stream) {
+    const w = window as any;
+    const queue: string[] = JSON.parse(stream.dataset.queue || '[]');
+    const end = document.getElementById('stream-end')!;
+    const more = document.getElementById('loadmore')!;
+    const moreBtn = document.getElementById('loadmore-btn')!;
+    const bar = document.getElementById('progress')!;
+    const BATCH = 5; // her seferde otomatik yüklenecek haber sayısı, sonra düğme çıkar
+
+    let qi = 0;
+    let budget = BATCH;
+    let loading = false;
+
+    const arts = () => Array.from(stream.querySelectorAll<HTMLElement>('article.art'));
+    const ctxOf = (a: HTMLElement) => ({ url: a.dataset.url!, title: a.dataset.title!, image: a.dataset.image ?? '' });
+    let current = arts()[0];
+    const viewed = new Set<string>([current.dataset.path || '']); // ilk haber gerçek sayfa görüntülemesi, tekrar gönderilmez
+    w.__dhCtx = ctxOf(current);
+
+    // Reklam alanları: 2. paragraftan sonra ve uzun haberlerde 6. paragraftan sonra
+    const pushAds = (root: ParentNode) => {
+      if (!w.__dhAdsOn) return;
+      root.querySelectorAll('ins.adsbygoogle:not([data-pushed])').forEach((el) => {
+        el.setAttribute('data-pushed', '1');
+        (w.adsbygoogle = w.adsbygoogle || []).push({});
+      });
+    };
+    const prepare = (a: HTMLElement) => {
+      const paras = a.querySelectorAll('.article-body > p');
+      a.querySelectorAll<HTMLTemplateElement>('template.ad-t').forEach((t) => {
+        if (!t.content.childElementCount) return;
+        const first = t.dataset.n === '1';
+        const at = first ? 1 : 5;
+        const min = first ? 4 : 9;
+        if (paras.length >= min && paras[at]) paras[at].after(t.content.cloneNode(true));
+      });
+      pushAds(a);
+    };
+    prepare(current);
+
+    // Hangi haber ekrandaysa adres, başlık ve paylaşım ona geçer
+    const setCurrent = (a: HTMLElement) => {
+      current = a;
+      w.__dhCtx = ctxOf(a);
+      if (a.dataset.path) history.replaceState(null, '', a.dataset.path);
+      if (a.dataset.doctitle) document.title = a.dataset.doctitle;
+      // Aşağı kayınca ekrana gelen haber: kendi okunma sayacına yaz + analitiğe sanal sayfa görüntülemesi gönder
+      w.__dhCountView?.(a);
+      const pv = a.dataset.path || '';
+      if (pv && !viewed.has(pv)) {
+        viewed.add(pv);
+        (w.dataLayer = w.dataLayer || []).push({ event: 'virtual_page_view', page_path: pv, page_location: a.dataset.url, page_title: a.dataset.doctitle });
+      }
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const line = window.innerHeight * 0.35;
+        let cur = arts()[0];
+        for (const a of arts()) if (a.getBoundingClientRect().top <= line) cur = a;
+        if (cur !== current) setCurrent(cur);
+        const r = cur.getBoundingClientRect();
+        const total = r.height - window.innerHeight * 0.6;
+        const done = Math.min(Math.max(-r.top, 0), Math.max(total, 1));
+        bar.style.transform = `scaleX(${total > 0 ? done / total : 0})`;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // Aşağı kayınca gelen haberlerde resmin yanına rastgele "ilginizi çekebilir" haberleri koy
+    type SimItem = { id: string; t: string; u: string; c: string; col: string; i: string };
+    let simPool: Promise<SimItem[]> | null = null;
+    const usedSim = new Set<string>();
+    const norm = (u: string) => u.replace(/^https?:[/][/][^/]+/, '').replace(/[/]+$/, '');
+    const randomSim = async (node: HTMLElement) => {
+      const grid = node.querySelector<HTMLElement>('.sim-grid');
+      if (!grid) return;
+      try {
+        simPool ??= fetch(stream.dataset.json || '/search.json').then((r) => r.json());
+        const all = await simPool;
+        const inStream = new Set([...arts().map((a) => norm(a.dataset.path || '')), ...queue.map(norm)]);
+        let cand = all.filter((it) => !inStream.has(norm(it.u)) && !usedSim.has(it.id));
+        if (cand.length < 4) cand = all.filter((it) => !inStream.has(norm(it.u)));
+        for (let i = cand.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cand[i], cand[j]] = [cand[j], cand[i]];
+        }
+        const picks = cand.slice(0, 3);
+        if (picks.length < 2) return;
+        picks.forEach((it) => usedSim.add(it.id));
+        grid.replaceChildren(...picks.map((it) => {
+          const a = document.createElement('a');
+          a.className = 'sim';
+          a.href = it.u;
+          a.style.setProperty('--c', it.col);
+          const im = document.createElement('img');
+          im.src = it.i; im.alt = ''; im.width = 480; im.height = 300; im.loading = 'lazy'; im.decoding = 'async';
+          const body = document.createElement('span');
+          body.className = 'sim-body';
+          const cat = document.createElement('span'); cat.className = 'sim-cat'; cat.textContent = it.c;
+          const title = document.createElement('span'); title.className = 'sim-title'; title.textContent = it.t;
+          body.append(cat, title);
+          a.append(im, body);
+          return a;
+        }));
+      } catch {
+        /* hata olursa sunucudan gelen benzer haberler kalır */
+      }
+    };
+
+    // Sonraki haberi getir ve altına ekle
+    const loadNext = async () => {
+      if (loading || qi >= queue.length) return;
+      loading = true;
+      const href = queue[qi++];
+      try {
+        const res = await fetch(href);
+        if (!res.ok) throw new Error('yüklenemedi');
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        const art = doc.querySelector<HTMLElement>('article.art');
+        if (art) {
+          const node = document.importNode(art, true) as HTMLElement;
+          const h1 = node.querySelector('h1');
+          if (h1) {
+            const h2 = document.createElement('h2');
+            h2.className = h1.className;
+            h2.innerHTML = h1.innerHTML;
+            h1.replaceWith(h2);
+          }
+          stream.appendChild(node);
+          randomSim(node);
+          prepare(node);
+          onScroll();
+        }
+      } catch {
+        /* bu haber atlanır, sıradakine geçilir */
+      } finally {
+        loading = false;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((en) => en.isIntersecting)) return;
+        if (budget <= 0 || qi >= queue.length) return;
+        budget--;
+        await loadNext();
+        if (budget <= 0 && qi < queue.length) more.hidden = false;
+        // Eklenen haber kısaysa ayraç hâlâ görünür olabilir: yeniden değerlendir
+        io.unobserve(end);
+        io.observe(end);
+      },
+      { rootMargin: '700px 0px' }
+    );
+    io.observe(end);
+
+    moreBtn.addEventListener('click', () => {
+      budget = BATCH;
+      more.hidden = true;
+      io.unobserve(end);
+      io.observe(end);
+    });
+  }
+</script>
+
+<script is:inline>
+  // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" (/api/top?range=month). Veri gelirse liste güncellenir; gelmezse panelde hazır duran liste kalır, o da yoksa sekme gizlenir.
+  (function () {
+    var root = document.querySelector('[data-tp]');
+    if (!root) return;
+    var map = {};
+    try { map = JSON.parse(document.getElementById('tp-map').textContent); } catch (e) {}
+    var lang = root.getAttribute('data-lang') || 'tr';
+    var reads = root.getAttribute('data-reads') || '';
+    var tabs = [].slice.call(root.querySelectorAll('[role=tab]'));
+    var panels = [].slice.call(root.querySelectorAll('[role=tabpanel]'));
+    function select(i) {
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var vis = tabs.filter(function (x) { return !x.hidden; });
+        var nx = vis[(vis.indexOf(t) + (e.key === 'ArrowRight' ? 1 : vis.length - 1)) % vis.length];
+        select(tabs.indexOf(nx)); nx.focus(); e.preventDefault();
+      });
+    });
+    function fmt(n) {
+      var en = lang === 'en';
+      var x = n >= 1000000 ? (n / 1e6).toFixed(1).replace('.0', '') + (en ? 'M' : ' Mn') : n >= 10000 ? Math.round(n / 1000) + (en ? 'K' : ' B') : n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + (en ? 'K' : ' B') : String(n);
+      return en ? x : x.replace('.', ',');
+    }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    var month = panels[1];
+    var cap = month.querySelector('[data-cap]');
+    if (cap) {
+      var now = new Date();
+      cap.textContent = now.toLocaleDateString(lang === 'en' ? 'en-US' : 'tr-TR', { month: 'long', year: 'numeric' });
+    }
+    function fill(panel, list) {
+      [].slice.call(panel.querySelectorAll('.tp-it')).forEach(function (n) { n.remove(); });
+      list.forEach(function (it, k) {
+        var d = map[it.p];
+        var a = el('a', 'tp-it'); a.href = it.p;
+        var im = el('span', 'tp-img'); var g = document.createElement('img');
+        g.src = d[1]; g.alt = ''; g.width = 160; g.height = 114; g.loading = 'lazy'; g.decoding = 'async';
+        im.appendChild(g);
+        var b = el('span', 'tp-b'); b.appendChild(el('span', 'tp-t', d[0]));
+        b.appendChild(el('span', 'tp-m', fmt(it.n) + ' ' + reads));
+        a.appendChild(im); a.appendChild(b); panel.appendChild(a);
+      });
+    }
+    function hideMonth() { tabs[1].hidden = true; select(0); }
+    var hasStatic = month.querySelectorAll('.tp-it').length > 0;
+    if (location.hostname === 'localhost') { if (!hasStatic) hideMonth(); return; }
+    fetch('/api/top?range=month&lang=' + lang)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var list = (j.items || []).filter(function (x) { return map[x.p]; }).slice(0, 5);
+        if (list.length) { fill(month, list); tabs[1].hidden = false; }
+        else if (!hasStatic) hideMonth();
+      })
+      .catch(function () { if (!hasStatic) hideMonth(); });
+  })();
+</script>
+
+<script is:inline>
+  // Sağ sütun reklamı ekrandan uzunsa sabitlenmez (altı kesilmesin), kısaysa kaydırırken ekranda kalır.
+  (function () {
+    var box = document.querySelector('.side-ad');
+    if (!box) return;
+    function check() { box.classList.toggle('is-tall', box.offsetHeight > window.innerHeight - 96); }
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+    box.addEventListener('load', check, true);
+    check();
+  })();
+</script>
+
+<script is:inline>
+  // Okunma sayısı: bir haber oturum başına bir kez sayılır. Sayaç kurulu değilse hiçbir şey göstermez.
+  // Aşağı kayınca altına eklenen her haber de, ekrana gelip "aktif haber" olduğunda kendi sayacına yazılır (window.__dhCountView).
+  (function () {
+    if (location.hostname === 'localhost') { window.__dhCountView = function () {}; return; }
+    var done = {};
+    function fmt(n, en) {
+      var txt = n >= 1000000 ? (n / 1e6).toFixed(1).replace('.0', '') + (en ? 'M' : ' Mn') : n >= 10000 ? Math.round(n / 1000) + (en ? 'K' : ' B') : n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + (en ? 'K' : ' B') : String(n);
+      if (!en) txt = txt.replace('.', ',');
+      return txt + (en ? ' views' : ' okunma');
+    }
+    window.__dhCountView = function (art) {
+      if (!art) return;
+      var path = art.getAttribute('data-path') || location.pathname;
+      if (path.slice(-1) !== '/') path += '/';
+      if (done[path]) return; // aynı sayfada tekrar tekrar sayma
+      done[path] = true;
+      var el = art.querySelector('[data-views]');
+      var key = 'v:' + path;
+      var seen = false;
+      try { seen = sessionStorage.getItem(key) === '1'; } catch (e) {}
+      var req = seen
+        ? fetch('/api/views?p=' + encodeURIComponent(path))
+        : fetch('/api/views', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: path }) });
+      req.then(function (r) { return r.json(); }).then(function (j) {
+        var n = j[path];
+        if (el && n && n >= 1) { el.textContent = fmt(n, el.getAttribute('data-lang') === 'en'); el.hidden = false; }
+        if (!seen) { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
+      }).catch(function () {});
+    };
+    // İlk haber sayfa açılır açılmaz sayılır
+    window.__dhCountView(document.querySelector('article.art'));
+  })();
+</script>
+
+<script is:inline>
+  // Görsel büyütme: haber görseline tıklayınca ekranı kaplar; birden fazla görselde oklarla gezilir.
+  (function () {
+    var imgs = [].slice.call(document.querySelectorAll('.figure img, .article-body img'));
+    if (!imgs.length) return;
+    var box, big, cap, prev, next, cur = 0, last = null, x0 = null;
+    imgs.forEach(function (im, i) {
+      im.classList.add('zoomable');
+      im.addEventListener('click', function () { open(i); });
+    });
+    function build() {
+      box = document.createElement('div');
+      box.className = 'lb';
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.hidden = true;
+      box.innerHTML = '<button type="button" class="lb-x" aria-label="Kapat">&times;</button>' +
+        '<button type="button" class="lb-nav lb-prev" aria-label="Önceki">&#8249;</button>' +
+        '<button type="button" class="lb-nav lb-next" aria-label="Sonraki">&#8250;</button>' +
+        '<figure><img alt=""><figcaption></figcaption></figure>';
+      document.body.appendChild(box);
+      big = box.querySelector('img'); cap = box.querySelector('figcaption');
+      prev = box.querySelector('.lb-prev'); next = box.querySelector('.lb-next');
+      box.querySelector('.lb-x').addEventListener('click', close);
+      prev.addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+      next.addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+      box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
+      box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      });
+    }
+    function show() {
+      var im = imgs[cur];
+      big.src = im.currentSrc || im.src;
+      big.alt = im.alt || '';
+      var f = im.closest('figure');
+      var fc = f && f.querySelector('figcaption');
+      cap.textContent = (fc && fc.textContent) || im.alt || '';
+      var many = imgs.length > 1;
+      prev.hidden = next.hidden = !many;
+    }
+    function open(i) {
+      if (!box) build();
+      cur = i; last = document.activeElement; show();
+      box.hidden = false; document.documentElement.classList.add('lb-open');
+      box.querySelector('.lb-x').focus();
+    }
+    function close() {
+      if (!box || box.hidden) return;
+      box.hidden = true; document.documentElement.classList.remove('lb-open');
+      if (last && last.focus) last.focus();
+    }
+    function go(d) { cur = (cur + d + imgs.length) % imgs.length; show(); }
+    document.addEventListener('keydown', function (e) {
+      if (!box || box.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
+    });
+  })();
+</script>

@@ -1611,3 +1611,14 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   .panel .page-head h1 { font-size: 1.5rem; }
   .author-hero h1, .nf h1 { font-size: 2.75rem; }
 }
+
+/* ---------- Bir tık büyütme: Son Haberler kayan yazı + arama ---------- */
+.ticker { font-size: 1rem; }
+.hs { flex: 0 1 250px; max-width: 250px; }
+.hs-ico svg { width: 17px; height: 17px; }
+.hs input { font-size: 1rem; padding: 10px 64px 10px 36px; }
+.hs-btn { font-size: 0.875rem; padding: 0 12px; }
+@media (max-width: 720px) {
+  .hs { flex: 1 1 100%; max-width: none; }
+  .hs input { padding: 10px 66px 10px 38px; }
+}

@@ -29,12 +29,11 @@
     <script>
       // Kullanıcı adı + şifre girişi. Doğruysa panel (Sveltia CMS) GitHub erişimiyle açılır.
       (function () {
-      // Panelin kendi giriş ekranı çıkarsa "GitHub" ibaresini gizle: düğme "Kullanıcı Adı ile Giriş Yap" olur, token düğmesi kalkar.
+      // Panelin kendi giriş ekranı çıkarsa "GitHub" ibaresini gizle: düğme "Kullanıcı Adı ile Giriş Yap" olur. Token ile giriş düğmesi yedek olarak kalır.
       function temizle() {
         document.querySelectorAll('button, [role="button"], a').forEach(function (b) {
           var t = (b.textContent || '').trim();
-          if (/token/i.test(t) && /giriş|sign/i.test(t)) { b.style.display = 'none'; }
-          else if (/github/i.test(t) && /giriş|sign/i.test(t) && !b.dataset.dh) { b.dataset.dh = 1; b.textContent = 'Kullanıcı Adı ile Giriş Yap'; }
+          if (/github/i.test(t) && /giriş|sign/i.test(t) && !b.dataset.dh) { b.dataset.dh = 1; b.textContent = 'Kullanıcı Adı ile Giriş Yap'; }
         });
       }
       new MutationObserver(temizle).observe(document.documentElement, { childList: true, subtree: true });

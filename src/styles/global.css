@@ -1642,3 +1642,12 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 
 /* ---------- Bir tık büyütme: "İlginizi çekebilir" kutu başlığı ---------- */
 .side-title, .tp .side-title { font-size: 1.25rem; }
+
+/* ---------- Yazar kutusu (haber içi) ve yazar sayfası: sitedeki diğer yazı boyutlarıyla aynı ---------- */
+.authorbox strong { font-size: 1.125rem; }
+.authorbox small, .authorbox-role { font-size: 1rem; }
+.author-hero h1 { font-size: 1.5rem; }                 /* diğer sayfa başlıklarıyla aynı */
+.author-hero p, .author-hero p strong { font-size: 1rem; }
+@media (min-width: 768px) {
+  .author-hero h1 { font-size: 1.5rem; }
+}

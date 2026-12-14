@@ -1588,26 +1588,26 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   .panel .page-head h1 { font-size: 1.125rem; }
 }
 
-/* ---------- Bir tık büyütme: kategori yazıları + sayfa/bölüm başlıkları (haber içeriği hariç) ---------- */
+/* ---------- Büyütme: kategori yazıları + sayfa/bölüm başlıkları (haber içeriği hariç) ---------- */
 /* Kategoriler: üst menü, alt menü, kategori etiketi, kicker */
-.nav a { font-size: 1rem; }
-.nav-toggle { font-size: 1rem; }
-.bnav a, .bnav-lang { font-size: 0.8125rem; }
-.chip { font-size: 0.8125rem; }
-.kicker { font-size: 0.8125rem; }
+.nav a { font-size: 1.125rem; }
+.nav-toggle { font-size: 1.125rem; }
+.bnav a, .bnav-lang { font-size: 0.875rem; }
+.chip { font-size: 0.875rem; }
+.kicker { font-size: 0.875rem; }
 
 /* Sayfa başlıkları (Haberler, kategori, arama, etiket, kaydedilenler, Hakkımızda, İletişim, vb.) */
-.panel .page-head h1 { font-size: 1.25rem; }
-.panel .page-head p { font-size: 0.8125rem; }
-.author-hero h1, .nf h1 { font-size: 1.75rem; }
+.panel .page-head h1 { font-size: 1.5rem; }
+.panel .page-head p { font-size: 0.875rem; }
+.author-hero h1, .nf h1 { font-size: 2rem; }
 
 /* Bölüm başlıkları (Son Haberler, Çok Okunanlar, kategori blokları, Rastgele, bülten, paylaş, alt bilgi) */
-.sec-head h2 { font-size: 1.375rem; }
-.sec-head a, .sec-head .more { font-size: 0.9375rem; }
-.newsletter h2, .share-head h2 { font-size: 1.375rem; }
-.footer h3 { font-size: 1.0625rem; }
+.sec-head h2 { font-size: 1.625rem; }
+.sec-head a, .sec-head .more { font-size: 1rem; }
+.newsletter h2, .share-head h2 { font-size: 1.625rem; }
+.footer h3 { font-size: 1.125rem; }
 
 @media (min-width: 768px) {
-  .panel .page-head h1 { font-size: 1.25rem; }
-  .author-hero h1, .nf h1 { font-size: 2.5rem; }
+  .panel .page-head h1 { font-size: 1.5rem; }
+  .author-hero h1, .nf h1 { font-size: 2.75rem; }
 }

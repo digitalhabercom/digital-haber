@@ -6,7 +6,7 @@ ekKategoriler:
   - yapay-zeka
 image: /uploads/g20-liderleri-yapay-zeka-siber-saldiri-uyarisi.jpeg
 imageAlt: Uluslararası zirvede liderler ve teknoloji yöneticilerinin yapay zeka ile siber güvenlik görüşmelerini simgeleyen görsel
-imageCaption: Uluslararası zirvede liderler ve teknoloji yöneticilerinin yapay zeka ile siber güvenlik görüşmelerini simgeleyen görsel
+imageCaption: ''
 imageCredit: ''
 date: 2026-12-14T22:14:00+03:00
 author: ''

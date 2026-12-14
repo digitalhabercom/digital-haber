@@ -14,13 +14,15 @@ export async function onRequestPost({ request, env }) {
   if (eksikler(env).length) return kurulumSayfa(env);
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return html('Yasak', 403);
+  const j = request.headers.get('x-json') === '1';
+  const hata = (m) => (j ? new Response(JSON.stringify({ error: m }), { status: 401, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }) : form(m));
   const f = await request.formData();
   const u = String(f.get('u') || '').trim().toLowerCase().slice(0, 40);
   const p = String(f.get('p') || '').slice(0, 200);
   await hazirla(env);
   const ip = request.headers.get('cf-connecting-ip') || 'x';
   const keys = ['u:' + u, 'ip:' + ip];
-  for (const k of keys) if (await engelliMi(env, k)) return form('Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.');
+  for (const k of keys) if (await engelliMi(env, k)) return hata('Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.');
 
   let yonetici = false, ok = false;
   if (u === 'admin') {
@@ -32,12 +34,13 @@ export async function onRequestPost({ request, env }) {
   }
   if (!ok) {
     for (const k of keys) await hataKaydet(env, k);
-    return form('Kullanıcı adı veya şifre hatalı.');
+    return hata('Kullanıcı adı veya şifre hatalı.');
   }
   for (const k of keys) await hataTemizle(env, k);
 
   const headers = {};
   if (yonetici) headers['set-cookie'] = `dh_yonetim=${encodeURIComponent(await oturumYap(env))}; Path=/yonetim; HttpOnly; Secure; SameSite=Strict; Max-Age=28800`;
+  if (j) return new Response(JSON.stringify({ token: env.GITHUB_TOKEN, admin: yonetici }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers } });
   const hedef = yonetici ? '/yonetim' : '/admin/';
 
   // Haber panelinin açtığı pencereyse token'ı panele iletir; doğrudan açıldıysa ilgili sayfaya yönlendirir.

@@ -5,9 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>digitalhaber.com Editör Paneli</title>
+    <style>
+      *{box-sizing:border-box}
+      body{font:16px/1.5 system-ui,sans-serif;background:#f3f4f6;color:#111;margin:0}
+      #giris{display:none;max-width:420px;margin:10vh auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 12px #0001}
+      h1{font-size:1.25rem;margin:0 0 12px}
+      label{display:block;font-size:.85rem;margin:12px 0 4px;color:#444}
+      input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}
+      button{margin-top:16px;padding:10px 16px;border:0;border-radius:8px;background:#111;color:#fff;font:inherit;cursor:pointer;width:100%}
+      #hata{display:none;background:#fee2e2;color:#991b1b;padding:10px;border-radius:8px;margin-bottom:8px}
+    </style>
   </head>
   <body>
-    <!-- Sveltia CMS: ücretsiz, WordPress benzeri haber yazma paneli. Ayarlar /admin/config.yml dosyasında. -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <div id="giris">
+      <h1>digitalhaber.com Editör Girişi</h1>
+      <div id="hata"></div>
+      <form id="f">
+        <label>Kullanıcı adı</label><input name="u" autocomplete="username" required autofocus />
+        <label>Şifre</label><input name="p" type="password" autocomplete="current-password" required />
+        <button>Giriş yap</button>
+      </form>
+    </div>
+    <script>
+      // Kullanıcı adı + şifre girişi. Doğruysa panel (Sveltia CMS) GitHub erişimiyle açılır.
+      (function () {
+        var KEY = 'sveltia-cms.user';
+        function yukle() {
+          var s = document.createElement('script');
+          s.src = 'https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js';
+          document.body.appendChild(s);
+        }
+        var var_ = false;
+        try { var_ = !!localStorage.getItem(KEY); } catch (e) {}
+        if (var_) { yukle(); return; }
+        var kutu = document.getElementById('giris'), hata = document.getElementById('hata');
+        kutu.style.display = 'block';
+        document.getElementById('f').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var fd = new FormData(ev.target);
+          hata.style.display = 'none';
+          fetch('/auth', { method: 'POST', body: fd, headers: { 'x-json': '1' }, credentials: 'same-origin' })
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (x) {
+              if (!x.ok || !x.d.token) throw new Error(x.d.error || 'Giriş yapılamadı.');
+              var u = JSON.stringify({ backendName: 'github', token: x.d.token });
+              localStorage.setItem(KEY, u);
+              localStorage.setItem('decap-cms-user', u);
+              location.reload();
+            })
+            .catch(function (e) { hata.textContent = e.message; hata.style.display = 'block'; });
+        });
+      })();
+    </script>
   </body>
 </html>

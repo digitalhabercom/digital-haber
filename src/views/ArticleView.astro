@@ -338,6 +338,7 @@ const jsonLd = [
     const arts = () => Array.from(stream.querySelectorAll<HTMLElement>('article.art'));
     const ctxOf = (a: HTMLElement) => ({ url: a.dataset.url!, title: a.dataset.title!, image: a.dataset.image ?? '' });
     let current = arts()[0];
+    const viewed = new Set<string>([current.dataset.path || '']); // ilk haber gerçek sayfa görüntülemesi, tekrar gönderilmez
     w.__dhCtx = ctxOf(current);
 
     // Reklam alanları: 2. paragraftan sonra ve uzun haberlerde 6. paragraftan sonra
@@ -367,6 +368,13 @@ const jsonLd = [
       w.__dhCtx = ctxOf(a);
       if (a.dataset.path) history.replaceState(null, '', a.dataset.path);
       if (a.dataset.doctitle) document.title = a.dataset.doctitle;
+      // Aşağı kayınca ekrana gelen haber: kendi okunma sayacına yaz + analitiğe sanal sayfa görüntülemesi gönder
+      w.__dhCountView?.(a);
+      const pv = a.dataset.path || '';
+      if (pv && !viewed.has(pv)) {
+        viewed.add(pv);
+        (w.dataLayer = w.dataLayer || []).push({ event: 'virtual_page_view', page_path: pv, page_location: a.dataset.url, page_title: a.dataset.doctitle });
+      }
     };
     let ticking = false;
     const onScroll = () => {
@@ -566,29 +574,36 @@ const jsonLd = [
 
 <script is:inline>
   // Okunma sayısı: bir haber oturum başına bir kez sayılır. Sayaç kurulu değilse hiçbir şey göstermez.
+  // Aşağı kayınca altına eklenen her haber de, ekrana gelip "aktif haber" olduğunda kendi sayacına yazılır (window.__dhCountView).
   (function () {
-    var el = document.querySelector('[data-views]');
-    if (!el || location.hostname === 'localhost') return;
-    var path = location.pathname;
-    if (path.slice(-1) !== '/') path += '/';
-    var key = 'v:' + path;
-    var seen = false;
-    try { seen = sessionStorage.getItem(key) === '1'; } catch (e) {}
-    function show(n) {
-      if (!n || n < 1) return;
-      var en = el.getAttribute('data-lang') === 'en';
+    if (location.hostname === 'localhost') { window.__dhCountView = function () {}; return; }
+    var done = {};
+    function fmt(n, en) {
       var txt = n >= 1000000 ? (n / 1e6).toFixed(1).replace('.0', '') + (en ? 'M' : ' Mn') : n >= 10000 ? Math.round(n / 1000) + (en ? 'K' : ' B') : n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + (en ? 'K' : ' B') : String(n);
       if (!en) txt = txt.replace('.', ',');
-      el.textContent = txt + (en ? ' views' : ' okunma');
-      el.hidden = false;
+      return txt + (en ? ' views' : ' okunma');
     }
-    var req = seen
-      ? fetch('/api/views?p=' + encodeURIComponent(path))
-      : fetch('/api/views', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: path }) });
-    req.then(function (r) { return r.json(); }).then(function (j) {
-      show(j[path]);
-      if (!seen) { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
-    }).catch(function () {});
+    window.__dhCountView = function (art) {
+      if (!art) return;
+      var path = art.getAttribute('data-path') || location.pathname;
+      if (path.slice(-1) !== '/') path += '/';
+      if (done[path]) return; // aynı sayfada tekrar tekrar sayma
+      done[path] = true;
+      var el = art.querySelector('[data-views]');
+      var key = 'v:' + path;
+      var seen = false;
+      try { seen = sessionStorage.getItem(key) === '1'; } catch (e) {}
+      var req = seen
+        ? fetch('/api/views?p=' + encodeURIComponent(path))
+        : fetch('/api/views', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ p: path }) });
+      req.then(function (r) { return r.json(); }).then(function (j) {
+        var n = j[path];
+        if (el && n && n >= 1) { el.textContent = fmt(n, el.getAttribute('data-lang') === 'en'); el.hidden = false; }
+        if (!seen) { try { sessionStorage.setItem(key, '1'); } catch (e) {} }
+      }).catch(function () {});
+    };
+    // İlk haber sayfa açılır açılmaz sayılır
+    window.__dhCountView(document.querySelector('article.art'));
   })();
 </script>
 

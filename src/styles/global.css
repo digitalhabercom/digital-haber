@@ -1651,3 +1651,14 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 @media (min-width: 768px) {
   .author-hero h1 { font-size: 1.5rem; }
 }
+
+/* ---------- Haber içi görsel = anasayfa manşet görseli ile aynı boyut ---------- */
+/* Manşet: sütun oranı 1.2fr / 1fr, boşluk 10px, yükseklik clamp(300px, 26vw, 380px) */
+@media (min-width: 901px) {
+  .fig-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 10px; }
+  .fig-row .figure img { width: 100%; height: clamp(300px, 26vw, 380px); aspect-ratio: auto; max-height: none; object-fit: cover; object-position: center; }
+}
+/* Telefon ve tablet: manşet 16/9, en çok 210px */
+@media (max-width: 900px) {
+  .fig-row .figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 210px; object-fit: cover; object-position: center; }
+}

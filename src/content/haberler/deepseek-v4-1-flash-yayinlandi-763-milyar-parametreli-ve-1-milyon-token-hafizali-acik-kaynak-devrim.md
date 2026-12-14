@@ -21,7 +21,6 @@ dil: tr
 
 **DeepSeek V4.1-Flash Yayınlandı: 763 Milyar Parametreli ve 1 Milyon Token Hafızalı Açık Kaynak Devrim!**
 
-
 Çinli yapay zeka girişimi DeepSeek, 763 milyar parametreli ve 1 milyon token bağlam penceresine sahip yeni açık kaynaklı modeli DeepSeek V4.1-Flash’ı MIT lisansıyla duyurdu. Huawei Ascend çipleriyle ortak eğitilen ve bilgisayar kullanım yetenekleriyle öne çıkan yeni model, açık kaynak yapay zeka dünyasında dengeleri değiştiriyor.
 
 Küresel yapay zeka rekabetinde düşük maliyetli ve yüksek performanslı açık kaynak modelleriyle dikkat çeken DeepSeek, geliştirici topluluğunu heyecanlandıran yeni amiral gemisi DeepSeek V4.1-Flash’ı resmen kullanıma sundu. Şirket tarafından ticari ve bireysel kullanıma tam özgürlük tanıyan MIT lisansı ile yayınlanan model, hem teknik mimarisi hem de donanım altyapısıyla teknoloji dünyasının en çok konuşulan gelişmesi oldu.
@@ -33,9 +32,3 @@ Yeni modelin arkasındaki en kritik stratejik detaylardan biri de eğitim sürec
 Bunun yanı sıra V4.1-Flash, gelişmiş bilgisayar kullanım (computer use) yetenekleriyle donatıldı. Model; ekran arayüzlerini algılayabiliyor, tarayıcı ve masaüstü uygulamaları üzerinde otonom adımlar atabiliyor ve kullanıcı adına karmaşık dijital iş akışlarını kendi başına tamamlayabiliyor.
 
 MIT lisansı sayesinde şirketler ve bağımsız geliştiriciler, DeepSeek V4.1-Flash’ı kendi sunucularına indirebiliyor, ince ayar yapabiliyor ve herhangi bir telif kısıtlamasına takılmadan ticari ürünlerine entegre edebiliyor. Özellikle kapalı kaynaklı yüksek maliyetli modellere alternatif arayan teknoloji girişimleri için V4.1-Flash, şimdiden en güçlü seçeneklerden biri haline geldi.
-
-Etiketler: DeepSeek V4.1-Flash, DeepSeek yeni model, açık kaynak yapay zeka, Huawei Ascend, yapay zeka haberleri, DeepSeek indir, MIT lisanslı yapay zeka, teknoloji haberleri
-
-Dosya adı: deepseek-v4-1-flash-acik-kaynak-yapay-zeka-modeli.webp
-
-Alt metin: DeepSeek V4.1-Flash yapay zeka modeli mimarisini, veri ağlarını ve yüksek işlem kapasitesini temsil eden modern teknoloji görseli

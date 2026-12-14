@@ -9,6 +9,7 @@ interface Props {
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
+const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title }));
 ---
 
 <section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
@@ -46,35 +47,72 @@ const t = T[lang];
     </div>
   </div>
 
-  <ol class="mos-list">
+  <div class="mos-side" data-pool={JSON.stringify(poolData)}>
     {
-      items.map((h, i) => (
-        <li>
-          <a class:list={['ml', { active: i === 0 }]} href={haberUrl(h.id, lang)} data-i={i}>
-            <img src={img(h.data.image, 240)} alt="" width="240" height="170" loading="lazy" decoding="async" />
-            <span>{h.data.title}</span>
-          </a>
-        </li>
+      items.slice(1, 5).map((h) => (
+        <a class="mt" href={haberUrl(h.id, lang)}>
+          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="lazy" decoding="async" />
+          <i />
+          <b>{h.data.title}</b>
+        </a>
       ))
     }
-  </ol>
+  </div>
 </section>
 
 <script>
   const root = document.getElementById('hero');
   if (root) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const rows = Array.from(root.querySelectorAll<HTMLElement>('.ml'));
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
     const DELAY = 3500;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let i = 0;
     let timer: number | undefined;
 
+    // Yan karolar: her sayfa yenilemesinde havuzdan rastgele 4 haber (büyük manşettekiler hariç)
+    type P = { h: string; i: string; t: string };
+    const side = root.querySelector<HTMLElement>('.mos-side');
+    let pool: P[] = [];
+    try { pool = JSON.parse(side?.dataset.pool || '[]'); } catch { pool = []; }
+    const heroHref = () => slides[i]?.getAttribute('href') || '';
+    const shuffle = <T,>(a: T[]) => {
+      for (let k = a.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [a[k], a[j]] = [a[j], a[k]];
+      }
+      return a;
+    };
+    let picked: P[] = shuffle(pool.filter((p) => p.h !== heroHref())).slice(0, tiles.length);
+    const render = () => {
+      tiles.forEach((tile, k) => {
+        const d = picked[k];
+        if (!d) return;
+        tile.setAttribute('href', d.h);
+        const im = tile.querySelector('img');
+        if (im && im.getAttribute('src') !== d.i) im.setAttribute('src', d.i);
+        const b = tile.querySelector('b');
+        if (b) b.textContent = d.t;
+      });
+    };
+    const fillTiles = () => {
+      if (pool.length <= tiles.length) return;
+      // Manşete gelen haber yan kutularda da varsa, kullanılmayan başka bir haberle değiştir
+      const cur = heroHref();
+      picked = picked.map((p) => {
+        if (p.h !== cur) return p;
+        const spare = pool.filter((q) => q.h !== cur && !picked.some((x) => x.h === q.h));
+        return spare.length ? spare[Math.floor(Math.random() * spare.length)] : p;
+      });
+      render();
+    };
+    if (pool.length > tiles.length) render();
+
     const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
-      rows.forEach((r, k) => r.classList.toggle('active', k === i));
+      fillTiles();
     };
     const stop = () => {
       if (timer) window.clearInterval(timer);
@@ -86,8 +124,6 @@ const t = T[lang];
       timer = window.setInterval(() => show(i + 1), DELAY);
     };
 
-    // Sağdaki listede bir habere gelince manşet o habere geçer; tıklayınca haber açılır
-    rows.forEach((r, k) => r.addEventListener('mouseenter', () => { if (canHover) { show(k); } }));
     root.querySelector('[data-prev]')?.addEventListener('click', () => { show(i - 1); play(); });
     root.querySelector('[data-next]')?.addEventListener('click', () => { show(i + 1); play(); });
     root.addEventListener('mouseenter', () => { if (canHover) stop(); });

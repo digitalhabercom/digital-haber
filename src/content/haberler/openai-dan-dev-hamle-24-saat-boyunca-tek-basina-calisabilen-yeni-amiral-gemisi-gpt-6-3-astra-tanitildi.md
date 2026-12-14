@@ -5,7 +5,7 @@ category: yapay-zeka
 ekKategoriler: []
 image: /uploads/openai-gpt-6-3-astra-yapay-zeka-modeli-ozellikleri.jpeg
 imageAlt: OpenAI GPT-6.3 Astra arayüzünde kodlama, video analizi ve 24 saatlik otonom görev akışını gösteren modern çalışma ekranı
-imageCaption: OpenAI GPT-6.3 Astra arayüzünde kodlama, video analizi ve 24 saatlik otonom görev akışını gösteren modern çalışma ekranı
+imageCaption: ''
 imageCredit: ''
 date: 2026-12-14T22:08:00+03:00
 author: ''

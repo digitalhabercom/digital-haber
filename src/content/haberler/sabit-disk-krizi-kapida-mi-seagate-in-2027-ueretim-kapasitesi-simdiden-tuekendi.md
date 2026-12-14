@@ -9,7 +9,7 @@ imageCaption: ''
 imageCredit: ''
 date: 2026-12-14T21:53:00+03:00
 author: ''
-featured: false
+featured: true
 popular: false
 draft: false
 tags: Seagate, HDD fiyatları, sabit disk krizi, veri merkezi depolama, donanım haberleri, 2027 HDD kapasitesi, kurumsal depolama, teknoloji haberleri

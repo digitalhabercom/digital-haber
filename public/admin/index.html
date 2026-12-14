@@ -5,11 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>digitalhaber.com Editör Paneli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
     <style>
+      /* Haber yazarken varsayılan yazı tipi */
+      input, textarea, select, button, [contenteditable="true"] {font-family:Figtree,system-ui,sans-serif !important}
       /* Bu stiller yalnızca giriş formuna uygulanır; panelin (Sveltia CMS) kendi düğmelerini bozmasın */
       #giris, #giris * {box-sizing:border-box}
       body{background:#f3f4f6;margin:0}
-      #giris{display:none;max-width:420px;margin:10vh auto;background:#fff;color:#111;font:16px/1.5 system-ui,sans-serif;border-radius:12px;padding:28px;box-shadow:0 2px 12px #0001}
+      #giris{display:none;max-width:420px;margin:10vh auto;background:#fff;color:#111;font:16px/1.5 Figtree,system-ui,sans-serif;border-radius:12px;padding:28px;box-shadow:0 2px 12px #0001}
       #giris h1{font-size:1.25rem;margin:0 0 12px}
       #giris label{display:block;font-size:.85rem;margin:12px 0 4px;color:#444}
       #giris input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font:inherit}

@@ -10,7 +10,7 @@
   --signal: var(--brand);
   --hot: var(--brand);
   --night: #21232e;
-  --font-ui: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-read: var(--font-ui);
   --radius: 8px;
   --wrap: 1500px;
@@ -1573,3 +1573,9 @@ main:not(:has(.panel)) {
 @media (min-width: 1100px) {
   html { zoom: 0.85; }
 }
+
+/* Tek yazı tipi: Figtree. Form öğeleri ve kod blokları dahil; boyutlar değişmez. */
+button, input, select, textarea { font-family: var(--font-ui); }
+code, pre, kbd, samp { font-family: var(--font-ui); }
+/* Haber metni tek boyut: ilk paragraf da diğerleriyle aynı. */
+.article-body > p:first-of-type { font-size: 1em; }

@@ -6,7 +6,7 @@ interface Props {
 const { name, size = 18 } = Astro.props;
 
 const letter = (ch: string) =>
-  `<text x="12" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">${ch}</text>`;
+  `<text x="12" y="17" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor" stroke="none" font-family="Figtree,system-ui,sans-serif">${ch}</text>`;
 
 const P: Record<string, string> = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>',

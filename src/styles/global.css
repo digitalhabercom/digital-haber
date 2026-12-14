@@ -1622,3 +1622,23 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   .hs { flex: 1 1 100%; max-width: none; }
   .hs input { padding: 10px 66px 10px 38px; }
 }
+
+/* ---------- Koyu tema: tam siyah yerine yumuşak antrasit ---------- */
+:root[data-theme='dark'] {
+  --bg: #1a1d24;        /* sayfa zemini (eski #0f1115) */
+  --surface: #232730;   /* panel, kart, kutu zemini (eski #171a20) */
+  --line: #343946;      /* çizgi ve kenarlıklar (eski #2a2e37) */
+  --tint: #262e42;
+}
+:root[data-theme='dark'] body:has(.panel) { background: #1a1d24; }                /* eski #090b0f */
+:root[data-theme='dark'] .hero-band::before { background: linear-gradient(180deg, #151821 0%, #162654 100%); }
+:root[data-theme='dark'] .panel .page-head,
+:root[data-theme='dark'] .crumbs,
+:root[data-theme='dark'] .panel .crumbs { background: #2a2f3a; border-color: #3a404e; }
+:root[data-theme='dark'] .panel .page-head { border-left-color: var(--brand); }
+:root[data-theme='dark'] .article-col { background: #232730; border-color: #3a404e; }
+:root[data-theme='dark'] .tp-tab[aria-selected='true'] { background: #232730; }
+:root[data-theme='dark'] .panel { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3); }
+
+/* ---------- Bir tık büyütme: "İlginizi çekebilir" kutu başlığı ---------- */
+.side-title, .tp .side-title { font-size: 1.25rem; }

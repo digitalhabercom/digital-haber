@@ -3,6 +3,9 @@ backend:
   name: github
   repo: digitalhabercom/digital-haber
   branch: main
+  # Kullanıcı adı + şifre girişi (functions/auth.js)
+  base_url: https://www.digitalhaber.com
+  auth_endpoint: auth
 
 # Panelden yüklenen görseller (manşet ve banner görselleri dahil) buraya kaydedilir, sitede /uploads/... adresiyle yayınlanır
 media_folder: public/uploads

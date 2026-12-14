@@ -421,17 +421,4 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
     window.addEventListener('resize', () => { if (window.innerWidth > 800) setNav(false); });
   }
-  // "Yeni" rozeti: son 24 saatte yayınlanan kart haberleri
-  document.querySelectorAll<HTMLElement>('.story .story-img').forEach((box) => {
-    const tm = box.closest('.story')?.querySelector<HTMLTimeElement>('time[datetime]');
-    const dt = tm?.getAttribute('datetime');
-    if (!dt || box.querySelector('.yeni')) return;
-    const mins = (Date.now() - new Date(dt).getTime()) / 60000;
-    if (mins >= 0 && mins < 1440) {
-      const b = document.createElement('span');
-      b.className = 'yeni';
-      b.textContent = en ? 'New' : 'Yeni';
-      box.appendChild(b);
-    }
-  });
 </script>

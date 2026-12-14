@@ -290,21 +290,44 @@ const jsonLd = [
     };
     if (!voices.length) loadVoices();
     const pref = lang.slice(0, 2);
-    const cands = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(pref));
-    const voice = cands.sort((a, b) => score(b) - score(a))[0];
-    if (voices.length && !voice) { noVoice(btn); return; }
-    try { synth.resume(); } catch {}
-    chunks.forEach((c, i) => {
-      const u = new SpeechSynthesisUtterance(c);
-      u.lang = lang;
-      if (voice) u.voice = voice;
-      u.rate = 0.95;
-      u.pitch = 1;
-      u.onerror = () => { if (i === 0) finish(btn); };
-      if (i === chunks.length - 1) u.onend = () => finish(btn);
-      keep.push(u);
-      synth.speak(u);
-    });
+    const cands = voices.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith(pref)).sort((x, y) => score(y) - score(x));
+    if (voices.length && !cands.length) { noVoice(btn); return; }
+    // Sırayla dene: en iyi kadın sesi, olmazsa sıradaki, en sonda tarayıcının varsayılanı. Bir ses 2 sn içinde başlamazsa diğerine geçer.
+    const order: (SpeechSynthesisVoice | null)[] = [...cands.slice(0, 3), null];
+    let ci = 0;
+    const attempt = () => {
+      if (activeBtn !== btn) return;
+      if (ci >= order.length) { noVoice(btn); return; }
+      const voice = order[ci];
+      try { if (synth.speaking || synth.pending) synth.cancel(); } catch {}
+      try { synth.resume(); } catch {}
+      keep.length = 0;
+      let started = false;
+      let timer = 0;
+      const next = () => {
+        if (started || activeBtn !== btn) return;
+        window.clearTimeout(timer);
+        try { synth.cancel(); } catch {}
+        ci++;
+        window.setTimeout(attempt, 200);
+      };
+      chunks.forEach((c, i) => {
+        const u = new SpeechSynthesisUtterance(c);
+        u.lang = lang;
+        if (voice) u.voice = voice;
+        u.rate = 0.95;
+        u.pitch = 1;
+        if (i === 0) {
+          u.onstart = () => { started = true; window.clearTimeout(timer); };
+          u.onerror = next;
+        }
+        if (i === chunks.length - 1) u.onend = () => finish(btn);
+        keep.push(u);
+        synth.speak(u);
+      });
+      timer = window.setTimeout(next, 2000);
+    };
+    attempt();
   };
 
   if (!synth) {

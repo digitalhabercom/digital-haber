@@ -12,9 +12,9 @@ author: ''
 featured: true
 popular: false
 draft: false
-tags: ''
+tags: DeepSeek-V4.1-Flash-1214, DeepSeek V4.1-Flash, DeepSeek yeni model, açık kaynak yapay zeka, DeepSeek computer use, yapay zeka haberleri, MIT lisanslı yapay zeka, teknoloji haberleri
 updated: 2026-12-14T22:10:00+03:00
-source: DeepSeek-V4.1-Flash-1214, DeepSeek V4.1-Flash, DeepSeek yeni model, açık kaynak yapay zeka, DeepSeek computer use, yapay zeka haberleri, MIT lisanslı yapay zeka, teknoloji haberleri
+source: ''
 sourceUrl: ''
 dil: tr
 ---

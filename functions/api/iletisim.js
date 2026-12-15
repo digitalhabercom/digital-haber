@@ -52,7 +52,7 @@ export async function onRequestPost({ request, env }) {
         textContent: text,
       }),
     });
-    if (!r.ok) return json({ ok: false, error: 'send_failed' }, 502);
+    if (!r.ok) return json({ ok: false, error: 'send_failed', brevo: r.status }, 502);
     return json({ ok: true });
   } catch {
     return json({ ok: false, error: 'send_failed' }, 502);

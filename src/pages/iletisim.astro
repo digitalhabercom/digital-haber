@@ -11,7 +11,7 @@ import { SITE } from '../consts';
 
     <div class="cform-ok" id="cf-ok" role="status" hidden>Mesajınız başarıyla iletilmiştir. En kısa sürede size dönüş yapacağız, teşekkürler.</div>
     <div class="cform-wait" id="cf-wait" role="status" aria-live="polite" hidden><span class="cform-spin" aria-hidden="true"></span><span id="cf-wait-t">Mesajınız gönderiliyor, lütfen bekleyin…</span></div>
-    <div class="cform-err" id="cf-err" role="alert" hidden>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</div>
+    <div class="cform-err" id="cf-err" role="alert" hidden><span>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</span> <small id="cf-err-code"></small></div>
 
     <form class="cform" id="cf" method="POST" action="/api/iletisim">
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="cform-hp" aria-hidden="true" />
@@ -64,6 +64,7 @@ import { SITE } from '../consts';
     var err = document.getElementById('cf-err');
     var btn = document.getElementById('cf-btn');
     var wait = document.getElementById('cf-wait');
+    var errCode = document.getElementById('cf-err-code');
     if (!f) return;
     function reset() { btn.disabled = false; btn.textContent = 'Gönder'; wait.hidden = true; }
     f.addEventListener('submit', function (e) {
@@ -83,9 +84,9 @@ import { SITE } from '../consts';
         body: JSON.stringify(data),
         signal: ctl ? ctl.signal : undefined
       })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw 0; }); })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw (j.error || 'http_' + r.status) + (j.brevo ? '_brevo_' + j.brevo : ''); }); })
         .then(function () { reset(); f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
-        .catch(function () { reset(); err.hidden = false; err.scrollIntoView({ block: 'center' }); })
+        .catch(function (c) { reset(); errCode.textContent = '(Hata: ' + (typeof c === 'string' ? c : 'baglanti') + ')'; err.hidden = false; err.scrollIntoView({ block: 'center' }); })
         .finally(function () { clearTimeout(timer); });
     });
   })();

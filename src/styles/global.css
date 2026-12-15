@@ -1715,3 +1715,9 @@ body { margin-inline: auto; }
 
 /* Sekmeler (Son Eklenenler / En Çok Okunanlar) = mavi "Son Haberler" etiketiyle aynı boyut */
 :root:root .tp-tab, :root:root .tp-tabs:has(.tp-tab[hidden]) .tp-tab { font-size: 1rem; }
+
+/* Haber başlığı: bir kademe küçük + satırlar kutunun tüm genişliğine yayılsın */
+:root:root .article-title { text-wrap: wrap; max-width: none; }
+@media (min-width: 768px) {
+  :root:root .article-title { font-size: 2.125rem; line-height: 1.15; }
+}

@@ -1712,3 +1712,6 @@ body { margin-inline: auto; }
 :root:root .side-it span, :root:root .tp-t { font-size: 1rem; }
 :root:root .tp-tab, :root:root .tp-tabs:has(.tp-tab[hidden]) .tp-tab { font-size: 0.875rem; }
 :root:root .tp-m, :root:root .tp-cap { font-size: 0.8125rem; }
+
+/* Sekmeler (Son Eklenenler / En Çok Okunanlar) = mavi "Son Haberler" etiketiyle aynı boyut */
+:root:root .tp-tab, :root:root .tp-tabs:has(.tp-tab[hidden]) .tp-tab { font-size: 1rem; }

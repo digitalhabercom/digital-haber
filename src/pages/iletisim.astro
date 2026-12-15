@@ -72,15 +72,21 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
       ok.hidden = true; err.hidden = true;
       if (!f.checkValidity()) { f.reportValidity(); return; }
       btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+      // 12 sn içinde yanıt gelmezse (ya da hata olursa) form normal yöntemle gönderilir
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      var done = false;
+      function fallback() { if (done) return; done = true; f.submit(); }
       fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(f)
+        body: new FormData(f),
+        signal: ctl ? ctl.signal : undefined
       })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw 0; }); })
-        .then(function () { f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
-        .catch(function () { err.hidden = false; })
-        .finally(function () { btn.disabled = false; btn.textContent = 'Gönder'; });
+        .then(function () { done = true; f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
+        .catch(fallback)
+        .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Gönder'; });
     });
   })();
 </script>

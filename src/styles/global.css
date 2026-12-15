@@ -1703,3 +1703,6 @@ body { margin-inline: auto; }
 
 /* Kayan yazıdaki haber başlıkları bir tık büyüdü (etiket aynı kaldı) */
 :root:root .ticker-grp a { font-size: 1rem; }
+
+/* "Son Haberler" mavi etiket yazısı bir tık büyüdü */
+:root:root .ticker-label { font-size: 1rem; }

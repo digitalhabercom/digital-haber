@@ -1612,7 +1612,7 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 }
 
 /* ---------- Bir tık büyütme: Son Haberler kayan yazı + arama ---------- */
-.ticker { font-size: 1.125rem; }
+.ticker { font-size: 1rem; }
 .hs { flex: 0 1 250px; max-width: 250px; }
 .hs-ico svg { width: 17px; height: 17px; }
 .hs input { font-size: 1.125rem; padding: 10px 64px 10px 36px; }

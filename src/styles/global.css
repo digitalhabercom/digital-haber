@@ -1742,3 +1742,7 @@ body { margin-inline: auto; }
 /* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" başlıklarının altına ince çizgi */
 :root:root .home .sec-head:has(#son-haberler),
 :root:root .home .sec-head:has(#mostread-title) { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+
+/* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" başlıkları birebir aynı yazı özellikleri (boyut, kalınlık, satır aralığı) */
+:root:root .home #son-haberler,
+:root:root .home #mostread-title { font-size: 1.5rem !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; }

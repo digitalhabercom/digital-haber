@@ -12,7 +12,7 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
 
     <div class="cform-ok" id="cf-ok" role="status" hidden>Mesajınız başarıyla iletilmiştir. En kısa sürede size dönüş yapacağız, teşekkürler.</div>
     <div class="cform-wait" id="cf-wait" role="status" aria-live="polite" hidden><span class="cform-spin" aria-hidden="true"></span><span id="cf-wait-t">Mesajınız gönderiliyor, lütfen bekleyin…</span></div>
-    <div class="cform-err" id="cf-err" role="alert" hidden><span>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</span> <small id="cf-err-code"></small></div>
+    <div class="cform-err" id="cf-err" role="alert" hidden><span>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</span> <small id="cf-err-code"></small><br /><span>İsterseniz doğrudan yazabilirsiniz: <a href={`mailto:${MAIL_TO}`}>{MAIL_TO}</a></span></div>
 
     <form class="cform" id="cf" method="POST" action={`https://formsubmit.co/${MAIL_TO}`}>
       <input type="hidden" name="_subject" value="DigitalHaber.com iletişim formu" />
@@ -71,7 +71,36 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
     var wait = document.getElementById('cf-wait');
     var errCode = document.getElementById('cf-err-code');
     if (!f) return;
-    function reset() { btn.disabled = false; btn.textContent = 'Gönder'; wait.hidden = true; }
+    function reset() { btn.disabled = false; btn.textContent = 'Gönder'; wait.hidden = true; f.target = ''; }
+    function success() { reset(); f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); }
+    function fail(code) { reset(); errCode.textContent = '(Hata: ' + code + ')'; err.hidden = false; err.scrollIntoView({ block: 'center' }); }
+
+    // Yedek yol: görünmez çerçeveye normal form gönderimi (tarayıcı izin kısıtlarına takılmaz).
+    // FormSubmit işi bitirince aynı siteye döner; dönüşü görürsek gönderim kesin başarılıdır.
+    function viaFrame() {
+      var fr = document.getElementById('cf-frame');
+      if (!fr) {
+        fr = document.createElement('iframe');
+        fr.name = 'cf-frame'; fr.id = 'cf-frame'; fr.hidden = true; fr.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(fr);
+      }
+      var nx = f.querySelector('[name="_next"]');
+      if (!nx) { nx = document.createElement('input'); nx.type = 'hidden'; nx.name = '_next'; f.appendChild(nx); }
+      nx.value = location.origin + '/favicon.svg?gonderildi=1';
+      var finished = false;
+      var tm = setTimeout(function () { if (!finished) { finished = true; fail('zaman_asimi'); } }, 25000);
+      fr.onload = function () {
+        if (finished) return;
+        try { if (fr.contentWindow.location.href === 'about:blank') return; } catch (x) {}
+        var good = false;
+        try { good = /gonderildi=1/.test(fr.contentWindow.location.search); } catch (x) {}
+        finished = true; clearTimeout(tm);
+        if (good) success(); else fail('dogrulanamadi');
+      };
+      f.target = 'cf-frame';
+      f.submit();
+    }
+
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       ok.hidden = true; err.hidden = true;
@@ -82,7 +111,7 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
       var data = {};
       new FormData(f).forEach(function (v, k) { data[k] = v; });
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
       fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -90,8 +119,8 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
         signal: ctl ? ctl.signal : undefined
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw 'http_' + r.status; }); })
-        .then(function () { reset(); f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
-        .catch(function (c) { reset(); errCode.textContent = '(Hata: ' + (typeof c === 'string' ? c : 'baglanti') + ')'; err.hidden = false; err.scrollIntoView({ block: 'center' }); })
+        .then(success)
+        .catch(function (c) { if (typeof c === 'string') fail(c); else viaFrame(); })
         .finally(function () { clearTimeout(timer); });
     });
   })();

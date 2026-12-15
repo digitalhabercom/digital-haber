@@ -1738,3 +1738,7 @@ body { margin-inline: auto; }
   line-clamp: 3;
   overflow: hidden;
 }
+
+/* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" başlıklarının altına ince çizgi */
+:root:root .home .sec-head:has(#son-haberler),
+:root:root .home .sec-head:has(#mostread-title) { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }

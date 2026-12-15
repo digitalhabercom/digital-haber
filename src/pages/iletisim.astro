@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
-// Form gönderimi: functions/api/iletisim.js (Brevo) ile digitalhaber34@gmail.com adresine mail
+// Form gönderimi: FormSubmit.co (ücretsiz, anahtar/kurulum gerektirmez) ile digitalhaber34@gmail.com adresine mail
+const MAIL_TO = 'digitalhaber34@gmail.com';
 ---
 
 <Base title="İletişim" description={`${SITE.name} ile iletişime geçin: haber ihbarı, düzeltme ve iş birliği.`} ads={false} alternates={{ tr: '/iletisim/' }}>
@@ -13,8 +14,11 @@ import { SITE } from '../consts';
     <div class="cform-wait" id="cf-wait" role="status" aria-live="polite" hidden><span class="cform-spin" aria-hidden="true"></span><span id="cf-wait-t">Mesajınız gönderiliyor, lütfen bekleyin…</span></div>
     <div class="cform-err" id="cf-err" role="alert" hidden><span>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</span> <small id="cf-err-code"></small></div>
 
-    <form class="cform" id="cf" method="POST" action="/api/iletisim">
-      <input type="text" name="website" tabindex="-1" autocomplete="off" class="cform-hp" aria-hidden="true" />
+    <form class="cform" id="cf" method="POST" action={`https://formsubmit.co/${MAIL_TO}`}>
+      <input type="hidden" name="_subject" value="DigitalHaber.com iletişim formu" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="cform-hp" aria-hidden="true" />
 
       <label for="cf-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
       <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
@@ -58,7 +62,7 @@ import { SITE } from '../consts';
   .cform-ok[hidden], .cform-err[hidden], .cform-wait[hidden] { display: none; }
 </style>
 
-<script is:inline>
+<script is:inline define:vars={{ MAIL_TO }}>
   (function () {
     var f = document.getElementById('cf');
     var ok = document.getElementById('cf-ok');
@@ -79,13 +83,13 @@ import { SITE } from '../consts';
       new FormData(f).forEach(function (v, k) { data[k] = v; });
       var ctl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-      fetch('/api/iletisim', {
+      fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
         signal: ctl ? ctl.signal : undefined
       })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw (j.error || 'http_' + r.status) + (j.brevo ? '_brevo_' + j.brevo : ''); }); })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || j.success === false || j.success === 'false') throw 'http_' + r.status; }); })
         .then(function () { reset(); f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
         .catch(function (c) { reset(); errCode.textContent = '(Hata: ' + (typeof c === 'string' ? c : 'baglanti') + ')'; err.hidden = false; err.scrollIntoView({ block: 'center' }); })
         .finally(function () { clearTimeout(timer); });

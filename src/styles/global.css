@@ -1612,7 +1612,7 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 }
 
 /* ---------- Bir tık büyütme: Son Haberler kayan yazı + arama ---------- */
-.ticker { font-size: 1rem; }
+.ticker { font-size: 0.875rem; }
 .hs { flex: 0 1 250px; max-width: 250px; }
 .hs-ico svg { width: 17px; height: 17px; }
 .hs input { font-size: 1.125rem; padding: 10px 64px 10px 36px; }
@@ -1688,3 +1688,15 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
 /* ---------- Siteyi ortala: kaydırma çubuğu olsun olmasın iki yanda eşit boşluk ---------- */
 html { scrollbar-gutter: stable both-edges; }
 body { margin-inline: auto; }
+
+/* ---------- Üst alan bir tık küçüldü: Son Haberler kayan yazı, tarih/piyasa şeridi, logo, arama ---------- */
+:root:root .ticker { font-size: 0.875rem; }
+:root:root .mk, :root:root .mk-i { font-size: 0.875rem; }
+:root:root .mk-c, :root:root .mk-src { font-size: 0.8125rem; }
+:root:root .masthead .logo { font-size: 1.75rem; }
+:root:root:root .masthead .logo .logo-mark { width: 44px; height: 44px; }
+:root:root .hs input { font-size: 1rem; }
+@media (max-width: 720px) {
+  :root:root .masthead .logo, :root:root .masthead .logo-text { font-size: 1.5rem; }
+  :root:root:root .masthead .logo .logo-mark { width: 38px; height: 38px; }
+}

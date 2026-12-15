@@ -5,7 +5,7 @@ import { SITE } from '../consts';
 ---
 
 <Base title="İletişim" description={`${SITE.name} ile iletişime geçin: haber ihbarı, düzeltme ve iş birliği.`} ads={false} alternates={{ tr: '/iletisim/' }}>
-  <div class="page-head"><h1>İletişim</h1></div>
+  <div class="page-head cpage-head"><h1>İletişim</h1></div>
   <div class="prose cform-wrap">
     <p>Haber ihbarı, düzeltme talebi, reklam ve iş birliği için aşağıdaki formu doldurabilirsiniz. Mesajınız doğrudan editör ekibine ulaşır.</p>
 
@@ -35,6 +35,7 @@ import { SITE } from '../consts';
 </Base>
 
 <style is:global>
+  .cpage-head, .cform-wrap { max-width: 720px; margin-inline: auto; }
   .cform-wrap .cform { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-family: var(--font-ui); }
   .cform label { font-size: 1rem; font-weight: 700; margin-top: 10px; color: var(--ink); }
   .cform .req { color: #dc2626; }

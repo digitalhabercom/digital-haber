@@ -58,7 +58,7 @@ const r = ROUTES[lang];
       const body = document.createElement('div');
       const cat = document.createElement('span'); cat.className = 'cat'; cat.textContent = it.c;
       const h3 = document.createElement('h3'); h3.textContent = it.t;
-      const p = document.createElement('p'); p.textContent = it.d; p.style.cssText = 'margin:0;color:var(--muted);font-size:1rem';
+      const p = document.createElement('p'); p.textContent = it.d; p.style.cssText = 'margin:0;color:var(--muted);font-size:.875rem';
       body.append(cat, h3, p);
       a.append(wrap, body);
       return a;

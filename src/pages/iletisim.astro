@@ -1,12 +1,86 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../consts';
+
+// Form gönderimleri FormSubmit.co üzerinden bu adrese iletilir
+const MAIL_TO = 'digitalhaber34@gmail.com';
 ---
 
 <Base title="İletişim" description={`${SITE.name} ile iletişime geçin: haber ihbarı, düzeltme ve iş birliği.`} ads={false} alternates={{ tr: '/iletisim/' }}>
   <div class="page-head"><h1>İletişim</h1></div>
-  <div class="prose">
-    <p>Haber ihbarı, düzeltme talebi, reklam ve iş birliği için bize e-posta ile ulaşabilirsiniz.</p>
-    <p><a href={`mailto:${SITE.email}`}><strong>{SITE.email}</strong></a></p>
+  <div class="prose cform-wrap">
+    <p>Haber ihbarı, düzeltme talebi, reklam ve iş birliği için aşağıdaki formu doldurabilirsiniz. Mesajınız doğrudan editör ekibine ulaşır.</p>
+
+    <div class="cform-ok" id="cf-ok" role="status" hidden>Mesajınız gönderildi, teşekkürler. En kısa sürede size dönüş yapacağız.</div>
+    <div class="cform-err" id="cf-err" role="alert" hidden>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</div>
+
+    <form class="cform" id="cf" action={`https://formsubmit.co/${MAIL_TO}`} method="POST">
+      <input type="hidden" name="_subject" value="DigitalHaber.com iletişim formu" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://www.digitalhaber.com/iletisim/?gonderildi=1" />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="cform-hp" aria-hidden="true" />
+
+      <label for="cf-name">Ad Soyad <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+
+      <label for="cf-email">E-posta Adresi <span class="req" aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="150" />
+
+      <label for="cf-phone">Telefon <span class="opt">(isteğe bağlı)</span></label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" />
+
+      <label for="cf-msg">Mesajınız <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="cf-msg" name="message" rows="6" required maxlength="3000"></textarea>
+
+      <button type="submit" id="cf-btn">Gönder</button>
+      <p class="cform-note">* ile işaretli alanlar zorunludur.</p>
+    </form>
   </div>
 </Base>
+
+<style is:global>
+  .cform-wrap .cform { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-family: var(--font-ui); }
+  .cform label { font-size: 1rem; font-weight: 700; margin-top: 10px; color: var(--ink); }
+  .cform .req { color: #dc2626; }
+  .cform .opt { font-weight: 500; color: var(--muted); font-size: 0.875rem; }
+  .cform input:not([type='hidden']), .cform textarea { width: 100%; font: inherit; font-size: 1rem; line-height: 1.4; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .cform textarea { resize: vertical; min-height: 140px; }
+  .cform input:focus, .cform textarea:focus { outline: 2px solid var(--brand, var(--cobalt)); outline-offset: 1px; }
+  .cform button { margin-top: 18px; align-self: flex-start; padding: 12px 28px; border: 0; border-radius: 10px; background: var(--brand, var(--cobalt)); color: #fff; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; }
+  .cform button:hover { filter: brightness(1.08); }
+  .cform button:disabled { opacity: 0.6; cursor: wait; }
+  .cform .cform-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .cform .cform-note { margin: 8px 0 0; font-size: 0.875rem; color: var(--muted); font-family: var(--font-ui); line-height: 1.4; }
+  .cform-ok, .cform-err { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-family: var(--font-ui); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .cform-ok { background: #dcfce7; color: #14532d; }
+  .cform-err { background: #fee2e2; color: #7f1d1d; }
+  .cform-ok[hidden], .cform-err[hidden] { display: none; }
+</style>
+
+<script is:inline define:vars={{ MAIL_TO }}>
+  (function () {
+    var f = document.getElementById('cf');
+    var ok = document.getElementById('cf-ok');
+    var err = document.getElementById('cf-err');
+    var btn = document.getElementById('cf-btn');
+    if (!f) return;
+    // JS kapalıyken form normal gönderilir ve bu adrese döner
+    if (/[?&]gonderildi=1/.test(location.search)) { ok.hidden = false; f.hidden = true; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      ok.hidden = true; err.hidden = true;
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      btn.disabled = true; btn.textContent = 'Gönderiliyor...';
+      fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(f)
+      })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw 0; }); })
+        .then(function () { f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
+        .catch(function () { err.hidden = false; })
+        .finally(function () { btn.disabled = false; btn.textContent = 'Gönder'; });
+    });
+  })();
+</script>

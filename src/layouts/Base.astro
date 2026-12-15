@@ -246,6 +246,12 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
               <li><a href={r.search}>{t.searchAll}</a></li>
             </ul>
           </div>
+          <div>
+            <h3>{lang === 'en' ? 'Company' : 'Kurumsal'}</h3>
+            <ul>
+              <li><a href={r.contact}>{t.contact}</a></li>
+            </ul>
+          </div>
         </div>
         {social.length > 0 && (
           <div class="footer-bottom foot-social">

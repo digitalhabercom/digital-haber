@@ -12,6 +12,7 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
     <p>Haber ihbarı, düzeltme talebi, reklam ve iş birliği için aşağıdaki formu doldurabilirsiniz. Mesajınız doğrudan editör ekibine ulaşır.</p>
 
     <div class="cform-ok" id="cf-ok" role="status" hidden>Mesajınız gönderildi, teşekkürler. En kısa sürede size dönüş yapacağız.</div>
+    <div class="cform-wait" id="cf-wait" role="status" aria-live="polite" hidden><span class="cform-spin" aria-hidden="true"></span><span id="cf-wait-t">Mesajınız gönderiliyor, lütfen bekleyin…</span></div>
     <div class="cform-err" id="cf-err" role="alert" hidden>Mesaj gönderilemedi. Lütfen biraz sonra tekrar deneyin.</div>
 
     <form class="cform" id="cf" action={`https://formsubmit.co/${MAIL_TO}`} method="POST">
@@ -55,7 +56,10 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
   .cform-ok, .cform-err { margin-top: 14px; padding: 12px 16px; border-radius: 10px; font-family: var(--font-ui); font-size: 1rem; font-weight: 600; line-height: 1.4; }
   .cform-ok { background: #dcfce7; color: #14532d; }
   .cform-err { background: #fee2e2; color: #7f1d1d; }
-  .cform-ok[hidden], .cform-err[hidden] { display: none; }
+  .cform-wait { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: #dbeafe; color: #1e3a8a; font-family: var(--font-ui); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .cform-spin { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 3px solid currentColor; border-right-color: transparent; animation: cfspin 0.8s linear infinite; }
+  @keyframes cfspin { to { transform: rotate(360deg); } }
+  .cform-ok[hidden], .cform-err[hidden], .cform-wait[hidden] { display: none; }
 </style>
 
 <script is:inline define:vars={{ MAIL_TO }}>
@@ -64,6 +68,8 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
     var ok = document.getElementById('cf-ok');
     var err = document.getElementById('cf-err');
     var btn = document.getElementById('cf-btn');
+    var wait = document.getElementById('cf-wait');
+    var waitT = document.getElementById('cf-wait-t');
     if (!f) return;
     // JS kapalıyken form normal gönderilir ve bu adrese döner
     if (/[?&]gonderildi=1/.test(location.search)) { ok.hidden = false; f.hidden = true; }
@@ -72,11 +78,13 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
       ok.hidden = true; err.hidden = true;
       if (!f.checkValidity()) { f.reportValidity(); return; }
       btn.disabled = true; btn.textContent = 'Gönderiliyor...';
-      // 12 sn içinde yanıt gelmezse (ya da hata olursa) form normal yöntemle gönderilir
+      wait.hidden = false; waitT.textContent = 'Mesajınız gönderiliyor, lütfen bekleyin…';
+      wait.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      // 10 sn içinde yanıt gelmezse (ya da hata olursa) form normal yöntemle gönderilir
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
       var done = false;
-      function fallback() { if (done) return; done = true; f.submit(); }
+      function fallback() { if (done) return; done = true; waitT.textContent = 'Bağlantı yavaş, mesajınız yedek yöntemle gönderiliyor. Sayfa yönlenecek…'; setTimeout(function () { f.submit(); }, 400); }
       fetch('https://formsubmit.co/ajax/' + MAIL_TO, {
         method: 'POST',
         headers: { Accept: 'application/json' },
@@ -84,9 +92,9 @@ const MAIL_TO = 'digitalhaber34@gmail.com';
         signal: ctl ? ctl.signal : undefined
       })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success === 'false' || j.success === false) throw 0; }); })
-        .then(function () { done = true; f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
+        .then(function () { done = true; wait.hidden = true; f.reset(); f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' }); })
         .catch(fallback)
-        .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Gönder'; });
+        .finally(function () { clearTimeout(timer); if (!done || !wait.hidden) { /* yedek gönderim sürüyor */ } else { btn.disabled = false; btn.textContent = 'Gönder'; } });
     });
   })();
 </script>

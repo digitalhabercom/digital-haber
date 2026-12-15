@@ -17,7 +17,7 @@ const lang = langOf(Astro.url);
       items.map((h) => (
         <li>
           <div>
-            <a href={haberUrl(h.id, lang)}>{h.data.title}</a>
+            <a href={haberUrl(h.id, lang)} title={h.data.title}>{h.data.title}</a>
           </div>
         </li>
       ))

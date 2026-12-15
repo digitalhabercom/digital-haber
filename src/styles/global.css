@@ -1700,3 +1700,6 @@ body { margin-inline: auto; }
   :root:root .masthead .logo, :root:root .masthead .logo-text { font-size: 1.5rem; }
   :root:root:root .masthead .logo .logo-mark { width: 38px; height: 38px; }
 }
+
+/* Kayan yazıdaki haber başlıkları bir tık büyüdü (etiket aynı kaldı) */
+:root:root .ticker-grp a { font-size: 1rem; }

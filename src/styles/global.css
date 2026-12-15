@@ -1724,3 +1724,7 @@ body { margin-inline: auto; }
 
 /* Haber içindeki "İlginizi Çekebilir" yan başlığı: bir tık küçük */
 :root:root .side-title, :root:root .tp .side-title { font-size: 1.25rem; line-height: 1.2; }
+
+/* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" bölüm başlıkları bir tık küçüldü (1.75rem → 1.5rem) */
+:root:root .home #son-haberler,
+:root:root .home #mostread-title { font-size: 1.5rem; }

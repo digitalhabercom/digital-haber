@@ -1728,3 +1728,13 @@ body { margin-inline: auto; }
 /* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" bölüm başlıkları bir tık küçüldü (1.75rem → 1.5rem) */
 :root:root .home #son-haberler,
 :root:root .home #mostread-title { font-size: 1.5rem; }
+
+/* Anasayfa "En Çok Okunanlar": tüm satırlar eşit yükseklikte; uzun başlıklar 3 satırda "..." ile kısalır */
+:root:root .home .mostread li { flex: 1 1 0; min-height: calc(3 * 1.3 * 1.125rem + 24px); }
+:root:root .home .mostread a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}

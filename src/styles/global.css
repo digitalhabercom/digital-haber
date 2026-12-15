@@ -1706,3 +1706,9 @@ body { margin-inline: auto; }
 
 /* "Son Haberler" mavi etiket yazısı bir tık büyüdü */
 :root:root .ticker-label { font-size: 1rem; }
+
+/* ---------- Haber sayfası yan kutuları (İlginizi çekebilir, Son Eklenenler / En Çok Okunanlar) bir tık küçüldü ---------- */
+:root:root .side-title, :root:root .tp .side-title { font-size: 1.125rem; }
+:root:root .side-it span, :root:root .tp-t { font-size: 1rem; }
+:root:root .tp-tab, :root:root .tp-tabs:has(.tp-tab[hidden]) .tp-tab { font-size: 0.875rem; }
+:root:root .tp-m, :root:root .tp-cap { font-size: 0.8125rem; }

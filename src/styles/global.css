@@ -1722,5 +1722,5 @@ body { margin-inline: auto; }
   :root:root .article-title { font-size: 2.125rem; line-height: 1.15; }
 }
 
-/* "İlginizi çekebilir" yan başlığı büyütüldü */
-:root:root .side-title, :root:root .tp .side-title { font-size: 1.375rem; line-height: 1.2; }
+/* Haber içindeki "İlginizi Çekebilir" yan başlığı: bir tık küçük */
+:root:root .side-title, :root:root .tp .side-title { font-size: 1.25rem; line-height: 1.2; }

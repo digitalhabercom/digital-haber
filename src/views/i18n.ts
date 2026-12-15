@@ -55,7 +55,7 @@ export const T = {
     breadcrumb: 'Sayfa yolu',
     homeCrumb: 'Ana Sayfa',
     loadMore: 'Daha Fazla Haber Yükle',
-    related: 'İlginizi çekebilir',
+    related: 'İlginizi Çekebilir',
     summary: 'Kısaca',
     toc: 'İçindekiler',
     authorBox: 'Yazar',

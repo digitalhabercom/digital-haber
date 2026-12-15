@@ -1674,3 +1674,12 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   /* Sol taraf kısa kalırsa fazla boşluk sıralar arasına eşit dağılır; sağ taraftaki liste zaten uzar */
   .home .main-col > .sec:first-child > .grid4 { flex: 1 1 auto; align-content: space-between; }
 }
+
+/* ---------- En Çok Okunanlar: yazılar önceki boyuta döndü; orta alan (haberler) çizgiye kadar genişledi ---------- */
+.mostread a { font-size: 1rem; }
+.mostread li::before { font-size: 1.5rem; }
+.side section[aria-labelledby="mostread-title"] .sec-head h2 { font-size: 1.625rem; }
+@media (min-width: 981px) {
+  .cols { gap: 14px; }
+  .cols > .side { padding-left: 14px; }
+}

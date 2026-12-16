@@ -30,6 +30,7 @@
 
     // --- Tarih ve saat (her zaman görünür, dakikada bir güncellenir) ---
     var dateF = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'Europe/Istanbul' });
+    var shortF = new Intl.DateTimeFormat(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
     var timeF = new Intl.DateTimeFormat(LOC, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Istanbul' });
     var clock = document.createElement('span'); clock.className = 'mk-i mk-t';
     var cd = document.createElement('span'); cd.className = 'mk-l'; cd.setAttribute('data-d', '');
@@ -37,7 +38,7 @@
     clock.append(cd, ct);
     function tick() {
       var n = new Date();
-      var d = dateF.format(n), t = timeF.format(n);
+      var d = (box.classList.contains('mk-s') ? shortF : dateF).format(n), t = timeF.format(n);
       box.querySelectorAll('[data-d]').forEach(function (e) { if (e.textContent !== d) e.textContent = d; });
       box.querySelectorAll('[data-t]').forEach(function (e) { if (e.textContent !== t) e.textContent = t; });
     }
@@ -47,6 +48,30 @@
     box.hidden = false;
     tick();
     sync();
+
+    // Geniş ekranda şerit taşmaz: önce sıkılaşır, yine sığmazsa önceliği düşük öğeler gizlenir.
+    // Telefon ve tablette (900px ve altı) kayan yazı olduğu için hepsi görünür.
+    var DROP = ['eth', 'gbp', 'ceyrek', 'btc', 'gram'];
+    var narrow = window.matchMedia('(max-width: 900px)');
+    function over() { return wrap.scrollWidth > wrap.clientWidth + 1; }
+    function fit() {
+      if (dup) { dup.remove(); dup = null; }
+      box.classList.remove('mk-s');
+      row.querySelectorAll('.mk-off').forEach(function (e) { e.classList.remove('mk-off'); });
+      tick();
+      if (!narrow.matches && over()) {
+        box.classList.add('mk-s');
+        tick();
+        for (var i = 0; i < DROP.length && over(); i++) {
+          var el = row.querySelector('[data-k="' + DROP[i] + '"]');
+          if (el) el.classList.add('mk-off');
+        }
+      }
+      sync();
+    }
+    var raf = 0;
+    window.addEventListener('resize', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
     // --- Piyasa verileri ---
     // th: noktalı binlik yazımı ("9.800" = 9800) kabul edilsin (yalnızca altın fiyatları için)
@@ -116,11 +141,11 @@
     var ITEMS = [
       ['usd', EN ? 'USD' : 'Dolar', N2],
       ['eur', EN ? 'EUR' : 'Euro', N2],
-      ['gbp', EN ? 'GBP' : 'Sterlin', N2, 'mk-x2'],
+      ['gbp', EN ? 'GBP' : 'Sterlin', N2],
       ['gram', EN ? 'Gold (g)' : 'Gram Altın', N2],
       ['ceyrek', EN ? 'Quarter Gold' : 'Çeyrek Altın', N2],
       ['btc', 'Bitcoin', USD],
-      ['eth', 'Ethereum', USD, 'mk-x1']
+      ['eth', 'Ethereum', USD]
     ];
 
     function render(d) {
@@ -128,7 +153,7 @@
       ITEMS.forEach(function (it) {
         var x = d[it[0]];
         if (!x || !ok(x.v)) return;
-        var a = document.createElement('span'); a.className = 'mk-i' + (it[3] ? ' ' + it[3] : '');
+        var a = document.createElement('span'); a.className = 'mk-i'; a.setAttribute('data-k', it[0]);
         var l = document.createElement('span'); l.className = 'mk-l'; l.textContent = it[1];
         var v = document.createElement('b'); v.textContent = it[2](x.v);
         a.append(l, v);
@@ -140,8 +165,7 @@
         }
         row.append(a);
       });
-      sync();
-      tick();
+      fit();
     }
 
     var cached = null;

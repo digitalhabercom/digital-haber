@@ -700,9 +700,7 @@ html.lb-open { overflow: hidden; }
 /* v29: şerit tam genişlikte; dar ekranlarda önceliği düşük öğeler gizlenir, telefonda hepsi kaydırılır */
 .mk-in { gap: 16px; padding-inline: 16px; }
 .mk-t { padding-right: 16px; }
-@media (max-width: 1599px) { .mk-x1 { display: none; } }
-@media (max-width: 1399px) { .mk-x2 { display: none; } }
-@media (max-width: 900px) { .mk-x1, .mk-x2 { display: inline-flex; } .mk-in { gap: 20px; } .mk-t { padding-right: 20px; } }
+@media (max-width: 900px) { .mk-in { gap: 20px; } .mk-t { padding-right: 20px; } }
 
 /* v30: şerit öğeleri tüm genişliğe eşit yayılır; dar ekranlarda kaydırılır */
 @media (min-width: 901px) { .mk-in { justify-content: space-evenly; gap: 12px; padding-inline: 20px; } .mk-i { font-size: 1rem; } }
@@ -1693,6 +1691,14 @@ body { margin-inline: auto; }
 :root:root .ticker { font-size: 0.875rem; }
 :root:root .mk, :root:root .mk-i { font-size: 0.875rem; }
 :root:root .mk-c, :root:root .mk-src { font-size: 0.8125rem; }
+/* Şerit sığmadığında sıkı görünüm (Markets.astro ekler); gizlenen öğeler .mk-off */
+.mk-in .mk-off { display: none; }
+@media (min-width: 901px) {
+  :root:root .mk.mk-s .mk-in { gap: 8px; padding-inline: 12px; }
+  :root:root .mk.mk-s .mk-i { font-size: 0.8125rem; gap: 4px; }
+  :root:root .mk.mk-s .mk-c { font-size: 0.75rem; }
+  :root:root .mk.mk-s .mk-t { padding-right: 10px; }
+}
 :root:root .masthead .logo { font-size: 1.75rem; }
 :root:root:root .masthead .logo .logo-mark { width: 44px; height: 44px; }
 :root:root .hs input { font-size: 1rem; }

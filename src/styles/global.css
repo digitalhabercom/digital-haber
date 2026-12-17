@@ -1790,3 +1790,19 @@ body { margin-inline: auto; }
 @media (min-width: 768px) {
   :root:root:root:root:root .sec-head h2 { font-size: 1.5rem; }
 }
+
+/* ---------- Resimler üstüne gelmeden de net görünsün ----------
+   Resim üstüne gelince (transform) düzeliyordu: tarayıcı o an resmi ayrı katmanda, doğru ölçekte yeniden çiziyor.
+   Aynı katmanı baştan açık tutuyoruz; %90 ölçek ve farklı çözünürlüklerde bozulma kalmasın. */
+.story-img img,
+.mrw-img img,
+.mt img,
+.hero-slide img,
+.side-it img,
+.tp-img img,
+.sim img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+  image-rendering: auto;
+}

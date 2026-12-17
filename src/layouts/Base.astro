@@ -109,17 +109,6 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
         var th = localStorage.getItem('dh-theme');
         if (th === 'light' || th === 'dark') de.setAttribute('data-theme', th);
       } catch (e) {}
-      // Tarayıcı zaten uzaklaştırılmışsa (%90 vb.) sayfanın kendi %90 ölçeğini kapat: iki ölçek üst üste binip görselleri bozmasın
-      (function () {
-        function bz() {
-          try {
-            var r = window.outerWidth / window.innerWidth;
-            document.documentElement.classList.toggle('bz', r > 0 && r < 0.96);
-          } catch (e) {}
-        }
-        bz();
-        window.addEventListener('resize', bz);
-      })();
     </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

@@ -6,8 +6,9 @@ interface Props {
   item: Haber;
   variant?: 'card' | 'lead' | 'row' | 'row-big';
   excerpt?: boolean;
+  eager?: boolean;
 }
-const { item, variant = 'card', excerpt = true } = Astro.props;
+const { item, variant = 'card', excerpt = true, eager = false } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
 const d = item.data;
@@ -21,7 +22,7 @@ const isRow = variant === 'row' || variant === 'row-big';
   style={`--c:${c.color}`}
 >
   <div class="story-img">
-    <img src={img(d.image, 800)} alt={d.imageAlt ?? d.title} width="800" height="500" loading="lazy" decoding="async" />
+    <img src={img(d.image, 800)} alt={d.imageAlt ?? d.title} width="800" height="500" loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
   <div class="story-body">
     <span class="cat">{c.name}{d.tur && d.tur !== 'haber' && <em class="tur">{turLabel(d.tur, lang)}</em>}</span>

@@ -51,7 +51,7 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
     {
       items.slice(1, 5).map((h) => (
         <a class="mt" href={haberUrl(h.id, lang)}>
-          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="eager" decoding="async" />
+          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="lazy" decoding="async" />
           <i />
           <b>{h.data.title}</b>
         </a>

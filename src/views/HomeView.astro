@@ -71,7 +71,7 @@ const jsonLd = {
               <h2 id="son-haberler">{t.latestNews}</h2>
             </div>
             <div class="grid4 latest6">
-              {feed.map((h) => <NewsCard item={h} excerpt={true} eager />)}
+              {feed.map((h, i) => <NewsCard item={h} excerpt={true} eager={i < 3} />)}
             </div>
           </section>
 

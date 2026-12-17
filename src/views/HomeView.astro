@@ -21,7 +21,7 @@ const { slides, feed } = homeSets(all);
 const slideIds = new Set(slides.map((x) => x.id));
 const feedIds = new Set(feed.map((h) => h.id));
 
-const popular = getPopular(all, 8);
+const popular = getPopular(all, 10);
 const PAGE_SIZE = 20;
 const olderCount = all.filter((h) => !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
@@ -71,7 +71,7 @@ const jsonLd = {
               <h2 id="son-haberler">{t.latestNews}</h2>
             </div>
             <div class="grid4 latest5">
-              {feed.map((h) => <NewsCard item={h} excerpt={false} />)}
+              {feed.map((h, i) => <NewsCard item={h} excerpt={false} eager={i < 4} />)}
             </div>
           </section>
 

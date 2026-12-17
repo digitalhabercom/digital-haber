@@ -1761,3 +1761,27 @@ body { margin-inline: auto; }
 @media (max-width: 700px) {
   .grid4.latest5, .grid4.cat5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
+
+/* ---------- Haber başlıkları bir tık küçüldü (tüm sayfalar) ----------
+   Anasayfa, kategoriler, yazar, arama, etiket, liste sayfaları, En Çok Okunanlar, İlginizi Çekebilir.
+   Kart başlıkları 1.125rem → 1rem; yan listeler 1rem → 0.9375rem. Geri almak için bu bloğu sil. */
+:root:root:root:root:root .story:not(.story--lead) h3,
+:root:root:root:root:root .story-row h3,
+:root:root:root:root:root .story-row--big h3,
+:root:root:root:root:root .grid4 .story h3,
+:root:root:root:root:root .newslist .story-row h3,
+:root:root:root:root:root .mostread a,
+:root:root:root:root:root .mrw-card h3,
+:root:root:root:root:root .sim-title,
+:root:root:root:root:root .rail-title,
+:root:root:root:root:root .mt b { font-size: 1rem; }
+:root:root:root:root:root .side-it span,
+:root:root:root:root:root .tp-t { font-size: 0.9375rem; }
+/* Etiket sayfasındaki büyük ilk haber başlığı da bir kademe küçük */
+:root:root:root:root:root .story--lead h3 { font-size: 1.5rem; }
+@media (min-width: 768px) { :root:root:root:root:root .story--lead h3 { font-size: 2.125rem; } }
+
+/* ---------- Görseller: kutuyu her ölçekte tam doldursun (küçük resimler bozulmasın) ---------- */
+.story-img, .mrw-img { position: relative; overflow: hidden; flex: none; }
+.story-img img, .mrw-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.story > .story-img { width: 100%; }

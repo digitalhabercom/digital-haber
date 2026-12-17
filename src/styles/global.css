@@ -1752,3 +1752,57 @@ body { margin-inline: auto; }
 /* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" başlıkları birebir aynı yazı özellikleri (boyut, kalınlık, satır aralığı) */
 :root:root .home #son-haberler,
 :root:root .home #mostread-title { font-size: 1.5rem !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; }
+
+/* ---------- Yazı boyutları bir tık küçüldü (16px → 15px, %6,25) ----------
+   Tüm site rem ile boyutlandığı için tek satır hepsini küçültür.
+   Geri almak için bu bloğun tamamını sil. */
+html { font-size: 93.75%; }
+
+/* Haber içi yazılar eski boyutunda kalsın: (eski rem ÷ 0,9375) ile telafi edilir.
+   Kapsam: haber metni, spot (.lead), "Kısaca" kutusu (.tldr). */
+.lead { font-size: 1.2rem; }
+.article-body { font-size: 1.2rem; }
+.article-body h2 { font-size: 1.3333rem; }
+.article-body h3 { font-size: 1.2rem; }
+.article-body pre { font-size: 0.9333rem; }
+.article-body .stat b { font-size: 1.6rem; }
+.article-body .stat span { font-size: 0.9333rem; }
+.tldr h2 { font-size: 1.2rem; }
+.tldr ul { font-size: 1.3333rem; }
+
+/* ---------- Haber başlıkları bir tık küçüldü ----------
+   1) Anasayfa Son Haberler  2) İlginizi Çekebilir (anasayfa + haber sayfası)
+   3) En Çok Okunanlar  4) Yazar sayfası  5) Arama sonuçları
+   Geri almak için bu bloğu sil. */
+
+/* 1) Anasayfa: Son Haberler + alttaki haber listesi */
+:root:root:root .home .story:not(.story--lead) h3,
+:root:root:root .home .story-row h3,
+:root:root:root .home .story-row--big h3,
+:root:root:root .home .newslist .story-row h3 { font-size: 1rem; }
+
+/* 2) İlginizi Çekebilir: haber sayfası yan kutusu ve aşağı kayınca çıkan liste */
+:root:root:root .side-it span,
+:root:root:root .sim-title { font-size: 0.9375rem; }
+:root:root:root .sim-title { font-size: 1rem; }
+
+/* 3) En Çok Okunanlar: anasayfa, haber sayfası sekmeleri, geniş sürüm */
+:root:root:root .mostread a,
+:root:root:root .mrw-card h3 { font-size: 1rem; }
+:root:root:root .tp-t { font-size: 0.9375rem; }
+
+/* 4) Yazar sayfası: açılan haber listesi */
+:root:root:root .author-hero ~ .sec .story h3,
+:root:root:root .author-hero ~ .sec .story-row h3 { font-size: 1rem; }
+
+/* 5) Arama sonuçları */
+:root:root:root #results .story h3,
+:root:root:root #results .story-row h3,
+:root:root:root #results .story-row--big h3 { font-size: 1rem; }
+
+/* ---------- Haber içi paylaş butonları bir tık büyüdü (34 → 38px, ikon 18 → 20px) ---------- */
+:root:root .actions-row .sb-ico { width: 38px; height: 38px; }
+:root:root .actions-row .sb-ico svg { width: 20px; height: 20px; }
+@media (max-width: 640px) {
+  :root:root .actions-row .sb-ico { flex: 1 1 0; width: auto; max-width: 50px; height: 44px; }
+}

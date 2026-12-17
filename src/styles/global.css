@@ -1565,10 +1565,10 @@ main:not(:has(.panel)) {
 /* Dinle + paylaş kutusu ana görselin altında */
 .fig-main { min-width: 0; }
 
-/* v41: masaüstünde sayfa %80 ölçekte açılsın (tarayıcı %80 zoom görünümü).
+/* v41: masaüstünde sayfa %90 ölçekte açılsın (tarayıcı %90 zoom görünümü).
    Telefon ve tablette (<1100px) etkilenmez. Geri almak için bu bloğu sil. */
 @media (min-width: 1100px) {
-  html { zoom: 0.85; }
+  html { zoom: 0.9; }
 }
 
 /* Tek yazı tipi: Figtree. Form öğeleri ve kod blokları dahil; boyutlar değişmez. */

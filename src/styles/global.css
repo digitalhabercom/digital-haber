@@ -1806,3 +1806,29 @@ html { font-size: 93.75%; }
 @media (max-width: 640px) {
   :root:root .actions-row .sb-ico { flex: 1 1 0; width: auto; max-width: 50px; height: 44px; }
 }
+
+/* ---------- Son Haberler: 3 sütun, 6 haber, kategori + kısa özet ---------- */
+.grid4.latest6 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.grid4.latest6 .story-img { aspect-ratio: 16 / 10; }
+:root:root .grid4.latest6 > .story { padding: 12px; gap: 12px; }
+:root:root:root .grid4.latest6 > .story h3 { font-size: 1rem; min-height: calc(1.3em * 2); -webkit-line-clamp: 3; }
+:root:root:root .grid4.latest6 .story p { font-size: 0.9375rem; line-height: 1.45; -webkit-line-clamp: 2; }
+:root:root .grid4.latest6 .story .cat { display: block; font-size: 0.875rem; }
+@media (max-width: 700px) { .grid4.latest6 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .grid4.latest6 .story p { display: none; } }
+@media (max-width: 480px) { .grid4.latest6 { grid-template-columns: 1fr; } .grid4.latest6 .story p { display: -webkit-box; } }
+
+/* ---------- Kategori sayfaları: haber yazıları anasayfadakiyle aynı boyut ---------- */
+:root:root:root .panel--cat .story:not(.story--lead) h3,
+:root:root:root .panel--cat .story-row h3,
+:root:root:root .panel--cat .story-row--big h3,
+:root:root:root .newslist--cat > .story-row--big h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+:root:root:root .panel--cat .story p,
+:root:root:root .panel--cat .story-row p { font-size: 0.9375rem; line-height: 1.45; }
+
+/* ---------- Görseller: kutuyu her ölçekte tam doldursun (tarayıcı %90 / sayfa zoom'unda boşluk, kayma, bozulma olmasın) ---------- */
+.story-img, .mrw-img { position: relative; overflow: hidden; flex: none; }
+.story-img img, .mrw-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.story > .story-img { width: 100%; }
+
+/* Tarayıcı zaten %90 gibi uzaklaştırılmışsa sayfanın kendi %90 ölçeği devre dışı (Base.astro'daki küçük betik .bz sınıfını ekler) */
+html.bz { zoom: 1 !important; }

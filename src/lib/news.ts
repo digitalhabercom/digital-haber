@@ -152,8 +152,8 @@ export async function counterpart(_entry: Haber, _lang: Lang): Promise<string | 
 /** Ana sayfada gösterilen manşet ve son haberler (sayfalama bunların devamından başlar). */
 export function homeSets(all: Haber[]) {
   const slides = [...all.filter((h) => h.data.featured), ...all.filter((h) => !h.data.featured)].slice(0, 5);
-  // Son Haberler: manşetteki haberler de dahil, en yeniden eskiye (5'li 3 sıra)
-  const feed = all.slice(0, 15);
+  // Son Haberler: manşetteki haberler de dahil, en yeniden eskiye (3 sütun x 2 sıra = 6 haber)
+  const feed = all.slice(0, 6);
   return { slides, feed };
 }
 

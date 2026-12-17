@@ -1752,3 +1752,12 @@ body { margin-inline: auto; }
 /* Anasayfa: "Son Haberler" ve "En Çok Okunanlar" başlıkları birebir aynı yazı özellikleri (boyut, kalınlık, satır aralığı) */
 :root:root .home #son-haberler,
 :root:root .home #mostread-title { font-size: 1.5rem !important; font-weight: 800 !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; }
+
+/* ---------- 4 sütun düzeni: Son Haberler, İlginizi Çekebilir, haber listeleri ve kategori sayfaları ---------- */
+.grid4.latest5 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.grid4.latest5 > .story:nth-child(5n) { display: flex; }
+.grid4.cat5 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 1400px) { .grid4.cat5 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .grid4.latest5, .grid4.cat5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}

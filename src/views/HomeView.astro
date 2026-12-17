@@ -26,10 +26,10 @@ const PAGE_SIZE = 20;
 const olderCount = all.filter((h) => !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
 
-// "İlginizi Çekebilir": Son Haberler'in altında tek sıra (5 haber)
+// "İlginizi Çekebilir": Son Haberler'in altında tek sıra (4 haber)
 const used = new Set([...slideIds, ...feedIds]);
 const left = all.filter((h) => !used.has(h.id));
-const picks = (left.length >= 5 ? left : all).slice(0, 5);
+const picks = (left.length >= 4 ? left : all).slice(0, 4);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
@@ -76,7 +76,7 @@ const jsonLd = {
           </section>
 
           <div style="margin-top:28px">
-            <RandomPicks items={picks} excludeIds={[...used]} count={5} gridClass="latest5" />
+            <RandomPicks items={picks} excludeIds={[...used]} count={4} gridClass="latest5" />
           </div>
           </div>
 

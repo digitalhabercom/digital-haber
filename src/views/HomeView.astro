@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Slider from '../components/Slider.astro';
-import NewsCard from '../components/NewsCard.astro';
 import MostRead from '../components/MostRead.astro';
 import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE } from '../consts';
-import { getNews, getPopular, homeSets } from '../lib/news';
+import { getNews, getPopular, homeSets, catOf, haberUrl, img, fmtShort, tagSlug, tagUrl } from '../lib/news';
 import RandomPicks from '../components/RandomPicks.astro';
 import Pager from '../components/Pager.astro';
 import { langOf, T, ROUTES } from '../lib/i18n';
@@ -30,6 +29,17 @@ const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
 const used = new Set([...slideIds, ...feedIds]);
 const left = all.filter((h) => !used.has(h.id));
 const picks = (left.length >= 4 ? left : all).slice(0, 4);
+
+// Gündem şeridi: son 40 haberde en sık geçen 6 etiket (etiket sayfaları yalnızca Türkçe)
+const tagCount = new Map<string, { label: string; n: number }>();
+if (lang === 'tr') {
+  for (const h of all.slice(0, 40))
+    for (const label of h.data.tags) {
+      const slug = tagSlug(label);
+      if (slug) tagCount.set(slug, { label: tagCount.get(slug)?.label ?? label, n: (tagCount.get(slug)?.n ?? 0) + 1 });
+    }
+}
+const trends = [...tagCount.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 6);
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const jsonLd = {
@@ -60,6 +70,12 @@ const jsonLd = {
       <div class="home home--panel">
         <h1 class="sr-only">{lang === 'en' ? 'Technology News, AI and Cybersecurity' : 'Teknoloji Haberleri, Yapay Zeka ve Siber Güvenlik'}</h1>
         <div class="panel">
+        {trends.length > 0 && (
+          <nav class="trends" aria-label="Gündemdeki konular">
+            <strong>Gündemde</strong>
+            {trends.map(([slug, x]) => <a href={tagUrl(slug, lang)}>{x.label}</a>)}
+          </nav>
+        )}
         <div class="hero-band">
           <Slider items={slides} pool={all.slice(0, 24)} />
         </div>
@@ -71,9 +87,25 @@ const jsonLd = {
             <div class="sec-head">
               <h2 id="son-haberler">{t.latestNews}</h2>
             </div>
-            <div class="grid4 latest5">
-              {feed.map((h, i) => <NewsCard item={h} excerpt={false} eager={i < 4} />)}
-            </div>
+            <ul class="news-list">
+              {feed.map((h, i) => {
+                const c = catOf(h.data.category, lang);
+                return (
+                  <li>
+                    <a href={haberUrl(h.id, lang)}>
+                      <img src={img(h.data.image, 400)} alt="" width="160" height="100" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+                      <span class="nl-body">
+                        <span class="nl-title">{h.data.title}</span>
+                        <span class="nl-meta">
+                          <b style={`--c:${c.color}`}>{c.name}</b>
+                          <time datetime={h.data.date.toISOString()} data-rel>{fmtShort(h.data.date, lang)}</time>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
 
           <div style="margin-top:28px">
@@ -96,3 +128,25 @@ const jsonLd = {
     )
   }
 </Base>
+
+<style>
+  .trends { display: flex; align-items: center; gap: 22px; overflow-x: auto; white-space: nowrap; padding: 12px 0; font-weight: 600; font-size: 0.95rem; }
+  .trends strong { color: var(--brand); font-weight: 800; }
+  .trends a:hover { color: var(--brand); }
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { border-bottom: 1px solid var(--line); }
+  .news-list a { display: flex; gap: 16px; align-items: center; padding: 12px 0; }
+  .news-list img { width: 160px; height: 100px; flex: none; object-fit: cover; border-radius: 8px; }
+  .nl-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .nl-title { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+  .news-list a:hover .nl-title { color: var(--brand); }
+  .nl-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.875rem; color: var(--muted); }
+  .nl-meta b { color: var(--c); }
+  /* Koyu temada kategori renkleri okunaklı kalsın */
+  :global(:root[data-theme='dark']) .nl-meta b { color: var(--ink); }
+  @media (max-width: 600px) {
+    .news-list img { width: 108px; height: 76px; }
+    .news-list a { gap: 12px; }
+    .nl-title { font-size: 1rem; }
+  }
+</style>

@@ -1,36 +1,58 @@
 ---
-title: "WhatsApp'ta İki Adımlı Doğrulama Nasıl Açılır? Adım Adım Rehber"
-description: "WhatsApp hesabınızın başkasının eline geçmemesi için iki adımlı doğrulamayı açın. Kurulum yalnızca birkaç dakika sürüyor."
+title: WhatsApp'ta İki Adımlı Doğrulama Nasıl Açılır? Adım Adım Rehber
+description: WhatsApp hesabınızın başkasının eline geçmemesi iadımlı doğrulamayı açın. Kurulum yalnızca birkaç dakika sürüyor.
 date: 2026-11-16T22:45:00+03:00
 tur: haber
 featured: false
 popular: true
-category: "siber-guvenlik"
+category: siber-guvenlik
 ekKategoriler:
   - mobil
-tags: "whatsapp, iki adımlı doğrulama, hesap güvenliği, rehber"
-image: "https://images.unsplash.com/photo-1627673587924-179964288db6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=WhatsApp%20PIN&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30"
-imageAlt: "Akıllı telefon"
+tags: whatsapp, iki adımlı doğrulama, hesap güvenliği, rehber
+image: https://images.unsplash.com/photo-1627673587924-179964288db6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=WhatsApp%20PIN&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30
+imageAlt: Akıllı telefon
+updated: 2026-12-25T14:00:00+03:00
+source: 9to5Google
+sourceUrl: https://9to5google.com/2026/08/25/whatsapp-two-step-verification-codes-are-ditching-six-digit-pins-for-full-passwords/
 ---
-WhatsApp hesaplarının ele geçirilmesindeki en yaygın yol, doğrulama kodunun bir dolandırıcıya verilmesidir. İki adımlı doğrulama, koda ek olarak sizin belirlediğiniz bir PIN istediği için bu saldırıyı büyük ölçüde engeller.
 
-## Android'de nasıl açılır?
+WhatsApp'ta iki adımlı doğrulama, hesabınız başka bir telefonda açılmak istendiğinde SMS koduna ek olarak sizin belirlediğiniz bir şifrenin de sorulmasını sağlar. Biri SMS kodunuzu ele geçirse bile bu şifre olmadan işi çok zorlaşır.
 
-1. WhatsApp'ı açın, sağ üstteki üç noktaya dokunup Ayarlar'ı seçin.
-2. Hesap > İki adımlı doğrulama bölümüne girin.
-3. Etkinleştir'e dokunun.
-4. Altı haneli bir PIN belirleyin ve onaylayın.
-5. Unutma ihtimaline karşı bir e-posta adresi ekleyin ve doğrulayın.
+**Yenilik:** WhatsApp, Ağustos 2026'da 6 haneli PIN yerine harf ve rakam içeren bir şifreye geçeceğini duyurdu. Yenilik kademeli olarak dağıtıldığı için bazı telefonlarda hâlâ PIN ekranı görünebilir.
 
-## iPhone'da nasıl açılır?
+## Nasıl açılır?
 
-1. WhatsApp'ta sağ alttaki Ayarlar sekmesine girin.
-2. Hesap > İki adımlı doğrulama yolunu izleyin.
-3. Etkinleştir'e dokunun ve altı haneli PIN'i iki kez girin.
-4. Kurtarma e-postasını ekleyin.
+1. WhatsApp'ı güncelleyin.
+2. **Ayarlar**'a girin. Android'de sağ üstteki üç noktadan, iPhone'da alttaki Ayarlar sekmesinden ulaşırsınız.
+3. **Hesap > İki adımlı doğrulama** yolunu izleyin.
+4. **Etkinleştir**'e dokunun.
+5. Şifrenizi belirleyin. Yeni sistemde en az 8 karakter, en az bir harf ve bir rakam gerekir.
+6. Kurtarma için e-posta adresinizi ekleyin.
 
-## Dikkat etmeniz gerekenler
+## Eskiden PIN kurduysanız
 
-PIN'i doğum tarihi gibi tahmin edilebilir bir sayı yapmayın. PIN'i ve doğrulama kodunu kimseyle paylaşmayın; WhatsApp bunları sizden asla istemez. Ayrıca ayarlardaki bağlı cihazlar listesini arada kontrol edin ve tanımadığınız oturumları kapatın.
+Aynı menüye girin. Şifreye geçiş seçeneği görünüyorsa eski PIN'inizi şifreyle değiştirin.
 
-Menü adları uygulama sürümüne göre küçük farklar gösterebilir. Aynı yöntem Telegram ve Instagram gibi diğer hesaplarınız için de iyi bir alışkanlıktır.
+## Güvenli şifre nasıl seçilir?
+
+- Doğum tarihi, plaka ya da telefon numarası kullanmayın.
+- Başka hesaplarınızdaki şifreyi tekrar etmeyin.
+- Unutmamak için bir parola yöneticisine kaydedin.
+
+## Sık sorulan sorular
+
+### SMS kodunu isteyen biri olursa ne yapmalıyım?
+
+Vermeyin. Arayan tanıdığınız biri gibi görünse bile kodu ve şifrenizi kimseyle paylaşmayın.
+
+### Şifremi unutursam ne olur?
+
+E-posta eklediyseniz sıfırlama bağlantısı o adrese gönderilir. E-posta yoksa bir süre beklemeniz gerekebilir.
+
+### Geçiş anahtarı (passkey) aynı şey mi?
+
+Hayır. Geçiş anahtarı parmak izi, yüz tanıma ya da ekran kilidiyle doğrulama yapar. Telefonunuz destekliyorsa onu da açabilirsiniz.
+
+## Son kontrol
+
+Ayarlarda **Bağlı cihazlar** listesine bakın ve tanımadığınız oturumları kapatın.

@@ -1806,3 +1806,24 @@ body { margin-inline: auto; }
   will-change: transform;
   image-rendering: auto;
 }
+
+/* === Kırmızı-beyaz tema (yalnızca açık tema). Geri almak için bu satırdan sonrasını silin. === */
+:root:root:root:not([data-theme='dark']) .masthead,:root:root:root:not([data-theme='dark']) .masthead>*{background:#fff!important}
+:root:root:root:not([data-theme='dark']) .nav,:root:root:root:not([data-theme='dark']) .nav-in{background:#fff!important}
+:root:root:root:not([data-theme='dark']) .nav{border-bottom:3px solid transparent!important;border-image:linear-gradient(90deg,#d5121e,#d5121e) 1!important}
+:root:root:root:not([data-theme='dark']) .logo .logo-mark svg .bg{fill:#d5121e}
+:root:root:root:not([data-theme='dark']) .logo .logo-text b{color:#d5121e}
+:root:root:root:not([data-theme='dark']) .sec-head h2::before,:root:root:root:not([data-theme='dark']) .side>section h2::before{content:"";display:inline-block;width:6px;height:.9em;margin-right:10px;border-radius:3px;background:linear-gradient(#d5121e,#d5121e);vertical-align:-.08em}
+:root:root:root:not([data-theme='dark']) .mostread li::before{color:#d5121e!important}:root:root:root:not([data-theme='dark']){--bg:#f2f2f4;--surface:#fff;--ink:#141414;--brand:#d5121e;--accent:#d5121e;--brand-dark:#a80e17;--tint:#fdeaea}
+:root:root:not([data-theme='dark']) body:has(.panel){background:#f2f2f4!important}
+:root:root:not([data-theme='dark']) .hero-band::before{display:none}
+:root:root:root:not([data-theme='dark']) .masthead,:root:root:root:not([data-theme='dark']) .masthead>*{background:#fff!important}
+:root:root:root:not([data-theme='dark']) .logo .logo-text{color:#141414}
+:root:root:root:not([data-theme='dark']) .logo .logo-text b{color:#d5121e}
+:root:root:root:not([data-theme='dark']) .nav,:root:root:root:not([data-theme='dark']) .nav-in{background:#d5121e!important;border-image:none!important;border:0!important}
+:root:root:root:not([data-theme='dark']) .nav a{color:#fff!important}
+:root:root:root:not([data-theme='dark']) .masthead button,:root:root:root:not([data-theme='dark']) .masthead .icon-btn{border:1px solid #ddd}
+:root:root:root:not([data-theme='dark']) .masthead button svg,:root:root:root:not([data-theme='dark']) .masthead a:not(.logo){color:#141414!important}
+:root:root:root:not([data-theme='dark']) .masthead button:not([type=submit]) svg{filter:brightness(0)}
+:root:root:root:not([data-theme='dark']) .masthead button:not([type=submit]),:root:root:root:not([data-theme='dark']) .masthead button:not([type=submit]) *{color:#141414!important}
+:root:root:root:not([data-theme='dark']) .grid4.latest5 .story .cat{display:block!important;color:#d5121e;font-weight:800;font-size:.8rem}

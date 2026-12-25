@@ -58,6 +58,7 @@ const jsonLd = {
       <p class="empty">{t.empty}</p>
     ) : (
       <div class="home home--panel">
+        <h1 class="sr-only">{lang === 'en' ? 'Technology News, AI and Cybersecurity' : 'Teknoloji Haberleri, Yapay Zeka ve Siber Güvenlik'}</h1>
         <div class="panel">
         <div class="hero-band">
           <Slider items={slides} pool={all.slice(0, 24)} />

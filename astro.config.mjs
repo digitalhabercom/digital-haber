@@ -5,5 +5,5 @@ import rehypeCallouts from './scripts/rehype-callouts.mjs';
 export default defineConfig({
   site: 'https://www.digitalhaber.com',
   markdown: { rehypePlugins: [rehypeCallouts] },
-  integrations: [sitemap({ filter: (page) => !page.includes('/arama') && !page.includes('/kaydedilenler') })],
+  integrations: [sitemap({ filter: (page) => !page.includes('/arama') && !page.includes('/kaydedilenler') && !page.includes('/etiket/') })],
 });

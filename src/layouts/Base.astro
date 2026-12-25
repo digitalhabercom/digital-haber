@@ -131,7 +131,7 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
       href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap"
       rel="stylesheet"
     />
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={t.locale} />

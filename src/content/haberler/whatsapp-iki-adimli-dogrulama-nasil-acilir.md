@@ -4,7 +4,7 @@ tur: haber
 category: siber-guvenlik
 ekKategoriler:
   - mobil
-image: https://images.unsplash.com/photo-1627673587924-179964288db6?q=80&w=1600&h=1000&auto=format&fit=crop&txt=WhatsApp%20PIN&txt-size=130&txt-color=ffffff&txt-align=middle%2Ccenter&txt-font=sans-serif%2Cbold&txt-shad=30
+image: /uploads/whatsapp-iki-adimli-dogrulama-kapak.jpg
 imageAlt: Akıllı telefon
 imageCaption: ''
 imageCredit: ''

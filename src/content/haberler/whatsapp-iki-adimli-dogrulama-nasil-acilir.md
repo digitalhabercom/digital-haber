@@ -14,7 +14,7 @@ featured: false
 popular: true
 draft: false
 tags: whatsapp, iki adımlı doğrulama, hesap güvenliği, rehber, whatsapp, iki adımlı doğrulama, hesap güvenliği, passkey, rehber
-updated: 2026-12-25T14:00:00+03:00
+updated: 2026-12-25T13:46:00+03:00
 source: 9to5Google
 sourceUrl: https://9to5google.com/2026/08/25/whatsapp-two-step-verification-codes-are-ditching-six-digit-pins-for-full-passwords/
 dil: tr

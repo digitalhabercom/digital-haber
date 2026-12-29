@@ -1,20 +1,27 @@
 ---
-title: "Bellek Krizi Büyüyor: PC Sevkiyatı 2027’de 2005’ten Beri En Düşüğe İnebilir"
-description: "IDC’ye göre yapay zeka kaynaklı bellek krizi PC ve telefon sevkiyatlarını düşürecek, fiyatlar artmaya devam edecek."
-date: 2026-12-29T08:40:00+03:00
-category: "donanim"
-ekKategoriler: ["yapay-zeka", "mobil"]
-tags: "ram fiyatları, bellek krizi, bilgisayar fiyatları, telefon fiyatları, idc, yapay zeka"
-image: "https://unsplash.com/photos/czES9OmWmHU/download?force=true&w=1600"
-imageAlt: "Masada duran RAM modülleri ve bilgisayar parçaları"
-imageCaption: "Temsili görsel: RAM modülleri"
-imageCredit: "Yuriy Vertikov / Unsplash"
+title: 'Bellek Krizi Büyüyor: PC Sevkiyatı 2027’de 2005’ten Beri En Düşüğe İnebilir'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114833-pc-shipments-headed-their-lowest-level-since-2005.html"
+category: donanim
+ekKategoriler:
+  - yapay-zeka
+  - mobil
+image: https://unsplash.com/photos/czES9OmWmHU/download?force=true&w=1600
+imageAlt: ''
+imageCaption: ''
+imageCredit: Yuriy Vertikov / Unsplash
+date: 2026-12-29T08:40:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: ram fiyatları, bellek krizi, bilgisayar fiyatları, telefon fiyatları, idc, yapay zeka
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114833-pc-shipments-headed-their-lowest-level-since-2005.html
 dil: tr
+description: IDC’ye göre yapay zeka kaynaklı bellek krizi PC ve telefon sevkiyatlarını düşürecek, fiyatlar artmaya devam edecek.
 ---
+
 Araştırma şirketi IDC’nin Aralık ayında aktarılan tahmini, yeni bilgisayar veya telefon almayı düşünenler için pek iç açıcı değil. PC sevkiyatının 2026’da yüzde 13,9, 2027’de yüzde 11,2 düşmesi bekleniyor. Sayı 2026’da 255 milyon, 2027’de **227 milyon** olabilir; bu 2005’ten bu yana en düşük yıllık toplam demek.
 
 ## Telefonlarda da tablo benzer

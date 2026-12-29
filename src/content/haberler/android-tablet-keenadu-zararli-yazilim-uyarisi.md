@@ -1,20 +1,26 @@
 ---
-title: "Ucuz Android Tabletlerde Fabrikadan Virüs: Almanya Kullanıcıları Uyarıyor"
-description: "Keenadu zararlısı bazı ucuz Android cihazlara kutudan çıkmadan yerleşiyor. Almanya etkilenen tabletlere uyarı gönderiyor."
-date: 2026-12-29T08:35:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["mobil"]
-tags: "android, keenadu, triada, zararlı yazılım, ucuz tablet, mobil güvenlik"
-image: "https://unsplash.com/photos/-16na5rDDRk/download?force=true&w=1600"
-imageAlt: "Elde tutulan siyah Android akıllı telefon"
-imageCaption: "Temsili görsel: Android cihaz"
-imageCredit: "Unsplash"
+title: 'Ucuz Android Tabletlerde Fabrikadan Virüs: Almanya Kullanıcıları Uyarıyor'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115025-germany-sending-warnings-infected-android-tablets-pre-installed.html"
+category: siber-guvenlik
+ekKategoriler:
+  - mobil
+image: https://unsplash.com/photos/-16na5rDDRk/download?force=true&w=1600
+imageAlt: Elde tutulan siyah Android akıllı telefon
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:35:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: android, keenadu, triada, zararlı yazılım, ucuz tablet, mobil güvenlik
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115025-germany-sending-warnings-infected-android-tablets-pre-installed.html
 dil: tr
+description: Keenadu zararlısı bazı ucuz Android cihazlara kutudan çıkmadan yerleşiyor. Almanya etkilenen tabletlere uyarı gönderiyor.
 ---
+
 Yeni aldığınız bir tablet, kutusunu açtığınızda zararlı yazılım taşıyor olabilir. Almanya Federal Bilgi Güvenliği Dairesi (BSI), **Keenadu** zararlısının dağıtıcılarıyla ilişkili sunuculara bağlanan ucuz tabletlere uyarı gönderiyor.
 
 ## Uyarı nasıl görünüyor?

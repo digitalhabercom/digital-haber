@@ -1,20 +1,26 @@
 ---
-title: "Google Gemini Helium’u Tanıttı: Daha Az Kaynakla Daha Hızlı Yapay Zeka"
-description: "Google’ın yeni modeli Gemini Helium yoğun işler ve paralel ajanlar için tasarlandı; daha az çıktı tokeniyle benzer skor vadediyor."
-date: 2026-12-29T12:50:00+03:00
-category: "yapay-zeka"
-ekKategoriler: ["yazilim"]
-tags: "gemini helium, google gemini, yeni yapay zeka modeli, yapay zeka ajanları, kodlama yapay zekası, google ai"
-image: "https://images.unsplash.com/photo-1757484965213-8393e82789fe?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "Google Gemini Helium’u Tanıttı – Parlayan soyut çizgiler"
-imageCaption: "Temsili görsel: Parlayan soyut çizgiler"
-imageCredit: "Unsplash"
+title: 'Google Gemini Helium’u Tanıttı: Daha Az Kaynakla Daha Hızlı Yapay Zeka'
 tur: haber
-source: "AI News (Arrow) ve TECH SHOW"
-sourceUrl: "https://arrow-ai.us/blog/ai-news-december-2026/"
+category: yapay-zeka
+ekKategoriler:
+  - yazilim
+image: https://images.unsplash.com/photo-1757484965213-8393e82789fe?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: Google Gemini Helium’u Tanıttı – Parlayan soyut çizgiler
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T12:50:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: gemini helium, google gemini, yeni yapay zeka modeli, yapay zeka ajanları, kodlama yapay zekası, google ai
+updated: ''
+source: AI News (Arrow) ve TECH SHOW
+sourceUrl: https://arrow-ai.us/blog/ai-news-december-2026/
 dil: tr
+description: Google’ın yeni modeli Gemini Helium yoğun işler ve paralel ajanlar için tasarlandı; daha az çıktı tokeniyle benzer skor vadediyor.
 ---
+
 Yapay zeka yarışı yalnızca “en zeki model” üzerinden yürümüyor; artık maliyet ve hız da aynı derecede önemli. Google’ın 18 Aralık’ta tanıttığı **Gemini Helium** tam bu noktayı hedefliyor.
 
 ## Ne için tasarlandı?

@@ -1,20 +1,25 @@
 ---
-title: "NASA’nın Roman Teleskobundan İlk Görüntüler: Tek Karede 604 Milyon Piksel"
-description: "NASA’nın Nancy Grace Roman Uzay Teleskobu ilk görüntülerini yayınladı. Karanlık madde ve ötegezegen avı başlıyor."
-date: 2026-12-29T08:45:00+03:00
-category: "bilim"
-ekKategoriler: []
-tags: "nasa, roman uzay teleskobu, uzay, galaksi, karanlık madde, ötegezegen, hubble"
-image: "https://unsplash.com/photos/CzigtQ8gPi4/download?force=true&w=1600"
-imageAlt: "Yıldızlar ve renkli bulutsudan oluşan derin uzay görüntüsü"
-imageCaption: "Temsili görsel: NASA arşivinden bulutsu (Roman görüntüsü değildir)"
-imageCredit: "NASA / Unsplash"
+title: 'NASA’nın Roman Teleskobundan İlk Görüntüler: Tek Karede 604 Milyon Piksel'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114886-nasa-roman-telescope-releases-first-images-they-enormous.html"
+category: bilim
+ekKategoriler: []
+image: https://unsplash.com/photos/CzigtQ8gPi4/download?force=true&w=1600
+imageAlt: Yıldızlar ve renkli bulutsudan oluşan derin uzay görüntüsü
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:45:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: nasa, roman uzay teleskobu, uzay, galaksi, karanlık madde, ötegezegen, hubble
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114886-nasa-roman-telescope-releases-first-images-they-enormous.html
 dil: tr
+description: NASA’nın Nancy Grace Roman Uzay Teleskobu ilk görüntülerini yayınladı. Karanlık madde ve ötegezegen avı başlıyor.
 ---
+
 NASA’nın Nancy Grace Roman Uzay Teleskobu ilk görüntülerini paylaştı. İki galaksiyi gösteren bir kare dokuz saatte çekildi ve **604 milyon piksel** içeriyor. 4,3 milyar dolarlık gözlemevinin gücü, tek pozda gökyüzünün çok büyük bir bölümünü yakalayabilmesinde.
 
 ## Hubble’dan farkı ne?

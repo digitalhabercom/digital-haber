@@ -1,20 +1,26 @@
 ---
-title: "Microsoft Exchange Sunucularında Sıfır Gün Alarmı: Yöneticiler Dikkat"
-description: "Outlook Web Access kullanıcılarını hedefleyen kritik Exchange açığı saldırılarda kullanıldı. Microsoft geçici önlem yayımladı."
-date: 2026-12-29T12:00:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["yazilim"]
-tags: "exchange server açığı, owa güvenlik, CVE-2026-145693, microsoft sıfır gün, e-posta sunucusu güvenliği, sistem yöneticisi"
-image: "https://images.unsplash.com/photo-1762163516269-3c143e04175c?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "Microsoft Exchange Sunucularında Sıfır Gün Alarmı – Yeşil ışıklı sunucu kabini"
-imageCaption: "Temsili görsel: Yeşil ışıklı sunucu kabini"
-imageCredit: "Unsplash"
+title: 'Microsoft Exchange Sunucularında Sıfır Gün Alarmı: Yöneticiler Dikkat'
 tur: haber
-source: "BleepingComputer"
-sourceUrl: "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+category: siber-guvenlik
+ekKategoriler:
+  - yazilim
+image: https://images.unsplash.com/photo-1762163516269-3c143e04175c?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: Microsoft Exchange Sunucularında Sıfır Gün Alarmı – Yeşil ışıklı sunucu kabini
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T12:00:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: exchange server açığı, owa güvenlik, CVE-2026-145693, microsoft sıfır gün, e-posta sunucusu güvenliği, sistem yöneticisi
+updated: ''
+source: BleepingComputer
+sourceUrl: https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/
 dil: tr
+description: Outlook Web Access kullanıcılarını hedefleyen kritik Exchange açığı saldırılarda kullanıldı. Microsoft geçici önlem yayımladı.
 ---
+
 Kendi e-posta sunucusunu işleten kurumların acilen kontrol etmesi gereken bir uyarı var. Microsoft, 6 Aralık’ta **Exchange Server**’daki kritik bir sıfır gün açığı için geçici koruma adımlarını paylaştı. Açık saldırılarda kullanılmış durumda.
 
 ## Sorun ne?

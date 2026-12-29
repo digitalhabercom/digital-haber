@@ -1,20 +1,26 @@
 ---
-title: "Steam Deck Satışları Çakıldı: 2026’da Yüzde 76 Düşüş Tahmini"
-description: "Fiyat artışı ve parça sıkıntısı Valve’ın el konsolunu vurdu. Tahminlere göre Steam Deck satışları 2026’da yüzde 76 geriledi."
-date: 2026-12-29T08:00:00+03:00
-category: "oyun"
-ekKategoriler: ["donanim"]
-tags: "steam deck, valve, el konsolu, steam deck fiyatı, pc oyun, bellek krizi"
-image: "https://unsplash.com/photos/zmqes6OO7R4/download?force=true&w=1600"
-imageAlt: "Steam Deck el konsolu yakın çekim"
-imageCaption: "Temsili görsel: el konsolu"
-imageCredit: "Petar / Unsplash"
+title: 'Steam Deck Satışları Çakıldı: 2026’da Yüzde 76 Düşüş Tahmini'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115120-steam-deck-sales-down-76-year-after-300.html"
+category: oyun
+ekKategoriler:
+  - donanim
+image: https://unsplash.com/photos/zmqes6OO7R4/download?force=true&w=1600
+imageAlt: Steam Deck el konsolu yakın çekim
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:00:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: steam deck, valve, el konsolu, steam deck fiyatı, pc oyun, bellek krizi
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115120-steam-deck-sales-down-76-year-after-300.html
 dil: tr
+description: Fiyat artışı ve parça sıkıntısı Valve’ın el konsolunu vurdu. Tahminlere göre Steam Deck satışları 2026’da yüzde 76 geriledi.
 ---
+
 PC oyunculuğunu cebe sığdıran Steam Deck için 2026 zor bir yıl oldu. Oyun sitesi Boiling Steam’in tahminlerine göre cihaz, Aralık başına kadar yaklaşık **270 bin adet** sattı. 2025’in tamamında bu rakam yaklaşık 1,1 milyondu. Yani ortada yüzde 76’lık bir düşüş var.
 
 ## Bu rakamlar nereden geliyor?

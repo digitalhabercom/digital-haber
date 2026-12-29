@@ -1,20 +1,27 @@
 ---
-title: "Sony, PlayStation Verilerinizle Yapay Zeka Eğitebilecek"
-description: "Sony’nin yeni gizlilik politikası kişisel verilerin yapay zeka eğitiminde kullanılmasına izin veriyor. İşte bilmeniz gerekenler."
-date: 2026-12-29T08:15:00+03:00
-category: "oyun"
-ekKategoriler: ["yapay-zeka", "siber-guvenlik"]
-tags: "sony, playstation, ps5, gizlilik politikası, yapay zeka eğitimi, kişisel veri"
-image: "https://unsplash.com/photos/K9SckAufIg8/download?force=true&w=1600"
-imageAlt: "Masa üzerinde PlayStation 5 DualSense oyun kumandası"
-imageCaption: "Temsili görsel: DualSense kumanda"
-imageCredit: "Rafal Jedrzejek / Unsplash"
+title: Sony, PlayStation Verilerinizle Yapay Zeka Eğitebilecek
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115119-sony-new-privacy-policy-train-ai-playstation-data.html"
+category: oyun
+ekKategoriler:
+  - yapay-zeka
+  - siber-guvenlik
+image: https://unsplash.com/photos/K9SckAufIg8/download?force=true&w=1600
+imageAlt: Masa üzerinde PlayStation 5 DualSense oyun kumandası
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:15:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: sony, playstation, ps5, gizlilik politikası, yapay zeka eğitimi, kişisel veri
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115119-sony-new-privacy-policy-train-ai-playstation-data.html
 dil: tr
+description: Sony’nin yeni gizlilik politikası kişisel verilerin yapay zeka eğitiminde kullanılmasına izin veriyor. İşte bilmeniz gerekenler.
 ---
+
 Noel döneminde PlayStation kullanıcılarına gelen bir e-posta tartışma başlattı. E-postanın işaret ettiği yeni gizlilik politikası, Sony’nin oyuncuların kişisel bilgilerini **yapay zeka ve makine öğrenimi modellerini geliştirmek ve eğitmek** için kullanabileceğini söylüyor. Politikadaki gizlilik seçenekleri arasında yapay zeka eğitiminden çıkma seçeneği bulunmuyor.
 
 ## Üç aydır yürürlükteymiş

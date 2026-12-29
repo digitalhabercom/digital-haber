@@ -10,7 +10,7 @@ imageCredit: Rodrigo Rodrigues / Unsplash
 date: 2026-12-29T09:30:00+03:00
 author: ''
 featured: true
-popular: true
+popular: false
 draft: false
 tags: path of exile 2, poe 2, path of exile 2 ücretsiz, poe 2 rehber, poe 2 sistem gereksinimleri, poe 2 sınıflar, poe 2 1.0, ücretsiz oyunlar, arpg, poe 2 indir
 updated: ''

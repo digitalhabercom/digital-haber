@@ -1,20 +1,26 @@
 ---
-title: "RTX 3070 Ti Geri mi Dönüyor? Ekran Kartı Sıkıntısında Eski Model İddiası"
-description: "İddiaya göre Nvidia, ekran kartı kıtlığı nedeniyle beş yıllık RTX 3070 Ti’yi yeniden üretime alabilir."
-date: 2026-12-29T11:50:00+03:00
-category: "donanim"
-ekKategoriler: ["oyun"]
-tags: "rtx 3070 ti, nvidia ekran kartı, ekran kartı fiyatları 2027, rtx 3060, gpu krizi, oyuncu bilgisayarı"
-image: "https://images.unsplash.com/photo-1741392075937-bb51b543aa18?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "RTX 3070 Ti Geri mi Dönüyor? Ekran Kartı Sıkıntısında Eski Model İddiası – Bilgisayara takılı ekran kartı"
-imageCaption: "Temsili görsel: Bilgisayara takılı ekran kartı"
-imageCredit: "Unsplash"
+title: RTX 3070 Ti Geri mi Dönüyor? Ekran Kartı Sıkıntısında Eski Model İddiası
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114913-nvidia-could-bring-back-rtx-3070-ti-gpu.html"
+category: donanim
+ekKategoriler:
+  - oyun
+image: https://images.unsplash.com/photo-1741392075937-bb51b543aa18?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: RTX 3070 Ti Geri mi Dönüyor? Ekran Kartı Sıkıntısında Eski Model İddiası – Bilgisayara takılı ekran kartı
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T11:50:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: rtx 3070 ti, nvidia ekran kartı, ekran kartı fiyatları 2027, rtx 3060, gpu krizi, oyuncu bilgisayarı
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114913-nvidia-could-bring-back-rtx-3070-ti-gpu.html
 dil: tr
+description: İddiaya göre Nvidia, ekran kartı kıtlığı nedeniyle beş yıllık RTX 3070 Ti’yi yeniden üretime alabilir.
 ---
+
 Ekran kartı piyasasındaki tuhaflık yeni bir boyut kazandı. Çin kaynaklı bir söylentiye göre Nvidia, beş yıldan uzun süre önce çıkan **RTX 3070 Ti’yi** yeniden üretecek.
 
 ## İddianın ayrıntıları

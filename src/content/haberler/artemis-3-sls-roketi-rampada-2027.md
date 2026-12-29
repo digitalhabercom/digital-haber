@@ -1,20 +1,25 @@
 ---
-title: "Artemis III Roketi Rampada: NASA 2027 Uçuşu İçin Geri Sayımda"
-description: "Artemis III’ün SLS roketi yakıt testi için 39B rampasına taşındı. Mürettebatlı görev 2027’de Dünya yörüngesinde uçacak."
-date: 2026-12-29T12:20:00+03:00
-category: "bilim"
-ekKategoriler: []
-tags: "artemis 3, nasa, sls roketi, ay görevi, uzay haberleri 2027, orion kapsülü"
-image: "https://unsplash.com/photos/Ptd-iTdrCJM/download?force=true&w=1600"
-imageAlt: "Artemis III Roketi Rampada – Gündüz havalanan bir roket"
-imageCaption: "Temsili görsel: Gündüz havalanan bir roket"
-imageCredit: "SpaceX / Unsplash"
+title: 'Artemis III Roketi Rampada: NASA 2027 Uçuşu İçin Geri Sayımda'
 tur: haber
-source: "Space.com"
-sourceUrl: "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026"
+category: bilim
+ekKategoriler: []
+image: https://unsplash.com/photos/Ptd-iTdrCJM/download?force=true&w=1600
+imageAlt: Artemis III Roketi Rampada – Gündüz havalanan bir roket
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T12:20:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: artemis 3, nasa, sls roketi, ay görevi, uzay haberleri 2027, orion kapsülü
+updated: ''
+source: Space.com
+sourceUrl: https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026
 dil: tr
+description: Artemis III’ün SLS roketi yakıt testi için 39B rampasına taşındı. Mürettebatlı görev 2027’de Dünya yörüngesinde uçacak.
 ---
+
 NASA’nın dev Ay roketi yeniden yollarda. Artemis III göreviyle uçacak **Space Launch System (SLS)**, 28 Aralık’ta Kennedy Uzay Merkezi’ndeki 39B fırlatma rampasına taşınmaya başladı.
 
 ## Bu kez amaç test

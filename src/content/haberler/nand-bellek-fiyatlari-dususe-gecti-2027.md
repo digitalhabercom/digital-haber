@@ -1,20 +1,25 @@
 ---
-title: "SSD ve Bellekte Ucuzlama Umudu: NAND Fiyatı İki Yıl Sonra İlk Kez Düştü"
-description: "Telefon ve bellek kartlarında kullanılan NAND çiplerinde fiyatlar geriledi. Analistler bellek krizinin daha erken bitebileceğini düşünüyor."
-date: 2026-12-29T10:30:00+03:00
-category: "donanim"
-ekKategoriler: []
-tags: "ssd fiyatları, nand flash, ram fiyatları 2027, bellek krizi, ssd ne zaman ucuzlayacak, donanım fiyatları"
-image: "https://unsplash.com/photos/czES9OmWmHU/download?force=true&w=1600"
-imageAlt: "SSD ve Bellekte Ucuzlama Umudu – Masada duran RAM modülleri ve bilgisayar parçaları"
-imageCaption: "Temsili görsel: Masada duran RAM modülleri ve bilgisayar parçaları"
-imageCredit: "Yuriy Vertikov / Unsplash"
+title: 'SSD ve Bellekte Ucuzlama Umudu: NAND Fiyatı İki Yıl Sonra İlk Kez Düştü'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114889-memory-chip-prices-begin-fall-questions-mount-over.html"
+category: donanim
+ekKategoriler: []
+image: https://unsplash.com/photos/czES9OmWmHU/download?force=true&w=1600
+imageAlt: SSD ve Bellekte Ucuzlama Umudu – Masada duran RAM modülleri ve bilgisayar parçaları
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T10:30:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: ssd fiyatları, nand flash, ram fiyatları 2027, bellek krizi, ssd ne zaman ucuzlayacak, donanım fiyatları
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114889-memory-chip-prices-begin-fall-questions-mount-over.html
 dil: tr
+description: Telefon ve bellek kartlarında kullanılan NAND çiplerinde fiyatlar geriledi. Analistler bellek krizinin daha erken bitebileceğini düşünüyor.
 ---
+
 Bilgisayar toplamayı erteleyenler için nihayet olumlu bir haber var. Telefonlarda kullanılan bir NAND çipinin sözleşme fiyatı, yaklaşık iki yıl sonra ilk kez **düştü**. Araştırma şirketi DRAMeXchange, bellek kartı ve USB belleklerde kullanılan referans NAND çipinde Kasım düşüşünü yaklaşık yüzde 8 olarak açıkladı.
 
 ## Analistler ne bekliyor?

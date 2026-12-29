@@ -1,40 +1,22 @@
 ---
-import { catOf, descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
   items: Haber[];
-  pool?: Haber[]; // sürmanşet ve yan haberler buradan, sırayla seçilir
+  pool?: Haber[]; // yan kutular için rastgele seçilecek haber havuzu
 }
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
-// Manşette olmayan en yeni 6 haber: ilk 2'si sağda, sonraki 4'ü üstte
-const rest = pool.filter((h) => !items.some((x) => x.id === h.id));
-const side = rest.slice(0, 2);
-const top = rest.slice(2, 6);
-const cat = (h: Haber) => catOf(h.data.category, lang);
+const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title }));
 ---
 
-<section class="mans" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
-  <div class="surmanset">
-    {
-      top.map((h) => (
-        <a class="kart" href={haberUrl(h.id, lang)}>
-          <img src={img(h.data.image, 640)} alt="" width="640" height="400" decoding="async" />
-          <span class="golge" />
-          <span class="yazi">
-            <span class="tag" style={`--c:${cat(h).color}`}>{cat(h).name}</span>
-            <b>{h.data.title}</b>
-          </span>
-        </a>
-      ))
-    }
-  </div>
-  <div class="hero-stage buyuk">
+<section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
+  <div class="hero-stage mos-main">
     {
       items.map((h, i) => (
-        <a class:list={['hero-slide', { active: i === 0 }]} href={haberUrl(h.id, lang)}>
+        <a class:list={['hero-slide', { active: i === 0 }]} href={haberUrl(h.id, lang)} data-img={img(h.data.image, 640)} data-title={h.data.title}>
           <img
             src={img(h.data.image, 1200)}
             alt={h.data.imageAlt ?? h.data.title}
@@ -46,7 +28,6 @@ const cat = (h: Haber) => catOf(h.data.category, lang);
           />
           <div class="hero-shade" />
           <div class="hero-copy">
-            <span class="tag" style={`--c:${cat(h).color}`}>{cat(h).name}</span>
             <h2>{h.data.title}</h2>
             <p>{descOf(h)}</p>
             <div class="meta">
@@ -65,16 +46,14 @@ const cat = (h: Haber) => catOf(h.data.category, lang);
       </button>
     </div>
   </div>
-  <div class="yan">
+
+  <div class="mos-side" data-pool={JSON.stringify(poolData)}>
     {
-      side.map((h) => (
-        <a class="kart" href={haberUrl(h.id, lang)}>
-          <img src={img(h.data.image, 640)} alt="" width="640" height="400" decoding="async" />
-          <span class="golge" />
-          <span class="yazi">
-            <span class="tag" style={`--c:${cat(h).color}`}>{cat(h).name}</span>
-            <b>{h.data.title}</b>
-          </span>
+      items.slice(1, 5).map((h) => (
+        <a class="mt" href={haberUrl(h.id, lang)}>
+          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="eager" decoding="async" />
+          <i />
+          <b>{h.data.title}</b>
         </a>
       ))
     }
@@ -85,15 +64,55 @@ const cat = (h: Haber) => catOf(h.data.category, lang);
   const root = document.getElementById('hero');
   if (root) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const DELAY = 6500;
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
+    const DELAY = 3500;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let i = 0;
     let timer: number | undefined;
 
+    // Yan karolar: her sayfa yenilemesinde havuzdan rastgele 4 haber (büyük manşettekiler hariç)
+    type P = { h: string; i: string; t: string };
+    const side = root.querySelector<HTMLElement>('.mos-side');
+    let pool: P[] = [];
+    try { pool = JSON.parse(side?.dataset.pool || '[]'); } catch { pool = []; }
+    const heroHref = () => slides[i]?.getAttribute('href') || '';
+    const shuffle = <T,>(a: T[]) => {
+      for (let k = a.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [a[k], a[j]] = [a[j], a[k]];
+      }
+      return a;
+    };
+    let picked: P[] = shuffle(pool.filter((p) => p.h !== heroHref())).slice(0, tiles.length);
+    const render = () => {
+      tiles.forEach((tile, k) => {
+        const d = picked[k];
+        if (!d) return;
+        tile.setAttribute('href', d.h);
+        const im = tile.querySelector('img');
+        if (im && im.getAttribute('src') !== d.i) im.setAttribute('src', d.i);
+        const b = tile.querySelector('b');
+        if (b) b.textContent = d.t;
+      });
+    };
+    const fillTiles = () => {
+      if (pool.length <= tiles.length) return;
+      // Manşete gelen haber yan kutularda da varsa, kullanılmayan başka bir haberle değiştir
+      const cur = heroHref();
+      picked = picked.map((p) => {
+        if (p.h !== cur) return p;
+        const spare = pool.filter((q) => q.h !== cur && !picked.some((x) => x.h === q.h));
+        return spare.length ? spare[Math.floor(Math.random() * spare.length)] : p;
+      });
+      render();
+    };
+    if (pool.length > tiles.length) render();
+
     const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      fillTiles();
     };
     const stop = () => {
       if (timer) window.clearInterval(timer);
@@ -127,33 +146,3 @@ const cat = (h: Haber) => catOf(h.data.category, lang);
     play();
   }
 </script>
-
-<style>
-  .mans { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 8px; margin-bottom: 8px; }
-  .surmanset { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .yan { display: grid; grid-template-rows: 1fr 1fr; gap: 8px; }
-  .mans .buyuk { width: 100%; height: clamp(300px, 25vw, 380px); max-height: none; min-height: 0; aspect-ratio: auto; border-radius: 6px; }
-  .mans .hero-slide { padding: 26px 28px; }
-  .mans .hero-copy h2 { margin: 10px 0 8px; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.15; }
-  .mans .hero-copy p { margin-bottom: 8px; font-size: 1.0625rem; }
-  .kart { position: relative; display: block; overflow: hidden; border-radius: 6px; background: #21232e; min-height: 0; }
-  .kart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .surmanset .kart { height: 120px; }
-  .golge { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 24, .96), rgba(10, 14, 24, .6) 50%, rgba(10, 14, 24, 0) 85%); }
-  .yazi { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; color: #fff; }
-  .yazi b { font-size: .9375rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .yan .yazi b { font-size: 1.125rem; }
-  .kart:hover b { text-decoration: underline; }
-  .tag { display: inline-block; align-self: flex-start; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 700; color: #fff; background: color-mix(in srgb, var(--c, #0f6fb3) 75%, #000); }
-  @media (max-width: 980px) {
-    .mans { grid-template-columns: minmax(0, 1fr); }
-    .mans .buyuk { order: -1; height: auto; aspect-ratio: 16 / 11; }
-    .surmanset { grid-template-columns: 1fr 1fr; }
-    .surmanset .kart { height: 160px; }
-    .surmanset .yazi b { font-size: .875rem; -webkit-line-clamp: 4; }
-    .yan { grid-template-columns: 1fr 1fr; grid-template-rows: 150px; }
-    .yan .yazi b { font-size: .9375rem; }
-    .mans .hero-slide { padding: 16px; }
-    .mans .hero-copy p { display: none; }
-  }
-</style>

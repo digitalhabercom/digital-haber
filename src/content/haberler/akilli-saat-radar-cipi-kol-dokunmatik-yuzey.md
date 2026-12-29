@@ -1,20 +1,26 @@
 ---
-title: "Akıllı Saatte Yeni Dönem: Radar Çipi Kolunuzu Dokunmatik Yüzeye Çeviriyor"
-description: "Araştırmacıların geliştirdiği EpiPad, küçük bir radar çipiyle ön kolu akıllı saat için dokunmatik yüzeye dönüştürüyor."
-date: 2026-12-29T08:30:00+03:00
-category: "akilli-cihazlar"
-ekKategoriler: ["bilim"]
-tags: "akıllı saat, giyilebilir teknoloji, radar sensör, epipad, smartwatch, dokunmatik yüzey"
-image: "https://unsplash.com/photos/WLOCr03nGr0/download?force=true&w=1600"
-imageAlt: "Bileğindeki akıllı saatin ekranına dokunan kişi"
-imageCaption: "Temsili görsel: akıllı saat kullanımı"
-imageCredit: "Unsplash"
+title: 'Akıllı Saatte Yeni Dönem: Radar Çipi Kolunuzu Dokunmatik Yüzeye Çeviriyor'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114843-tiny-radar-chip-turns-forearm-multitouch-trackpad-watch.html"
+category: akilli-cihazlar
+ekKategoriler:
+  - bilim
+image: https://unsplash.com/photos/WLOCr03nGr0/download?force=true&w=1600
+imageAlt: Bileğindeki akıllı saatin ekranına dokunan kişi
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:30:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: akıllı saat, giyilebilir teknoloji, radar sensör, epipad, smartwatch, dokunmatik yüzey
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114843-tiny-radar-chip-turns-forearm-multitouch-trackpad-watch.html
 dil: tr
+description: Araştırmacıların geliştirdiği EpiPad, küçük bir radar çipiyle ön kolu akıllı saat için dokunmatik yüzeye dönüştürüyor.
 ---
+
 Akıllı saatin küçücük ekranında doğru yere basamamak tanıdık bir sorun. North Carolina Eyalet Üniversitesi’nden bir ekip, **EpiPad** adlı prototiple çözümü ekranın dışında arıyor: Saatin kenarındaki küçük bir radar çipi, ön kolunuzdaki parmak hareketlerini ve basınç gücünü okuyor. Böylece cilt yaklaşık 60 santimetrekarelik bir dokunmatik yüzeye dönüşüyor.
 
 ## Nasıl çalışıyor?

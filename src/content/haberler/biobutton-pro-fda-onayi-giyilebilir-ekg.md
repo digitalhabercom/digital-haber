@@ -1,20 +1,26 @@
 ---
-title: "Göğse Takılan Sağlık Monitörü BioButton Pro FDA’dan Geçti: EKG ve Oksijen Takibi"
-description: "BioIntelliSense’in göğse takılan BioButton Pro cihazı FDA 510(k) izni aldı. ABD’de 2027’nin ilk yarısında bekleniyor."
-date: 2026-12-29T12:30:00+03:00
-category: "akilli-cihazlar"
-ekKategoriler: ["bilim"]
-tags: "biobutton pro, giyilebilir sağlık cihazı, ekg takibi, fda onayı, sağlık teknolojisi, uzaktan hasta takibi"
-image: "https://unsplash.com/photos/WLOCr03nGr0/download?force=true&w=1600"
-imageAlt: "Göğse Takılan Sağlık Monitörü BioButton Pro FDA’dan Geçti – Bileğindeki akıllı saate dokunan kişi"
-imageCaption: "Temsili görsel: Bileğindeki akıllı saate dokunan kişi"
-imageCredit: "Unsplash"
+title: 'Göğse Takılan Sağlık Monitörü BioButton Pro FDA’dan Geçti: EKG ve Oksijen Takibi'
 tur: haber
-source: "Rising Trends ve DataM Intelligence"
-sourceUrl: "https://www.risingtrends.co/blog/wearable-technology-trends"
+category: akilli-cihazlar
+ekKategoriler:
+  - bilim
+image: https://unsplash.com/photos/WLOCr03nGr0/download?force=true&w=1600
+imageAlt: Göğse Takılan Sağlık Monitörü BioButton Pro FDA’dan Geçti – Bileğindeki akıllı saate dokunan kişi
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T12:30:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: biobutton pro, giyilebilir sağlık cihazı, ekg takibi, fda onayı, sağlık teknolojisi, uzaktan hasta takibi
+updated: ''
+source: Rising Trends ve DataM Intelligence
+sourceUrl: https://www.risingtrends.co/blog/wearable-technology-trends
 dil: tr
+description: BioIntelliSense’in göğse takılan BioButton Pro cihazı FDA 510(k) izni aldı. ABD’de 2027’nin ilk yarısında bekleniyor.
 ---
+
 Giyilebilir sağlık teknolojisi bileklikten hastane odasına doğru ilerliyor. **BioIntelliSense**, göğse takılan yeni cihazı **BioButton Pro** için ABD Gıda ve İlaç Dairesi’nden (FDA) 510(k) izni aldığını 4 Aralık’ta duyurdu.
 
 ## Neleri ölçüyor?

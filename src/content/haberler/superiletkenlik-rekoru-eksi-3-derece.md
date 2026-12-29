@@ -1,20 +1,25 @@
 ---
-title: "Süperiletkenlikte Yeni Rekor: Eksi 3 Derecede Dirençsiz Elektrik"
-description: "Almanya ve Çin’den üç ekip, lantan-skandiyum hidrürde yaklaşık -3°C’de süperiletkenlik gözlemledi. Ancak devasa basınç gerekiyor."
-date: 2026-12-29T11:20:00+03:00
-category: "bilim"
-ekKategoriler: []
-tags: "süperiletkenlik, oda sıcaklığında süperiletken, fizik haberleri, max planck, bilimsel buluş, lantan hidrür"
-image: "https://images.unsplash.com/photo-1583474884909-230dac058b63?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "Süperiletkenlikte Yeni Rekor – Elektronik devre yakın çekimi"
-imageCaption: "Temsili görsel: Elektronik devre yakın çekimi"
-imageCredit: "Unsplash"
+title: 'Süperiletkenlikte Yeni Rekor: Eksi 3 Derecede Dirençsiz Elektrik'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115038-superconductors-inch-closer-room-temperature-three-labs-hit.html"
+category: bilim
+ekKategoriler: []
+image: https://images.unsplash.com/photo-1583474884909-230dac058b63?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: ''
+imageCaption: ''
+imageCredit: Unsplash
+date: 2026-12-29T11:20:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: süperiletkenlik, oda sıcaklığında süperiletken, fizik haberleri, max planck, bilimsel buluş, lantan hidrür
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115038-superconductors-inch-closer-room-temperature-three-labs-hit.html
 dil: tr
+description: Almanya ve Çin’den üç ekip, lantan-skandiyum hidrürde yaklaşık -3°C’de süperiletkenlik gözlemledi. Ancak devasa basınç gerekiyor.
 ---
+
 Elektriği hiç kayıpsız taşıyan malzemeler fiziğin en büyük hayallerinden biri. Bu yolda yeni bir adım atıldı: Almanya ve Çin’den üç araştırma grubu, **lantan, skandiyum ve hidrojenden** oluşan bir bileşikte yaklaşık **eksi 3 derecede** süperiletkenlik gözlemledi. Sonuçlar Nature’da üç makaleyle yayımlandı.
 
 ## Neden önemli?

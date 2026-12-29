@@ -1,20 +1,26 @@
 ---
-title: "WhatsApp’a Kuantum Korumalı Şifreleme Geliyor: Ayar Yapmanıza Gerek Yok"
-description: "WhatsApp, birebir sohbetlere kuantum sonrası şifreleme eklemeye başladı. Özellik otomatik devreye giriyor."
-date: 2026-12-29T08:05:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["mobil"]
-tags: "whatsapp, whatsapp şifreleme, kuantum bilgisayar, kuantum sonrası şifreleme, meta, mesaj güvenliği"
-image: "https://unsplash.com/photos/gIyLwILVuAo/download?force=true&w=1600"
-imageAlt: "Elinde akıllı telefon tutan bir kişi, mobil mesajlaşma güvenliği"
-imageCaption: "Temsili görsel: mobil mesajlaşma"
-imageCredit: "Erik Mclean / Unsplash"
+title: 'WhatsApp’a Kuantum Korumalı Şifreleme Geliyor: Ayar Yapmanıza Gerek Yok'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115115-quantum-computers-arent-there-but-whatsapp-already-getting.html"
+category: siber-guvenlik
+ekKategoriler:
+  - mobil
+image: https://unsplash.com/photos/gIyLwILVuAo/download?force=true&w=1600
+imageAlt: Elinde akıllı telefon tutan bir kişi, mobil mesajlaşma güvenliği
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:05:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: whatsapp, whatsapp şifreleme, kuantum bilgisayar, kuantum sonrası şifreleme, meta, mesaj güvenliği
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115115-quantum-computers-arent-there-but-whatsapp-already-getting.html
 dil: tr
+description: WhatsApp, birebir sohbetlere kuantum sonrası şifreleme eklemeye başladı. Özellik otomatik devreye giriyor.
 ---
+
 Bugün WhatsApp mesajlarınızı kırabilecek bir kuantum bilgisayar yok. Meta yine de hazırlığa başladı. Şirket, uygulamaya **kuantum sonrası şifreleme** eklemeye telefon ve web üzerindeki birebir sohbetlerden başladı. Yeni katman mevcut uçtan uca şifrelemenin üstüne ekleniyor ve otomatik olarak açılıyor.
 
 ## Henüz olmayan bir tehdit neden bugünden ciddiye alınıyor?

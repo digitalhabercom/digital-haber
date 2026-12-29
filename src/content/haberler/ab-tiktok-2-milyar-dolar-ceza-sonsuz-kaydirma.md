@@ -1,20 +1,26 @@
 ---
-title: "AB’den TikTok’a 2 Milyar Dolarlık Rekor Ceza: Sonsuz Kaydırma Hedefte"
-description: "Avrupa Komisyonu, bağımlılık yapan tasarım gerekçesiyle TikTok’a 2 milyar dolar ceza kesti ve değişiklik istedi."
-date: 2026-12-29T08:20:00+03:00
-category: "mobil"
-ekKategoriler: ["yazilim"]
-tags: "tiktok, tiktok cezası, avrupa birliği, dijital hizmetler yasası, sosyal medya bağımlılığı, sonsuz kaydırma"
-image: "https://unsplash.com/photos/3i64BoIrIqY/download?force=true&w=1600"
-imageAlt: "İki eliyle cep telefonu tutup ekrana bakan kişi"
-imageCaption: "Temsili görsel: telefon kullanımı"
-imageCredit: "Unsplash"
+title: 'AB’den TikTok’a 2 Milyar Dolarlık Rekor Ceza: Sonsuz Kaydırma Hedefte'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html"
+category: mobil
+ekKategoriler:
+  - yazilim
+image: https://unsplash.com/photos/3i64BoIrIqY/download?force=true&w=1600
+imageAlt: İki eliyle cep telefonu tutup ekrana bakan kişi
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:20:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: tiktok, tiktok cezası, avrupa birliği, dijital hizmetler yasası, sosyal medya bağımlılığı, sonsuz kaydırma
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115011-eu-fines-tiktok-record-2-billion-over-addictive.html
 dil: tr
+description: Avrupa Komisyonu, bağımlılık yapan tasarım gerekçesiyle TikTok’a 2 milyar dolar ceza kesti ve değişiklik istedi.
 ---
+
 Avrupa Birliği, 17 Aralık’ta TikTok’a **2 milyar dolar** ceza verdi. Bu, Dijital Hizmetler Yasası kapsamında bugüne kadar kesilen en büyük ceza. Avrupa Komisyonu, öneri algoritmasının ve bitmeyen video akışının gençlerde ve kırılgan yetişkinlerde kontrolsüz kullanımı teşvik ettiği sonucuna vardı.
 
 ## Komisyon ne tespit etti?

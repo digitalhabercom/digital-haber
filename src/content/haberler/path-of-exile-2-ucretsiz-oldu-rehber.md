@@ -26,7 +26,6 @@ Grinding Gear Games’in aksiyon RPG’si **Path of Exile 2 artık ücretsiz.** 
 
 Bu rehberde indirmeden önce bilmeniz gerekenlerden ilk haritalara kadar her şeyi bulacaksınız.
 
-
 ## Kısa bilgiler
 
 | Konu | Bilgi |
@@ -41,7 +40,6 @@ Bu rehberde indirmeden önce bilmeniz gerekenlerden ilk haritalara kadar her şe
 
 PS4 ve Xbox One desteklenmiyor. Platformlar arası oyun var; karakterleriniz hesabınıza bağlı olduğu için başka bir platformda devam edebiliyorsunuz. İki ayrı hesapla yerel co-op da mümkün.
 
-
 ## 1.0 ile neler geldi?
 
 - **Act 5 ve Act 6:** Kampanya tamamlandı. 24 yeni bölge ve 18 yeni boss ile Oriath’a dönüyoruz.
@@ -51,7 +49,6 @@ PS4 ve Xbox One desteklenmiyor. Platformlar arası oyun var; karakterleriniz hes
 - **Eşyalar:** 40 yeni ve 70 elden geçirilmiş benzersiz (Unique) eşya.
 - **Denge ve ilerleme:** Pasif yetenek ağacı yenilendi, oyun sonu içeriği büyük ölçüde değişti.
 - **Mac sürümü** ve Steam’de 25 başarım.
-
 
 ## Sistem gereksinimleri
 
@@ -74,10 +71,9 @@ macOS Ventura 13.0 veya üzeri, **M1 Pro, M2 veya daha yeni** bir çip, 8 GB bel
 
 Eski listelerde 100 GB yazsa da geliştiricinin 1.0 açıklamasına göre oyunun tamamı **yaklaşık 150 GB.** İndirmeye başlamadan önce güncel mağaza sayfasını kontrol edin, mümkünse oyunu SSD’ye kurun. Sınırlı ya da kotalı internetiniz varsa bu boyutu hesaba katın.
 
-![Kırmızı ışıklı oyuncu klavyesi, PoE 2 PC sistem gereksinimleri](https://unsplash.com/photos/2E2AbStk5MM/download?force=true&w=1200)
-
 ## 
-Hangi sınıfla başlanır?
+
+##### **Hangi sınıfla başlanır?**
 
 Sınıf seçimi sizi tek bir silaha kilitlemiyor. Gerekli özellik puanını karşılayan her sınıf her silahı ve yetenek taşını kullanabiliyor. Sınıf, pasif ağacındaki başlangıç noktanızı ve seçebileceğiniz Ascendancy’leri belirliyor.
 
@@ -104,6 +100,7 @@ Oyun tarzına göre öneri
 - **Mekaniklerle uğraşmayı seviyorsanız:** Duelist’in duruşları (Stance) ve Shadow’un gizlilik ile tuzakları. İkisi yeni olduğu için hazır rehber sayısı henüz sınırlı.
 
 ## 
+
 Ascendancy nasıl açılır?
 
 Ascendancy, karakterinizin uzmanlık dalı ve oyundaki en büyük güç sıçramalarından biri. Toplam 8 puan kazanılıyor:
@@ -118,6 +115,7 @@ Ascendancy, karakterinizin uzmanlık dalı ve oyundaki en büyük güç sıçram
 İlk iki puanı fırsat bulur bulmaz alın; kampanyanın geri kalanı belirgin biçimde kolaylaşır.
 
 ## 
+
 Yetenek sistemi: Taşlar nasıl çalışır?
 
 PoE 2’de yetenekler sınıftan değil, **taşlardan (gem)** gelir. Üç temel tür var:
@@ -131,6 +129,7 @@ Yerden düşen **Uncut Gem** ile hangi yeteneği oluşturacağınızı kendiniz 
 **İpucu:** Başta her şeyi geliştirmeye çalışmayın. Tek bir ana hasar yeteneği belirleyip en iyi desteklerinizi ona takın.
 
 ## 
+
 Pasif yetenek ağacı gözünüzü korkutmasın
 
 Her seviyede bir puan, görevlerden de ek puanlar alırsınız. Ağaçta küçük bonuslar, daha güçlü **Notable** düğümleri ve oynanışı kökten değiştiren **Keystone** düğümleri bulunur. Zekâ düğümleri üstte, güç solda, çeviklik sağda yer alır.
@@ -138,6 +137,7 @@ Her seviyede bir puan, görevlerden de ek puanlar alırsınız. Ağaçta küçü
 Basit bir kural: Önce başlangıç noktanıza yakın can ya da Energy Shield düğümlerine ve ana yeteneğinizin hasar türüne yönelin. Puan geri alma altınla yapılıyor ve seviye arttıkça pahalanıyor, bu yüzden sonraki 10 puanı önceden planlayın.
 
 ## 
+
 Hayatta kalma: En çok yapılan hata dirençleri unutmak
 
 Ateş, soğuk ve yıldırım dirençlerinde standart üst sınır **yüzde 75.** Tamamladığınız her act elemental dirençlerinizi kalıcı olarak **10 puan düşürür.** Act 1’de yeterli görünen değer ilerde yetmez.
@@ -152,6 +152,7 @@ Diğer temel kurallar:
 - Charm’ları ihmal etmeyin; örneğin Thawing Charm donduğunuzda devreye girer.
 
 ## 
+
 Eşya, para birimi ve crafting
 
 Eşyalar dört nadirlikte gelir: Normal (beyaz), Magic (mavi), Rare (sarı) ve Unique (turuncu). Kampanyada iki iyi özelliği olan mavi bir eşya, rastgele altı özellikli sarıdan daha işe yarar olabilir.
@@ -172,6 +173,7 @@ Oyunda ticaretin ve geliştirmenin temeli **orb**’lardır:
 Yeni başlayanlar için basit sıra: İyi bir taban eşya bul, Transmutation ve Augmentation uygula, sonuç iyiyse Regal ile yükselt, sonra Exalted ile tamamla. **Altın** ise satıcılarda, puan sıfırlamada ve ticaret ücretlerinde kullanılır; oyuncular arasında aktarılamaz.
 
 ## 
+
 İlk saatler için yol haritası
 
 1. Oyuna girmeden bir **loot filter** kurun; gereksiz eşya kalabalığı azalır.
@@ -181,8 +183,8 @@ Yeni başlayanlar için basit sıra: İyi bir taban eşya bul, Transmutation ve 
 5. Kampanya bitince düşük seviye Waystone’larla başlayın.
 
 ## 
-Hangi modda oynamalı?
 
+Hangi modda oynamalı?
 
 | Mod | Ölünce | Ticaret / grup |
 | --- | --- | --- |
@@ -194,6 +196,7 @@ Hangi modda oynamalı?
 İlk karakter için **Conquerors of Wraeclast ligi, Softcore Trade** en rahat seçenek.
 
 ## 
+
 Oyun sonu: Atlas ve yeni lig
 
 Act 6’dan sonra **Atlas** açılıyor. Haritaları Waystone ile başlatıyorsunuz; Tier 1 haritalar 65. bölge seviyesinden başlıyor. Precursor Tablet’ler yakındaki haritalara ek etkinlik ve güçlü boss’lar ekliyor. Burada ölmek pahalı: Bir sonraki seviye için gereken deneyimin yüzde 10’una kadarını kaybedebilirsiniz, ama seviyeniz düşmez.
@@ -203,6 +206,7 @@ Act 6’dan sonra **Atlas** açılıyor. Haritaları Waystone ile başlatıyorsu
 ![Oyuncu masasında klavye ve fare, Path of Exile 2 oyun sonu rehberi](https://unsplash.com/photos/O53iMVN35VI/download?force=true&w=1200)
 
 ## 
+
 Gerçekten ücretsiz mi? Para harcamak gerekir mi?
 
 Kampanya, sınıflar, oyun sonu ve lig ücretsiz. Mağazada kozmetikler, destek paketleri ve **depo sekmeleri (stash tab)** satılıyor. Geliştirici oyunda güç satmadığını savunuyor. Yine de uzun süre oynayanlar için depo alanı konfor açısından önemli hâle geliyor.
@@ -215,11 +219,13 @@ Kampanya, sınıflar, oyun sonu ve lig ücretsiz. Mağazada kozmetikler, destek 
 Fiyatlar değişebilir; satın almadan önce oyun içi mağazayı kontrol edin.
 
 ## 
+
 Erken erişim oyuncuları ne olacak?
 
 Eski karakterler eşyalarıyla birlikte kalıcı erken erişim liglerinde duruyor ve ücretsiz pasif ağaç sıfırlaması aldı. Yeni lig ise herkes için sıfırdan başlıyor.
 
 ## 
+
 Sık sorulan sorular
 
 **Path of Exile 2 ücretsiz mi?**

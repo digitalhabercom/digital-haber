@@ -1,20 +1,26 @@
 ---
-title: "iPhone’da Yeni Sıfır Gün Açığı: Araştırmacı “hotd0g”u Herkese Açık Yayımladı"
-description: "Bir araştırmacı, Apple’a aylar önce bildirdiğini söylediği iOS kum havuzu kaçışı açığının ayrıntılarını yayımladı."
-date: 2026-12-29T10:10:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["mobil"]
-tags: "ios güvenlik açığı, iphone açığı, hotd0g, sıfır gün, apple güvenlik, iphone güncelleme"
-image: "https://images.unsplash.com/photo-1512439408685-2e399291a4e6?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "iPhone’da Yeni Sıfır Gün Açığı – Siyah akıllı telefon"
-imageCaption: "Temsili görsel: Siyah akıllı telefon"
-imageCredit: "Unsplash"
+title: 'iPhone’da Yeni Sıfır Gün Açığı: Araştırmacı “hotd0g”u Herkese Açık Yayımladı'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/114983-researcher-published-ios-zero-day-after-apple-ignored.html"
+category: siber-guvenlik
+ekKategoriler:
+  - mobil
+image: https://images.unsplash.com/photo-1512439408685-2e399291a4e6?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: iPhone’da Yeni Sıfır Gün Açığı – Siyah akıllı telefon
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T10:10:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: ios güvenlik açığı, iphone açığı, hotd0g, sıfır gün, apple güvenlik, iphone güncelleme
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/114983-researcher-published-ios-zero-day-after-apple-ignored.html
 dil: tr
+description: Bir araştırmacı, Apple’a aylar önce bildirdiğini söylediği iOS kum havuzu kaçışı açığının ayrıntılarını yayımladı.
 ---
+
 “lostfnm” takma adlı bir güvenlik araştırmacısı, **hotd0g** adını verdiği iOS açığının ayrıntılarını herkese açık biçimde yayımladı. Gerekçesi, Apple’ın aylardır bir düzeltme çıkarmaması.
 
 ## Açık ne yapıyor?

@@ -1,20 +1,26 @@
 ---
-title: "İnsansı Robotlar Fabrikada Vardiyaya Başlıyor: Günde 16 Saat Çalışacaklar"
-description: "İngiliz girişim Humanoid’in robotları, Almanya’da Schaeffler’in iki tesisinde günde 16 saat çalışarak sınanacak."
-date: 2026-12-29T08:25:00+03:00
-category: "yapay-zeka"
-ekKategoriler: ["akilli-cihazlar"]
-tags: "insansı robot, humanoid, yapay zeka robot, schaeffler, fabrika otomasyonu, robotik"
-image: "https://unsplash.com/photos/nM71nHjH4Vk/download?force=true&w=1600"
-imageAlt: "Fabrikada çalışan endüstriyel robot kolu"
-imageCaption: "Temsili görsel: fabrika otomasyonu (haberdeki robot değildir)"
-imageCredit: "Unsplash"
+title: 'İnsansı Robotlar Fabrikada Vardiyaya Başlıyor: Günde 16 Saat Çalışacaklar'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115105-humanoid-factory-robots-about-start-16-hour-days.html"
+category: yapay-zeka
+ekKategoriler:
+  - akilli-cihazlar
+image: https://unsplash.com/photos/nM71nHjH4Vk/download?force=true&w=1600
+imageAlt: Fabrikada çalışan endüstriyel robot kolu
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T08:25:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: insansı robot, humanoid, yapay zeka robot, schaeffler, fabrika otomasyonu, robotik
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115105-humanoid-factory-robots-about-start-16-hour-days.html
 dil: tr
+description: İngiliz girişim Humanoid’in robotları, Almanya’da Schaeffler’in iki tesisinde günde 16 saat çalışarak sınanacak.
 ---
+
 İngiliz girişimi Humanoid’in robotları gelecek ay, yani Ocak 2027’de, otomotiv tedarikçisi Schaeffler’in Almanya’daki iki tesisinde işbaşı yapacak. Üç ila altı ay sürecek dönemde robotlardan **günde 16 saat** güvenilir biçimde çalışmaları bekleniyor.
 
 ## Bacak değil, tekerlek

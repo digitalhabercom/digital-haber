@@ -1,20 +1,25 @@
 ---
-title: "Rocket Lab 2026’yı Rekorla Kapattı: Bir Yılda 26 Görevin Tamamı Başarılı"
-description: "Rocket Lab, yılın son Electron görevini tamamlayarak 2026’da 26 fırlatma ve yüzde 100 görev başarısına ulaştı."
-date: 2026-12-29T13:00:00+03:00
-category: "bilim"
-ekKategoriler: []
-tags: "rocket lab, electron roketi, uzay fırlatma rekoru, küçük uydu, uzay sektörü 2026, spacex rakibi"
-image: "https://unsplash.com/photos/CzigtQ8gPi4/download?force=true&w=1600"
-imageAlt: "Rocket Lab 2026’yı Rekorla Kapattı – Yıldızlar ve bulutsulardan oluşan uzay görüntüsü"
-imageCaption: "Temsili görsel: Yıldızlar ve bulutsulardan oluşan uzay görüntüsü"
-imageCredit: "NASA / Unsplash"
+title: 'Rocket Lab 2026’yı Rekorla Kapattı: Bir Yılda 26 Görevin Tamamı Başarılı'
 tur: haber
-source: "GlobeNewswire (Rocket Lab basın açıklaması)"
-sourceUrl: "https://globenewswire.com/news-release/2026/12/27/3427544/0/en/mission-success-rocket-lab-closes-out-record-breaking-2026-with-105th-electron-launch.html"
+category: bilim
+ekKategoriler: []
+image: https://unsplash.com/photos/CzigtQ8gPi4/download?force=true&w=1600
+imageAlt: Rocket Lab 2026’yı Rekorla Kapattı – Yıldızlar ve bulutsulardan oluşan uzay görüntüsü
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T13:00:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: rocket lab, electron roketi, uzay fırlatma rekoru, küçük uydu, uzay sektörü 2026, spacex rakibi
+updated: ''
+source: GlobeNewswire (Rocket Lab basın açıklaması)
+sourceUrl: https://globenewswire.com/news-release/2026/12/27/3427544/0/en/mission-success-rocket-lab-closes-out-record-breaking-2026-with-105th-electron-launch.html
 dil: tr
+description: Rocket Lab, yılın son Electron görevini tamamlayarak 2026’da 26 fırlatma ve yüzde 100 görev başarısına ulaştı.
 ---
+
 Uzay denince akla çoğunlukla SpaceX geliyor, ama sahnede başka güçlü oyuncular da var. **Rocket Lab**, 2026’nın son görevini başarıyla tamamladığını ve yıllık fırlatma rekorunu kırdığını açıkladı.
 
 ## Rakamlarla yıl

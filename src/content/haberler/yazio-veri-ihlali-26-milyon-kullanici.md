@@ -1,20 +1,26 @@
 ---
-title: "Kalori Takip Uygulaması Yazio Hacklendi: 26,5 Milyon Kullanıcı Etkilendi"
-description: "Yazio’da ad, e-posta, doğum tarihi, boy, kilo ve beslenme hedefi gibi veriler açığa çıkmış olabilir. Parolalar etkilenmedi."
-date: 2026-12-29T11:30:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["mobil"]
-tags: "yazio veri ihlali, yazio hack, veri sızıntısı, kalori uygulaması, sağlık verisi güvenliği, kişisel veri"
-image: "https://images.unsplash.com/photo-1614064548237-096f735f344f?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "Kalori Takip Uygulaması Yazio Hacklendi – Dizüstü bilgisayar üzerinde asma kilit"
-imageCaption: "Temsili görsel: Dizüstü bilgisayar üzerinde asma kilit"
-imageCredit: "Unsplash"
+title: 'Kalori Takip Uygulaması Yazio Hacklendi: 26,5 Milyon Kullanıcı Etkilendi'
 tur: haber
-source: "SecurityWeek ve Malwarebytes"
-sourceUrl: "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/"
+category: siber-guvenlik
+ekKategoriler:
+  - mobil
+image: https://images.unsplash.com/photo-1614064548237-096f735f344f?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: Kalori Takip Uygulaması Yazio Hacklendi – Dizüstü bilgisayar üzerinde asma kilit
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T11:30:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: yazio veri ihlali, yazio hack, veri sızıntısı, kalori uygulaması, sağlık verisi güvenliği, kişisel veri
+updated: ''
+source: SecurityWeek ve Malwarebytes
+sourceUrl: https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/
 dil: tr
+description: Yazio’da ad, e-posta, doğum tarihi, boy, kilo ve beslenme hedefi gibi veriler açığa çıkmış olabilir. Parolalar etkilenmedi.
 ---
+
 Diyet ve kalori takibi için milyonlarca kişinin kullandığı **Yazio**, büyük bir veri ihlaliyle gündemde. Almanya’nın Thüringen eyaletindeki veri koruma yetkilisine göre dünya genelinde yaklaşık **26,5 milyon kullanıcı** etkilendi.
 
 ## Saldırı nasıl gerçekleşti?

@@ -13,7 +13,7 @@
   --font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-read: var(--font-ui);
   --radius: 8px;
-  --wrap: 1500px;
+  --wrap: 1680px;
   color-scheme: light;
 }
 @media not all {
@@ -249,8 +249,8 @@ main { display: block; }
 .siderail { display: none; }
 @media (min-width: 1880px) {
   .siderail { display: block; position: fixed; top: 200px; width: 160px; z-index: 5; }
-  .siderail--l { left: calc(50% - 918px); }
-  .siderail--r { left: calc(50% + 758px); }
+  .siderail--l { left: calc(50% - 1008px); }
+  .siderail--r { left: calc(50% + 848px); }
 }
 
 /* ---------- Sayfa başlığı / sayfalama ---------- */
@@ -867,7 +867,7 @@ body { overflow-x: clip; }
 
 /* Manşet: çok yatay olmasın, daha dengeli dikdörtgen */
 @media (min-width: 901px) {
-  .mosaic { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); height: clamp(300px, 26vw, 380px); }
+  .mosaic { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); height: clamp(300px, 26vw, 420px); }
 }
 
 /* Tek parça panel: manşet, haberler ve "İlginizi çekebilir" */
@@ -1805,37 +1805,4 @@ body { margin-inline: auto; }
   backface-visibility: hidden;
   will-change: transform;
   image-rendering: auto;
-}
-
-/* ---------- Ana sayfa manşeti: 3 sütunlu "Haber Kanalı" düzeni, site renkleriyle ----------
-   Eski mozaik görünüme dönmek için bu bloğu silip Slider.astro dosyasının eski halini geri koy. */
-:root { --font-head: 'Barlow Condensed', var(--font-ui); }
-.mosaic.paper { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); gap: 22px; height: 520px; margin: 0; }
-.paper-list, .paper-cards { display: flex; flex-direction: column; min-height: 0; }
-.paper-list .pt { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-bottom: 1px solid var(--line); }
-.paper-list .pt:last-child { border-bottom: 0; }
-.paper-cards { gap: 12px; }
-.paper-cards .pt { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 7px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
-.paper-cards .pt img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; border-radius: 2px; }
-.pt-cat { align-self: flex-start; flex: none; padding: 2px 9px; border-radius: 2px; background: var(--brand); color: #fff; font-size: 0.8125rem; font-weight: 700; line-height: 1.5; }
-.paper .pt b { flex: none; font-family: var(--font-head); font-weight: 700; font-size: 1.375rem; line-height: 1.12; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.paper .paper-cards .pt b { font-size: 1.1875rem; -webkit-line-clamp: 2; }
-.paper .pt:hover b, .paper .hero-slide:hover h2 { color: var(--brand); }
-.mosaic.paper .hero-stage.mos-main, .hero-band .mosaic.paper .hero-stage { background: var(--surface); border-radius: 4px; height: 100%; }
-.mosaic.paper .hero-slide { padding: 0; justify-content: flex-start; color: var(--ink); gap: 10px; }
-.mosaic.paper .hero-slide img { position: static; flex: 1 1 0; min-height: 0; width: 100%; border-radius: 4px; }
-.mosaic.paper .hero-shade { display: none; }
-.mosaic.paper .hero-copy { flex: none; display: flex; flex-direction: column; gap: 6px; max-width: none; }
-:root:root:root .mosaic.paper .hero-copy h2 { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 2.5rem; line-height: 1.04; letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.mosaic.paper .hero-copy p { margin: 0; color: var(--muted); font-size: 1rem; }
-.mosaic.paper .hero-copy .meta { color: var(--muted); font-size: 0.875rem; }
-@media (max-width: 980px) {
-  .mosaic.paper { grid-template-columns: minmax(0, 1fr); height: auto; gap: 14px; }
-  .mosaic.paper .hero-stage.mos-main { order: 1; height: clamp(360px, 70vw, 520px); max-height: none; aspect-ratio: auto; }
-  .paper-list { order: 2; }
-  .paper-list .pt { flex: none; padding-block: 12px; }
-  .paper-cards { order: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .paper .paper-cards .pt b { -webkit-line-clamp: 3; }
-  .paper-cards .pt img { flex: none; height: auto; aspect-ratio: 16 / 10; }
-  :root:root:root .mosaic.paper .hero-copy h2 { font-size: 1.75rem; }
 }

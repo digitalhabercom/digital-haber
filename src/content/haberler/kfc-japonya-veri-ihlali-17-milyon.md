@@ -7,7 +7,7 @@ ekKategoriler:
 image: https://images.unsplash.com/photo-1525446517618-9a9e5430288b?q=80&w=1600&h=1000&auto=format&fit=crop
 imageAlt: KFC Japonya’da Veri İhlali – Akıllı telefon
 imageCaption: ''
-imageCredit: Unsplash
+imageCredit: ''
 date: 2026-12-29T13:10:00+03:00
 author: ''
 featured: true

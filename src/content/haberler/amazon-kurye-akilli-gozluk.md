@@ -1,20 +1,26 @@
 ---
-title: "Amazon Kuryelerine Akıllı Gözlük: Paketi Tarıyor, Haritayı Gözünüzün Önüne Getiriyor"
-description: "Amazon’un yapay zekalı gözlüğü paket tarıyor, teslimat fotoğrafı çekiyor. 2027’de 20 binden fazla gözlük planlanıyor."
-date: 2026-12-29T11:00:00+03:00
-category: "akilli-cihazlar"
-ekKategoriler: ["yapay-zeka"]
-tags: "amazon akıllı gözlük, yapay zeka gözlük, giyilebilir teknoloji, kurye teknolojisi, smart glasses, lojistik teknolojisi"
-image: "https://unsplash.com/photos/_W7A8J8tyEE/download?force=true&w=1600"
-imageAlt: "Amazon Kuryelerine Akıllı Gözlük – Elinde kutu tutan kasklı kurye"
-imageCaption: "Temsili görsel: Elinde kutu tutan kasklı kurye"
-imageCredit: "Michael Starkie / Unsplash"
+title: 'Amazon Kuryelerine Akıllı Gözlük: Paketi Tarıyor, Haritayı Gözünüzün Önüne Getiriyor'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115088-amazon-has-developed-smart-glasses-delivery-drivers-scan.html"
+category: akilli-cihazlar
+ekKategoriler:
+  - yapay-zeka
+image: https://unsplash.com/photos/_W7A8J8tyEE/download?force=true&w=1600
+imageAlt: Amazon Kuryelerine Akıllı Gözlük – Elinde kutu tutan kasklı kurye
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T11:00:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: amazon akıllı gözlük, yapay zeka gözlük, giyilebilir teknoloji, kurye teknolojisi, smart glasses, lojistik teknolojisi
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115088-amazon-has-developed-smart-glasses-delivery-drivers-scan.html
 dil: tr
+description: Amazon’un yapay zekalı gözlüğü paket tarıyor, teslimat fotoğrafı çekiyor. 2027’de 20 binden fazla gözlük planlanıyor.
 ---
+
 Akıllı gözlükler sosyal medya videosu çekmekten ibaret değil. Amazon, bazı teslimat sürücülerine **yapay zeka destekli gözlük** dağıtmaya başladı. Bu yıl yaklaşık 5 bin adet kullanıma girdi, gelecek yıl 20 binden fazlası planlanıyor.
 
 ## Gözlük ne yapıyor?

@@ -5,8 +5,8 @@ category: oyun
 ekKategoriler: []
 image: /uploads/path of exile 2 .jpg
 imageAlt: 'Path of Exile 2 ücretsiz rehberi: ışıklı klavye ve oyun kumandası bulunan oyuncu masası'
-imageCaption: 'Temsili görsel: oyuncu masası'
-imageCredit: Rodrigo Rodrigues / Unsplash
+imageCaption: ''
+imageCredit: ''
 date: 2026-12-29T09:30:00+03:00
 author: ''
 featured: true

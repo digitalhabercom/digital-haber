@@ -1,5 +1,5 @@
 ---
-import { descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { catOf, descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -9,10 +9,24 @@ interface Props {
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
-const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title }));
+const catName = (h: Haber) => catOf(h.data.category, lang).name;
+const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title, c: catName(h) }));
+// Yan sütunlar: solda 4 başlık, sağda 2 görselli kart (manşetteki diğer haberler + havuz)
+const itemIds = new Set(items.map((h) => h.id));
+const tiles = [...items.slice(1), ...pool.filter((h) => !itemIds.has(h.id))].slice(0, 6);
 ---
 
-<section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
+<section class="mosaic paper" id="hero" aria-roledescription="carousel" aria-label={t.heroAria} data-pool={JSON.stringify(poolData)}>
+  <div class="paper-list">
+    {
+      tiles.slice(0, 4).map((h) => (
+        <a class="pt" href={haberUrl(h.id, lang)}>
+          <span class="pt-cat">{catName(h)}</span>
+          <b>{h.data.title}</b>
+        </a>
+      ))
+    }
+  </div>
   <div class="hero-stage mos-main">
     {
       items.map((h, i) => (
@@ -28,6 +42,7 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
           />
           <div class="hero-shade" />
           <div class="hero-copy">
+            <span class="pt-cat">{catName(h)}</span>
             <h2>{h.data.title}</h2>
             <p>{descOf(h)}</p>
             <div class="meta">
@@ -47,12 +62,12 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
     </div>
   </div>
 
-  <div class="mos-side" data-pool={JSON.stringify(poolData)}>
+  <div class="paper-cards">
     {
-      items.slice(1, 5).map((h) => (
-        <a class="mt" href={haberUrl(h.id, lang)}>
+      tiles.slice(4, 6).map((h) => (
+        <a class="pt" href={haberUrl(h.id, lang)}>
           <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="eager" decoding="async" />
-          <i />
+          <span class="pt-cat">{catName(h)}</span>
           <b>{h.data.title}</b>
         </a>
       ))
@@ -64,18 +79,17 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
   const root = document.getElementById('hero');
   if (root) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.pt'));
     const DELAY = 3500;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let i = 0;
     let timer: number | undefined;
 
-    // Yan karolar: her sayfa yenilemesinde havuzdan rastgele 4 haber (büyük manşettekiler hariç)
-    type P = { h: string; i: string; t: string };
-    const side = root.querySelector<HTMLElement>('.mos-side');
+    // Yan sütunlar: her sayfa yenilemesinde havuzdan rastgele 6 haber (büyük manşetteki hariç)
+    type P = { h: string; i: string; t: string; c: string };
     let pool: P[] = [];
-    try { pool = JSON.parse(side?.dataset.pool || '[]'); } catch { pool = []; }
+    try { pool = JSON.parse(root.dataset.pool || '[]'); } catch { pool = []; }
     const heroHref = () => slides[i]?.getAttribute('href') || '';
     const shuffle = <T,>(a: T[]) => {
       for (let k = a.length - 1; k > 0; k--) {
@@ -94,6 +108,8 @@ const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image
         if (im && im.getAttribute('src') !== d.i) im.setAttribute('src', d.i);
         const b = tile.querySelector('b');
         if (b) b.textContent = d.t;
+        const c = tile.querySelector('.pt-cat');
+        if (c) c.textContent = d.c;
       });
     };
     const fillTiles = () => {

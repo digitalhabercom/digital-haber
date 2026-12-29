@@ -1,20 +1,26 @@
 ---
-title: "Resmi Siteden İndirmek Bile Yetmedi: Keychron’dan Zararlı Yazılım Uyarısı"
-description: "Klavye üreticisi Keychron, bazı yazılım indirmelerinin üçüncü bir tarafça değiştirilmiş olabileceğini kabul etti."
-date: 2026-12-29T11:10:00+03:00
-category: "siber-guvenlik"
-ekKategoriler: ["donanim"]
-tags: "keychron, zararlı yazılım, klavye yazılımı virüs, qmk toolbox, g.skill, tedarik zinciri saldırısı"
-image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "Resmi Siteden İndirmek Bile Yetmedi – Klavye üzerinde kırmızı asma kilit"
-imageCaption: "Temsili görsel: Klavye üzerinde kırmızı asma kilit"
-imageCredit: "Unsplash"
+title: 'Resmi Siteden İndirmek Bile Yetmedi: Keychron’dan Zararlı Yazılım Uyarısı'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115061-keychron-official-launcher-may-have-served-up-tampered.html"
+category: siber-guvenlik
+ekKategoriler:
+  - donanim
+image: https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: Resmi Siteden İndirmek Bile Yetmedi – Klavye üzerinde kırmızı asma kilit
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T11:10:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: keychron, zararlı yazılım, klavye yazılımı virüs, qmk toolbox, g.skill, tedarik zinciri saldırısı
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115061-keychron-official-launcher-may-have-served-up-tampered.html
 dil: tr
+description: Klavye üreticisi Keychron, bazı yazılım indirmelerinin üçüncü bir tarafça değiştirilmiş olabileceğini kabul etti.
 ---
+
 “Programı resmi siteden indirdim, sorun olmaz” cümlesi artık o kadar güvenli değil. Özelleştirilebilir klavyeleriyle tanınan **Keychron**, resmi başlatıcısı üzerinden sunulan iki aracın bazı kopyalarının Aralık başında değiştirilmiş olabileceğini kabul etti.
 
 ## Hangi programlar etkileniyor?

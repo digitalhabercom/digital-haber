@@ -1806,3 +1806,11 @@ body { margin-inline: auto; }
   will-change: transform;
   image-rendering: auto;
 }
+
+/* ---------- Açık tema: tüm kutular haber kartlarıyla aynı ton (göz almasın) ---------- */
+:root:root:not([data-theme='dark']) { --surface: #eef0f3; }
+:root:root:not([data-theme='dark']) .side > section[aria-labelledby="mostread-title"],
+:root:root:not([data-theme='dark']) .panel--mostread,
+:root:root:not([data-theme='dark']) .mk,
+:root:root:not([data-theme='dark']) .article-col,
+:root:root:not([data-theme='dark']) .tp-tab[aria-selected='true'] { background: #eef0f3; }

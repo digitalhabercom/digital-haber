@@ -1,20 +1,25 @@
 ---
-title: "GTA 6 ve Zelda Rekor Kırdı: ABD’de Tarihin En İyi Kasım Ayı"
-description: "ABD oyun pazarı Kasım 2026’da 7,14 milyar dolara ulaştı. GTA 6 satış geliriyle tüm zamanların en büyük çıkışını yaptı."
-date: 2026-12-29T10:20:00+03:00
-category: "oyun"
-ekKategoriler: []
-tags: "gta 6, gta 6 satış rekoru, zelda ocarina of time remake, switch 2, oyun satışları 2026, ps5"
-image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?q=80&w=1600&h=1000&auto=format&fit=crop"
-imageAlt: "GTA 6 ve Zelda Rekor Kırdı – Bilgisayarda oyun oynayan kişi"
-imageCaption: "Temsili görsel: Bilgisayarda oyun oynayan kişi"
-imageCredit: "Unsplash"
+title: 'GTA 6 ve Zelda Rekor Kırdı: ABD’de Tarihin En İyi Kasım Ayı'
 tur: haber
-source: "TechSpot"
-sourceUrl: "https://www.techspot.com/news/115032-gta-vi-zelda-remake-gave-video-game-market.html"
+category: oyun
+ekKategoriler: []
+image: https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?q=80&w=1600&h=1000&auto=format&fit=crop
+imageAlt: GTA 6 ve Zelda Rekor Kırdı – Bilgisayarda oyun oynayan kişi
+imageCaption: ''
+imageCredit: ''
+date: 2026-12-29T10:20:00+03:00
+author: ''
 featured: true
+popular: false
+draft: false
+tags: gta 6, gta 6 satış rekoru, zelda ocarina of time remake, switch 2, oyun satışları 2026, ps5
+updated: ''
+source: TechSpot
+sourceUrl: https://www.techspot.com/news/115032-gta-vi-zelda-remake-gave-video-game-market.html
 dil: tr
+description: ABD oyun pazarı Kasım 2026’da 7,14 milyar dolara ulaştı. GTA 6 satış geliriyle tüm zamanların en büyük çıkışını yaptı.
 ---
+
 Oyun sektörü uzun süredir beklediği patlamayı yaşadı. Araştırma şirketi Circana’nın verilerine göre ABD’liler Kasım ayında oyun, donanım ve aksesuarlara **7,14 milyar dolar** harcadı. Bu, geçen yılın aynı dönemine göre yüzde 31 artış ve pandemi dönemindeki 2020 rekorunun da üstü.
 
 ## GTA 6 on günde zirveye

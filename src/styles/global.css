@@ -2064,3 +2064,27 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-text b { color:#e5484d;-webkit-text-fill-color:#e5484d; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] .masthead .hs input { background:#1b1d21; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] .nav a.active:not(:hover) { background:transparent; color:#ff6b6f; }
+
+/* ===== Tüm sitede ana sayfadaki ince kenarlık ===== */
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .crumbs,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .article-col,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .actions-row,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .fig-side,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .tp,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .authorbox,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .side > section,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .panel--mostread,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .story,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .newslist > .story-row.story-row--big,
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .grid4 > .story { border: 1px solid #a9a9b2 !important; }
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .crumbs,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .article-col,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .actions-row,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .fig-side,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .tp,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .authorbox,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .side > section,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .panel--mostread,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .story,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .newslist > .story-row.story-row--big,
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .grid4 > .story { border: 1px solid #3a3d45 !important; }

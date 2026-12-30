@@ -1821,3 +1821,15 @@ body { margin-inline: auto; }
 .byline .views { display: inline-flex; align-items: center; gap: 6px; }
 .byline .views svg { color: var(--brand); flex: none; }
 .byline .views strong { color: var(--ink); }
+
+/* "Haberi Dinle" ve paylaşım ikonları tek satırda */
+@media (min-width: 1041px) {
+  .actions-row { flex-wrap: nowrap; padding: 10px; gap: 8px; }
+  .actions-row .sharebar { padding-left: 8px; }
+  .actions-row .sharebar-label { display: none; }
+  .actions-row .sharebar-row { gap: 5px; }
+  .actions-row .sb-ico { width: 32px; height: 32px; flex: none; }
+}
+@media (min-width: 1041px) and (max-width: 1279px) {
+  .fig-row { grid-template-columns: minmax(0, 1fr); }
+}

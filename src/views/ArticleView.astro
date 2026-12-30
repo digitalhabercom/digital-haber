@@ -454,8 +454,8 @@ const jsonLd = [
     const usedSim = new Set<string>();
     const norm = (u: string) => u.replace(/^https?:[/][/][^/]+/, '').replace(/[/]+$/, '');
     const randomSim = async (node: HTMLElement) => {
-      const grid = node.querySelector<HTMLElement>('.sim-grid');
-      if (!grid) return;
+      const box = node.querySelector<HTMLElement>('.fig-side');
+      if (!box) return;
       try {
         simPool ??= fetch(stream.dataset.json || '/search.json').then((r) => r.json());
         const all = await simPool;
@@ -466,22 +466,18 @@ const jsonLd = [
           const j = Math.floor(Math.random() * (i + 1));
           [cand[i], cand[j]] = [cand[j], cand[i]];
         }
-        const picks = cand.slice(0, 3);
+        const picks = cand.slice(0, 4); // ilk haberdeki kutuyla aynı sayıda
         if (picks.length < 2) return;
         picks.forEach((it) => usedSim.add(it.id));
-        grid.replaceChildren(...picks.map((it) => {
+        box.querySelectorAll('.side-it').forEach((el) => el.remove());
+        box.append(...picks.map((it) => {
           const a = document.createElement('a');
-          a.className = 'sim';
+          a.className = 'side-it';
           a.href = it.u;
-          a.style.setProperty('--c', it.col);
           const im = document.createElement('img');
-          im.src = it.i; im.alt = ''; im.width = 480; im.height = 300; im.loading = 'lazy'; im.decoding = 'async';
-          const body = document.createElement('span');
-          body.className = 'sim-body';
-          const cat = document.createElement('span'); cat.className = 'sim-cat'; cat.textContent = it.c;
-          const title = document.createElement('span'); title.className = 'sim-title'; title.textContent = it.t;
-          body.append(cat, title);
-          a.append(im, body);
+          im.src = it.i; im.alt = ''; im.width = 240; im.height = 170; im.loading = 'lazy'; im.decoding = 'async';
+          const title = document.createElement('span'); title.textContent = it.t;
+          a.append(im, title);
           return a;
         }));
       } catch {

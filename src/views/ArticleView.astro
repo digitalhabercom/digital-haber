@@ -623,7 +623,7 @@ const jsonLd = [
     var done = {};
     var EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     function fmt(n, en) {
-      return EYE + '<span><strong>' + Number(n).toLocaleString(en ? 'en-US' : 'tr-TR') + '</strong> ' + (en ? (n === 1 ? 'view' : 'views') : 'kez okundu') + '</span>';
+      return EYE + '<span>' + (en ? '' : 'Bu haber ') + '<strong>' + Number(n).toLocaleString(en ? 'en-US' : 'tr-TR') + '</strong> ' + (en ? (n === 1 ? 'view' : 'views') : 'kez okundu') + '</span>';
     }
     window.__dhCountView = function (art) {
       if (!art) return;

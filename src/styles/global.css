@@ -13,7 +13,7 @@
   --font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-read: var(--font-ui);
   --radius: 8px;
-  --wrap: 1336px;
+  --wrap: 1496px;
   color-scheme: light;
 }
 @media not all {
@@ -1832,4 +1832,10 @@ body { margin-inline: auto; }
 }
 @media (min-width: 1041px) and (max-width: 1279px) {
   .fig-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Sağ banner: kısa/yakınlaştırılmış ekranda da sabit kalır, görsel ekran yüksekliğine göre küçülür */
+@media (min-width: 1041px) {
+  .side-ad, .side-ad.is-tall { position: sticky; top: 72px; }
+  .side-ad .ad img { width: auto; max-width: 100%; max-height: calc(100vh - 130px); }
 }

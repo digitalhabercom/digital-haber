@@ -34,6 +34,8 @@ export async function onRequestPost({ request, env }) {
   try { ({ p: path } = await request.json()); } catch { return json({}, 400); }
   if (typeof path !== 'string' || !PATH.test(path)) return json({}, 400);
   try {
+    // Ana sayac tablosu yoksa olusturulur (schema.sql elle calistirilmamis olabilir)
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS views (slug TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)').run();
     await env.DB.prepare('INSERT INTO views (slug, n) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET n = n + 1').bind(path).run();
     // Haftalik/aylik siralama icin gunluk sayac (basarisiz olursa ana sayac etkilenmez)
     try {

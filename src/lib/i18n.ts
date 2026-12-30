@@ -35,7 +35,7 @@ export const T = {
     contact: 'İletişim',
     privacy: 'Gizlilik Politikası',
     follow: 'Takip',
-    searchAll: 'Haberlerde ara',
+    searchAll: 'Haberlerde Ara',
     allNewsLower: 'Tüm haberler',
     rights: 'Tüm hakları saklıdır.',
     searchPlaceholder: 'Ara',

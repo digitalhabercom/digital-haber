@@ -21,7 +21,7 @@ const { slides, feed } = homeSets(all);
 const slideIds = new Set(slides.map((x) => x.id));
 const feedIds = new Set(feed.map((h) => h.id));
 
-const popular = getPopular(all, 10);
+const popular = getPopular(all, 60); // sütunu dolduracak kadarı gösterilir
 const PAGE_SIZE = 20;
 const olderCount = all.filter((h) => !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
@@ -98,16 +98,22 @@ const jsonLd = {
 </Base>
 
 <script>
-  // Yan sütundaki "En Çok Okunanlar" sayfayla birlikte iner. Kutu ekrandan uzunsa
-  // önce sonuna kadar kayar, alt kenarı ekranın altına gelince sabitlenir.
+  // "En Çok Okunanlar" kutusu haberlerle aynı hizada biter: sığan kadar haber gösterilir.
   const box = document.querySelector<HTMLElement>('.home .side > section');
-  if (box) {
-    const place = () => {
-      // Sitede CSS zoom olduğu için ekran yüksekliğini kutunun ölçeğine çeviriyoruz
-      const zoom = box.getBoundingClientRect().height / box.offsetHeight || 1;
-      box.style.top = `${Math.min(72, window.innerHeight / zoom - box.offsetHeight - 16)}px`;
+  const list = box?.querySelector<HTMLElement>('.mostread');
+  if (box && list) {
+    const items = Array.from(list.children) as HTMLElement[];
+    const wide = window.matchMedia('(min-width: 981px)');
+    const fill = () => {
+      items.forEach((li) => (li.hidden = false));
+      // Telefonda sütun alta geçtiği için ilk 10 haber yeterli
+      if (!wide.matches) return items.forEach((li, i) => (li.hidden = i >= 10));
+      const limit = list.getBoundingClientRect().bottom;
+      let full = false;
+      const over = items.map((li) => (full ||= li.getBoundingClientRect().bottom > limit + 1));
+      items.forEach((li, i) => (li.hidden = over[i]));
     };
-    new ResizeObserver(place).observe(box);
-    window.addEventListener('resize', place);
+    new ResizeObserver(fill).observe(box);
+    document.fonts.ready.then(fill);
   }
 </script>

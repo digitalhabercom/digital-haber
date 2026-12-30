@@ -1884,12 +1884,14 @@ body { margin-inline: auto; }
   .latest-list .story p { display: none; }
 }
 
-/* Sağ sütun: kutu kendi boyunda kalır ve kaydırınca sayfayla birlikte iner */
+/* Sağ sütun: kutu haberlerin bittiği yere kadar uzar, altında boşluk kalmaz */
+.home .mostread li[hidden] { display: none !important; }
 @media (min-width: 981px) {
   :root:root:root:root:root:root .home .cols > .side > section[aria-labelledby="mostread-title"] {
-    flex: none; min-height: 0; align-self: stretch; position: sticky; top: 72px;
+    flex: 1 1 0; min-height: 0; position: static; display: flex; flex-direction: column; overflow: hidden;
   }
-  :root:root:root:root:root:root .home .side .mostread, :root:root:root:root:root:root .home .side .mostread li { flex: none; }
+  :root:root:root:root:root:root .home .side .mostread { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  :root:root:root:root:root:root .home .side .mostread li { flex: 1 0 auto; align-items: center; }
 }
 
 /* Haber kutuları: "En Çok Okunanlar" kutusuyla aynı çerçeve ve zemin rengi; resim biraz küçük */

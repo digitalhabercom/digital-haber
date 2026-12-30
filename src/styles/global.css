@@ -1858,25 +1858,3 @@ body { margin-inline: auto; }
 /* Haber metni tam genişlik: "İlginizi Çekebilir" kutusunun altına kadar uzanır */
 .article-col .article-body, .article-col .article-body > * { max-width: none; }
 .article-body table { width: 100%; }
-
-/* ---------- Sade haber sayfası: düz beyaz alan, çerçeve yerine boşluk ve ince çizgi ---------- */
-:root:root:root .panel--article .article-col { background: var(--surface); border: 0; box-shadow: none; }
-:root:root:root .panel--article .fig-side { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 10px 0 0; }
-:root:root:root .panel--article .actions-row { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 0 12px; }
-.fig-row:not(:has(.fig-side)) { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 1280px) { .fig-side .side-it { flex: 0 1 112px; } }
-
-/* Spot: başlığın altındaki kısa özet */
-.spot { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.5; color: var(--muted); }
-
-/* ---------- Telefon ---------- */
-@media (max-width: 720px) {
-  .panel.panel--article { padding: 12px 8px 16px; }
-  :root:root:root .panel--article .article-col { padding: 14px 10px; }
-  :root:root .article-title { font-size: 1.5rem; line-height: 1.2; }
-  .spot { font-size: 1.0625rem; }
-  .byline { column-gap: 14px; row-gap: 6px; }
-  .byline > * + * { margin-left: 0; padding-left: 0; border-left: 0; }
-  .byline .views { flex-basis: 100%; }
-}
-:root:root:root:not([data-theme='dark']) .panel--article, :root:root:root:not([data-theme='dark']) .panel--article .article-col { background: #fff; }

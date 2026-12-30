@@ -35,10 +35,7 @@ const shareCat = (h: (typeof all)[number]) => h.data.categories.some((x) => d.ca
 const sameCat = all.filter((h) => h.id !== entry.id && shareCat(h));
 const others = all.filter((h) => h.id !== entry.id && !shareCat(h));
 const pool = [...sameCat, ...others];
-// Yalnızca aynı kategoriden; "Son Eklenenler" listesindekiler tekrar gösterilmez
-const sonEklenen = new Set(all.filter((h) => h.id !== entry.id).slice(0, 5).map((h) => h.id));
-const similar = sameCat.filter((h) => !sonEklenen.has(h.id)).slice(0, 4);
-const okumaDk = Math.max(1, Math.round((entry.body ?? '').split(/\s+/).filter(Boolean).length / 200));
+const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
 const queue = queueFor(all, entry, 12, lang);
 
 // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
@@ -126,12 +123,10 @@ const jsonLd = [
             {moreCats.map((mc) => <a class="chip" style={`--c:${mc.color};margin-left:6px`} href={catUrl(mc.slug, lang)}>{mc.name}</a>)}
             {d.tur && d.tur !== 'haber' && (lang === 'tr' ? <a class="chip chip--tur" href={turUrl(d.tur)}>{turLabel(d.tur, lang)}</a> : <span class="chip chip--tur">{turLabel(d.tur, lang)}</span>)}
             <h1 class="article-title">{d.title}</h1>
-            {d.description && <p class="spot">{d.description}</p>}
             <div class="byline">
               <time datetime={d.date.toISOString()}>{fmtDate(d.date, lang)}</time>
               {d.updated && <span>{t.updated}: {fmtDate(d.updated, lang)}</span>}
               {/* Editör/yazar yukarıda gösterilmez; seçilirse haberin altındaki yazar kutusunda görünür */}
-              <span class="okuma">{okumaDk} {lang === 'en' ? 'min read' : 'dk okuma'}</span>
               <span class="views notranslate" data-views data-lang={lang} hidden></span>
             </div>
           </header>

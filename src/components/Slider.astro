@@ -1,148 +1,52 @@
 ---
-import { descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+// MANŞET TASARIM 10: ikiz manşet + altında 3 haber
+import { catOf, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
   items: Haber[];
-  pool?: Haber[]; // yan kutular için rastgele seçilecek haber havuzu
+  pool?: Haber[];
 }
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
-const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title }));
+const five = items.slice(0, 5);
 ---
 
-<section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
-  <div class="hero-stage mos-main">
-    {
-      items.map((h, i) => (
-        <a class:list={['hero-slide', { active: i === 0 }]} href={haberUrl(h.id, lang)} data-img={img(h.data.image, 640)} data-title={h.data.title}>
-          <img
-            src={img(h.data.image, 1200)}
-            alt={h.data.imageAlt ?? h.data.title}
-            width="1200"
-            height="750"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : 'auto'}
-            decoding="async"
-          />
-          <div class="hero-shade" />
-          <div class="hero-copy">
-            <h2>{h.data.title}</h2>
-            <p>{descOf(h)}</p>
-            <div class="meta">
-              <time datetime={h.data.date.toISOString()}>{fmtShort(h.data.date, lang)}</time>
-            </div>
-          </div>
-        </a>
-      ))
-    }
-    <div class="hero-ctrl">
-      <button type="button" data-prev aria-label={t.prevHero}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-      </button>
-      <button type="button" data-next aria-label={t.nextHero}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-      </button>
-    </div>
-  </div>
-
-  <div class="mos-side" data-pool={JSON.stringify(poolData)}>
-    {
-      items.slice(1, 5).map((h) => (
-        <a class="mt" href={haberUrl(h.id, lang)}>
-          <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="eager" decoding="async" />
-          <i />
-          <b>{h.data.title}</b>
-        </a>
-      ))
-    }
-  </div>
+<section class="mn10" id="hero" aria-label={t.heroAria}>
+  {
+    five.map((h, i) => (
+      <a class:list={['mn-card', { big: i < 2 }]} href={haberUrl(h.id, lang)}>
+        <img src={img(h.data.image, 960)} alt={h.data.imageAlt ?? h.data.title} width="960" height="600" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+        <span class="mn-copy">
+          <span class="mn-tag" style={`background:${catOf(h.data.category, lang).color}`}>{catOf(h.data.category, lang).name}</span>
+          <h2>{h.data.title}</h2>
+        </span>
+      </a>
+    ))
+  }
 </section>
 
-<script>
-  const root = document.getElementById('hero');
-  if (root) {
-    const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
-    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
-    const DELAY = 3500;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canHover = window.matchMedia('(hover: hover)').matches;
-    let i = 0;
-    let timer: number | undefined;
-
-    // Yan karolar: her sayfa yenilemesinde havuzdan rastgele 4 haber (büyük manşettekiler hariç)
-    type P = { h: string; i: string; t: string };
-    const side = root.querySelector<HTMLElement>('.mos-side');
-    let pool: P[] = [];
-    try { pool = JSON.parse(side?.dataset.pool || '[]'); } catch { pool = []; }
-    const heroHref = () => slides[i]?.getAttribute('href') || '';
-    const shuffle = <T,>(a: T[]) => {
-      for (let k = a.length - 1; k > 0; k--) {
-        const j = Math.floor(Math.random() * (k + 1));
-        [a[k], a[j]] = [a[j], a[k]];
-      }
-      return a;
-    };
-    let picked: P[] = shuffle(pool.filter((p) => p.h !== heroHref())).slice(0, tiles.length);
-    const render = () => {
-      tiles.forEach((tile, k) => {
-        const d = picked[k];
-        if (!d) return;
-        tile.setAttribute('href', d.h);
-        const im = tile.querySelector('img');
-        if (im && im.getAttribute('src') !== d.i) im.setAttribute('src', d.i);
-        const b = tile.querySelector('b');
-        if (b) b.textContent = d.t;
-      });
-    };
-    const fillTiles = () => {
-      if (pool.length <= tiles.length) return;
-      // Manşete gelen haber yan kutularda da varsa, kullanılmayan başka bir haberle değiştir
-      const cur = heroHref();
-      picked = picked.map((p) => {
-        if (p.h !== cur) return p;
-        const spare = pool.filter((q) => q.h !== cur && !picked.some((x) => x.h === q.h));
-        return spare.length ? spare[Math.floor(Math.random() * spare.length)] : p;
-      });
-      render();
-    };
-    if (pool.length > tiles.length) render();
-
-    const show = (n: number) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('active', k === i));
-      fillTiles();
-    };
-    const stop = () => {
-      if (timer) window.clearInterval(timer);
-      timer = undefined;
-    };
-    const play = () => {
-      stop();
-      if (reduce || slides.length < 2) return;
-      timer = window.setInterval(() => show(i + 1), DELAY);
-    };
-
-    root.querySelector('[data-prev]')?.addEventListener('click', () => { show(i - 1); play(); });
-    root.querySelector('[data-next]')?.addEventListener('click', () => { show(i + 1); play(); });
-    root.addEventListener('mouseenter', () => { if (canHover) stop(); });
-    root.addEventListener('mouseleave', () => { if (canHover) play(); });
-    root.addEventListener('focusin', stop);
-    root.addEventListener('focusout', play);
-
-    // Telefonda parmakla kaydırma
-    let x0: number | null = null;
-    const stage = root.querySelector('.hero-stage');
-    stage?.addEventListener('touchstart', (e) => { x0 = (e as TouchEvent).touches[0].clientX; }, { passive: true });
-    stage?.addEventListener('touchend', (e) => {
-      if (x0 !== null) {
-        const dx = (e as TouchEvent).changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 50) { show(i + (dx < 0 ? 1 : -1)); play(); }
-      }
-      x0 = null;
-    });
-
-    play();
+<style>
+  .mn-card { position: relative; display: flex; align-items: flex-end; overflow: hidden; border-radius: 14px; background: #21232e; color: #fff; min-width: 0; min-height: 0; }
+  .mn-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .mn-card:hover img { transform: scale(1.04); }
+  .mn-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 13, 17, 0.93), rgba(12, 13, 17, 0.45) 45%, rgba(12, 13, 17, 0) 75%); }
+  .mn-copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 14px 16px; }
+  .mn-tag { font-size: 0.75rem; font-weight: 800; border-radius: 4px; padding: 3px 8px; }
+  .mn-card h2 { margin: 0; font-size: 1.0625rem; line-height: 1.25; font-weight: 800; color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mn-card.big h2 { font-size: 1.5rem; }
+  @media (max-width: 700px) { .mn-card.big h2 { font-size: 1.1875rem; } .mn-card h2 { font-size: 0.9375rem; } .mn-copy { padding: 10px 12px; } }
+  .mn10 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: clamp(250px, 23vw, 340px) clamp(160px, 14vw, 210px); gap: 10px; }
+  .mn10 .mn-card { grid-column: span 2; }
+  .mn10 .mn-card:nth-child(-n + 2) { grid-column: span 3; }
+  .mn10 .mn-card:nth-child(-n + 2) h2 { font-size: 1.5rem; }
+  @media (max-width: 700px) {
+    .mn10 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 160px; }
+    .mn10 .mn-card { grid-column: auto; }
+    .mn10 .mn-card:nth-child(-n + 2) { grid-column: 1 / -1; min-height: 210px; }
+    .mn10 { grid-auto-rows: minmax(160px, auto); }
+    .mn10 .mn-card:nth-child(-n + 2) h2 { font-size: 1.1875rem; }
+    .mn10 .mn-card:last-child { grid-column: 1 / -1; }
   }
-</script>
+</style>

@@ -2137,3 +2137,9 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .panel { border-left: 0.5px solid #4a4d56; border-right: 0.5px solid #4a4d56; box-sizing: border-box; }
 :root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .masthead { border-top: 0.5px solid #4a4d56; border-bottom: 0.5px solid #4a4d56; }
 :root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .footer { border-top: 0.5px solid #4a4d56; border-bottom: 0.5px solid #4a4d56; }
+
+/* ===== Alt bilgi: bağlantı sütunu sağda ===== */
+@media (min-width: 521px) {
+  .footer .footer-grid { grid-template-columns: 1fr auto; }
+  .footer .footer-grid > div:last-child { padding-right: 48px; }
+}

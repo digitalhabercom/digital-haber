@@ -1931,7 +1931,17 @@ body { margin-inline: auto; }
 /* 1) Ana sayfa: "Son Haberler" üstündeki koyu çizgi kaldırıldı */
 .home .main-col > .sec:first-child > .sec-head { border-top: 0; padding-top: 0; }
 /* 2) Açık temada gri zeminler bir tık açıldı (son haberler + en çok okunanlar) */
-:root:root:root:root:not([data-theme="dark"]) .panel { background: #fbfbfc; }
+:root:root:root:root:not([data-theme="dark"]) .panel { background: #f8f8f9; }
 :root:root:root:root:not([data-theme="dark"]) .home .cols .story,
 :root:root:root:root:not([data-theme="dark"]) .home .cols .newslist > .story-row.story-row--big,
-:root:root:root:root:not([data-theme="dark"]) .home .cols .side > section[aria-labelledby="mostread-title"] { background: #f7f8f9 !important; border-color: #e4e5e9 !important; }
+:root:root:root:root:not([data-theme="dark"]) .home .cols .side > section[aria-labelledby="mostread-title"] { background: #f2f3f5 !important; border-color: #dfe0e5 !important; }
+/* 3) Haber sayfası ve kategori listeleri: ana sayfayla aynı gri */
+:root:root:root:root:not([data-theme="dark"]) .panel .article-col,
+:root:root:root:root:not([data-theme="dark"]) .panel .actions-row,
+:root:root:root:root:not([data-theme="dark"]) .panel .fig-side,
+:root:root:root:root:not([data-theme="dark"]) .panel .tp,
+:root:root:root:root:not([data-theme="dark"]) .panel .crumbs,
+:root:root:root:root:not([data-theme="dark"]) .panel .authorbox,
+:root:root:root:root:not([data-theme="dark"]) .panel .newslist > .story-row.story-row--big,
+:root:root:root:root:not([data-theme="dark"]) .panel .grid4 > .story,
+:root:root:root:root:not([data-theme="dark"]) .panel .side > section[aria-labelledby="mostread-title"] { background: #f2f3f5 !important; border-color: #dfe0e5 !important; }

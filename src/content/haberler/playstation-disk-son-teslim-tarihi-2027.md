@@ -32,17 +32,3 @@ Sony bu tarihi resmen doğrulamadı. Bu yüzden şimdilik bir iddia olarak değe
 ## Tepkiler sürüyor
 
 Karar oyuncularda büyük rahatsızlık yaratmıştı. Sony, dijital satışların diski açık ara geçtiğini savunuyor. Meksika’da iki milletvekili, plana karşı rekabet kurumuna şikâyette bulundu. AB tarafında ise bir komisyon üyesi, yayıncıların fiziksel medyayı bırakmakta serbest olduğu yönünde görüş bildirdi.
-
-## DigitalHaber yorumu
-
-Dijital oyun rahat, bunu inkâr etmiyoruz. Disk değiştirmek yok, kütüphane her an elinizin altında. Fakat diskin sağladığı iki şey dijitalde yok: ikinci el satış ve arkadaşa ödünç verme. Türkiye gibi oyun fiyatlarının bütçeyi zorladığı bir pazarda bu ikisi küçümsenecek avantajlar değil.
-
-Bir de sahiplik meselesi var. Dijital mağazadan aldığınız şey çoğu durumda bir kullanım lisansıdır. Hesabınız kapanırsa ya da mağaza içeriği kaldırırsa elinizde bir şey kalmayabilir.
-
-Oyunculara önerimiz:
-
-- Koleksiyon yapıyorsanız istediğiniz kutulu oyunları ertelemeyin.
-- PlayStation hesabınızda iki adımlı doğrulamayı açın; kütüphaneniz artık daha değerli.
-- Dijital alışverişte indirim takvimini takip edin.
-
-Disk tamamen kalkınca fiyat rekabetinin ne olacağı bizce en kritik soru.

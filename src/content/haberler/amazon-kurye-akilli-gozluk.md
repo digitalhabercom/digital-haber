@@ -32,11 +32,3 @@ Günde 220’den fazla durağa uğrayan bir sürücü için el terminali taşım
 ## Mahremiyet soruları
 
 Amazon, gözlüklerin video ve ses kaydetmediğini, yalnızca düşük ayrıntılı fotoğraf çektiğini söylüyor. Kaldırım dışındaki alanların bulanıklaştırıldığı belirtiliyor. Ancak müşterilerin şu anda fotoğraflanmayı reddetme seçeneği yok; şirket bunun üzerinde çalıştığını söylüyor. Sürücüler için gözlük kullanımı isteğe bağlı.
-
-## DigitalHaber yorumu
-
-Giyilebilir teknolojinin en ikna edici hâli bizce bu: Belirli bir işte, elleri boşta bırakarak gerçek bir sorunu çözmek. Tüketiciye satılan gözlüklerin “bunu ne için kullanacağım?” sorusu burada yok.
-
-Öte yandan iki endişemiz var. İlki, bugün isteğe bağlı olan araçların zamanla performans ölçütüne dönüşebilmesi. İkincisi, gün boyu ev kapılarına yürüyen binlerce kamera. “Bulanıklaştırıyoruz” demek güven için yeterli olmayabilir; bağımsız denetim görmek isteriz.
-
-Kargo ve lojistik dünyası bu deneyi dikkatle izleyecektir. Verim kazancı kanıtlanırsa benzer çözümlerin depo ve saha işlerine yayılması şaşırtıcı olmaz.

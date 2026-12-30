@@ -42,11 +42,3 @@ Aralık ayının ilk haftasında bu programlardan birini indirdiyseniz kurulum d
 - Tarayıcınızda kayıtlı oturumları kapatın.
 
 Keychron’un yeni modellerinde tuş atama, makro ve ışık ayarları tarayıcıdan da yapılabiliyor. Bazı özellikler ise hâlâ ayrı yazılım istiyor.
-
-## DigitalHaber yorumu
-
-Saldırganlar artık sahte site kurmakla uğraşmak yerine güvendiğiniz adresi hedef alıyor. Klavye, fare, RGB yazılımı gibi “küçük” araçlar da genellikle düşünmeden kurduğumuz programlar. Bu yüzden iyi bir hedef oluşturuyorlar.
-
-Bizim kuralımız şu: İhtiyacınız olmayan üretici yazılımını hiç kurmayın. Tarayıcı veya antivirüs uyarı veriyorsa “yanlış alarmdır” demeden durun. O kullanıcı uyarıyı geçtiğinde onu ikinci savunma hattı kurtardı.
-
-Üreticilere de sözümüz var. Güvenlik olayı bir forum yorumuyla duyurulmaz. Müşterinin görebileceği yere açık bir uyarı koymak en temel sorumluluk.

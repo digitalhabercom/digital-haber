@@ -36,16 +36,3 @@ Etkilenen sürümler iOS 15.0’dan 27.3 sürüm adayına kadar uzanıyor. Anaht
 Araştırmacı açığı 24 Temmuz’da Apple’a bildirdiğini söylüyor. Aradan yaklaşık beş ay geçmesine rağmen yama gelmedi. Haberlere göre Apple, bu yıl yapay zekayla üretilmiş ve çoğu asılsız hata raporlarının yoğunluğuyla boğuşuyor. Ayrıntıların yayımlanmasıyla araştırmacı ödül hakkından da vazgeçmiş oldu.
 
 Bu bilgiler 16 Aralık tarihli haberlere dayanıyor. Bu tarihten sonra yama yayımlanmış olabileceği için telefonunuzun güncelleme ekranını kontrol edin.
-
-## DigitalHaber yorumu
-
-“iPhone’a virüs bulaşmaz” inancı hâlâ çok yaygın. Gerçek şu: iOS güçlü korumalara sahip, ama kusursuz değil. Bu olay bize başka bir şeyi de gösteriyor: Sahte hata raporu yağmuru, gerçek uyarıların kuyrukta beklemesine yol açabiliyor. Yapay zekanın güvenlik dünyasındaki görünmeyen maliyetlerinden biri bu.
-
-Kullanıcı tarafında panik gereksiz, tedbir ise şart:
-
-- iOS güncellemelerini otomatiğe alın.
-- Tanımadığınız geliştiricilerin uygulamalarını yüklemeyin.
-- İnternetten bulduğunuz hazır kestirmeleri, ne yaptığını anlamadan eklemeyin.
-- Uygulama izinlerini ara ara gözden geçirin.
-
-Apple’ın bu tür bildirimlere daha hızlı dönmesi gerektiğini düşünüyoruz. Araştırmacıları küstürmenin bedelini sonunda kullanıcı ödüyor.

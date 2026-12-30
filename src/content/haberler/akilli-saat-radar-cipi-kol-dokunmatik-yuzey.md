@@ -36,9 +36,3 @@ Sensör dizisi yalnızca yaklaşık 4x5 milimetre. Ekibe göre seri üretimde ma
 ## Zayıf noktalar
 
 Bol bir ceket kolu doğruluğu belirgin biçimde düşürüyor: hareket tanımada yaklaşık yüzde 72, basınç algılamada yüzde 63. Radar ayrıca saat ekranının yaklaşık yarısı kadar güç çekiyor. Ekip, kumaş yansımasını ayıklamayı ve radarı yalnızca gerektiğinde çalıştırmayı düşünüyor.
-
-## DigitalHaber yorumu
-
-Fikrin güzelliği, yeni bir hareket dili öğretmemesi. İki parmakla yakınlaştırmayı zaten biliyoruz. Buna karşılık yaklaşık onda bir hata payı, günlük bir üründe sinir bozucu olabilir; ayrıca kış aylarında kolumuz çoğunlukla kapalı.
-
-Bu nedenle yakın vadede bir mağaza ürünü beklemiyoruz. Ancak aynı yaklaşım akıllı gözlükler gibi ekranı ya da düğmesi kısıtlı cihazlarda çok işe yarayabilir. Giyilebilir teknolojide sıradaki rekabet daha parlak ekranlardan çok, cihazı daha rahat yönetme yolları üzerine olacak gibi görünüyor.

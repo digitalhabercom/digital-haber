@@ -31,13 +31,3 @@ Google değişikliği henüz resmen duyurmadı ve küresel olarak uygulanıp uyg
 ## Kimleri etkiliyor?
 
 En çok etkilenenlerden biri SEO sektörü. Sıralama takip hizmetlerinden bazıları, ilk 30’un dışındaki siteler için son bilinen konumu göstermek zorunda kalıyor. Sıradan kullanıcılar tarafında ise tepki gizlilik üzerinde yoğunlaşıyor.
-
-## DigitalHaber yorumu
-
-“Zaten üçüncü sayfadan sonrasına kim bakıyor?” diyebilirsiniz. Haklılık payı var. Ama araştırma yapanlar, gazeteciler, akademisyenler ve az bilinen kaynakları arayanlar derinlere iniyor.
-
-Bot sorunu gerçek; yapay zeka çağında sitelerin içeriği sürekli taranıyor. Fakat çözümün faturası, isimsiz kalmak isteyen kullanıcıya kesiliyor. Üstelik botlar geçici hesap açabilir, gizliliğine önem veren kişi ise bunu yapmak istemez.
-
-Site sahiplerine de bir notumuz var: Üçüncü sayfadan sonrasında kalmak zaten görünmez olmaya yakındı. Artık bu sınır daha da sertleşebilir. Trafik isteyen siteler için özgün içerik, net başlık ve iyi bir okuma deneyimi tek gerçek yol olmaya devam ediyor.
-
-Alternatif isteyenler farklı arama motorlarını deneyebilir. Tek kaynağa bağlı kalmamak her durumda faydalı.

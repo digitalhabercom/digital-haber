@@ -36,16 +36,3 @@ yer alıyor. BleepingComputer, iki ayrı gruptan gelen örneklerin eşleşen kay
 ## Neden tehlikeli?
 
 İlk bakışta “parola yoksa sorun yok” denebilir. Ama ad, unvan, departman ve telefon bir araya gelince hedefli dolandırıcılık için mükemmel bir rehber oluşuyor. Saldırgan kimin muhasebede çalıştığını, kimin yönetici olduğunu bilirse sahte talimat göndermesi kolaylaşır.
-
-## DigitalHaber yorumu
-
-Kurumsal sızıntılarda dikkat genelde müşteri verisine gider. Oysa çalışan dizini, bir sonraki saldırının haritasıdır. “Genel Müdür” adına gelen acil ödeme talebi, gerçek unvanlar ve gerçek departman adlarıyla yazıldığında çok daha inandırıcı olur.
-
-Şirketlerde uygulanması kolay birkaç kural büyük fark yaratır:
-
-- Ödeme ve hesap değişikliği talepleri ikinci bir kanaldan teyit edilsin.
-- Misafir hesapları düzenli aralıklarla temizlensin.
-- Yönetici hesaplarında oltalamaya dayanıklı doğrulama kullanılsın.
-- Dizinde kimin neyi görebildiği gözden geçirilsin.
-
-Nestlé ile çalıştıysanız, şirket adıyla gelen beklenmedik e-posta ve aramalara bir süre daha dikkatli yaklaşın. E-posta adresinizin sızıntılarda yer alıp almadığını Have I Been Pwned üzerinden de kontrol edebilirsiniz.

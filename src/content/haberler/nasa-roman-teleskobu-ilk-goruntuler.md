@@ -31,9 +31,3 @@ Teleskobun yaklaşık 2,4 metrelik bir aynası var. Geniş Alan Cihazı, Hubble�
 Üç büyük tarama planlanıyor: Samanyolu’nun kalabalık merkezindeki yıldız ve gezegenlerin kataloglanması, gece gökyüzünün yaklaşık yüzde 12’sinin taranması ve uzak geçmişteki süpernovaların araştırılması. Amaç karanlık madde ve karanlık enerji gibi evrenin büyük bilmecelerine ışık tutmak. NASA yönetimi 100 binden fazla yeni ötegezegen keşfedilebileceğini söylüyor.
 
 Ağustos ayında SpaceX roketiyle fırlatılan teleskop, Dünya’dan yaklaşık 1,5 milyon kilometre uzakta. Başarılı fırlatma sayesinde en az 22 yıllık yakıtı bulunuyor; asıl gereksinim beş yıldı.
-
-## DigitalHaber yorumu
-
-James Webb bize uzayın ayrıntılarını gösterdi; Roman ise haritasını çıkaracak. Biri büyüteç gibi, diğeri geniş açılı bir objektif gibi düşünülebilir. İkisi birlikte çalıştığında Roman ilginç hedefleri bulacak, diğer teleskoplar yakından inceleyebilecek.
-
-Bu görevin yalnızca astronomlar için olmadığını da düşünüyoruz. Bu ölçekte veri, yapay zeka destekli analiz yöntemlerini ve büyük veri altyapılarını zorlayacak. Uzay bilimine meraklı gençler için veri bilimi ve yazılım, en az astrofizik kadar önemli bir giriş kapısı hâline geliyor.

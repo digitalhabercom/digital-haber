@@ -31,11 +31,3 @@ Bu, hidrür türü malzemelerde sıcaklık rekorunun 2019’dan bu yana ilk kez 
 Numunelerin iki elmas uç arasında **iki milyon atmosferden fazla** basınçla sıkıştırılması gerekiyor. Bu, elmasların dayanabileceği sınıra yakın; hazırlık sırasında bazı elmaslar kırıldı. Basınç kalkınca bileşik dağılıyor ve hidrojen uçuyor.
 
 Alman ekip numuneleri elle yerleştirmek yerine iyon demeti ve bilgisayar kontrollü kol kullandı. Dokuz numunenin sekizi süperiletken oldu ve bu özelliğini 280 günden fazla korudu. Yine de sorular var: Ekiplerin ölçtüğü sıcaklıklar tam örtüşmüyor, kristal yapı konusunda görüş birliği yok ve doğrulamalardan biri diğer ekibin sağladığı başlangıç malzemesine dayanıyor.
-
-## DigitalHaber yorumu
-
-Bu alanda temkinli olmak için iyi sebepler var. Geçmişte oda sıcaklığında süperiletkenlik iddiaları büyük gürültü koparmış, sonra geri çekilmişti. Bu kez birden fazla grubun benzer sonuca ulaşması güven veriyor.
-
-Yine de kimse yarın kayıpsız elektrik hatları beklemesin. Atom bombası laboratuvarlarını andıran basınçlarda çalışan bir malzemeyi prize takamazsınız. Değeri başka yerde: Bilgisayar modelinin tahmin ettiği bir yapının deneyde karşılık bulması, yeni malzeme arayışının daha yönlü ilerleyebileceğini gösteriyor.
-
-Bizce bu haberin doğru özeti şu: Hedefe ulaşılmadı, ama doğru yönde sağlam bir adım atıldı.

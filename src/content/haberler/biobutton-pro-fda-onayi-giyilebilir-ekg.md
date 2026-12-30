@@ -38,11 +38,3 @@ Veriler elektronik hasta kayıt sistemlerine aktarılabiliyor. Şirket, cihazın
 ## FDA izni ne anlama geliyor?
 
 510(k), bir cihazın hâlihazırda piyasadaki benzer bir cihaza büyük ölçüde denk olduğunun kabul edilmesine dayanan bir yol. Sıradan akıllı bilekliklerdeki “sağlıklı yaşam” özelliklerinden farklı olarak tıbbi kullanım için incelemeden geçmiş olmayı ifade ediyor.
-
-## DigitalHaber yorumu
-
-Bu haber bize giyilebilir teknolojinin iki yola ayrıldığını gösteriyor. Bir tarafta adım ve uyku sayan tüketici ürünleri, diğer tarafta doktorun karar verirken bakabileceği cihazlar var. İkisini karıştırmamak önemli.
-
-Evde sürekli takip, hastanın erken taburcu olmasını ve kötüleşmenin daha çabuk fark edilmesini sağlayabilir. Fakat her uyarı bir alarm değildir. Gereksiz uyarılar hem hastayı kaygılandırır hem de sağlık ekibini yorar. Bu tür sistemlerin asıl sınavı sensörde değil, veriyi kimin ne sürede değerlendireceğinde.
-
-Akıllı saatinizdeki bir uyarı için de aynı şey geçerli: Uyarı tanı değildir. Göğüs ağrısı, nefes darlığı veya bayılma gibi belirtilerde cihaza bakmayı bırakıp acil yardım isteyin.

@@ -35,13 +35,3 @@ Aralık ayı şirket için yoğun geçti. NASA ve Eta Space için LOXSAT görevi
 ## Neden önemli?
 
 Küçük uydu işletmecileri, büyük bir roketin yan yolcusu olmak yerine kendi takvimlerine ve istedikleri yörüngeye göre fırlatma yapmak isteyebiliyor. Düzenli ve güvenilir bir küçük roket bu ihtiyaca cevap veriyor.
-
-## DigitalHaber yorumu
-
-Uzayda güven, tek bir gösterişli uçuşla değil tekrarla kazanılır. Yılda 26 görev, ortalama iki haftada bir fırlatma demek. Bu artık deneme aşaması değil, işleyen bir taşıma hizmeti.
-
-Rakamların şirketin kendi açıklamasından geldiğini belirtelim. Yine de fırlatmalar herkesin görebildiği olaylar olduğu için başarı kaydını gizlemek kolay değil.
-
-Bizce asıl mesele rekabet. Uzaya erişimde tek bir şirkete bağımlılık, hem fiyat hem güvenlik açısından risk. Farklı ölçeklerde roket işleten firmaların güçlenmesi müşteriler için daha fazla seçenek demek. Bu da uydu internetinden tarım gözlemine kadar günlük hayata dokunan hizmetleri zamanla ucuzlatabilir.
-
-Türkiye’de uydu ve uzay teknolojilerine ilgi duyan gençler için de ders açık: Uzay sektörü yalnızca dev roketlerden ibaret değil. Küçük uydu, sensör ve yazılım tarafında geniş bir alan var.

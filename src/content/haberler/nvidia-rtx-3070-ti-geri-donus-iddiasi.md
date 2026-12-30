@@ -32,16 +32,3 @@ Board Channels forumunda paylaşılan bilgiye göre Nvidia bazı kart üreticile
 Nvidia bu yıl 2021 model RTX 3060 12 GB’ı 329,99 dolarlık ilk fiyatıyla raflara döndürmüştü. Eski mimarinin tercih edilmesinin olası nedeni üretim kapasitesi. Ampere çipleri Samsung’un 8 nm hattında üretiliyordu; yeni nesiller ise yapay zeka çipleriyle aynı TSMC kapasitesi için yarışıyor.
 
 RTX 3070 Ti ilk çıktığında 600 dolardı ve 8 GB GDDR6X belleğe sahip. Aynı fiyat politikası uygulanırsa bu rakam pek hoş karşılanmayabilir.
-
-## DigitalHaber yorumu
-
-Beş yıllık bir kartın “yeni ürün” olarak dönme ihtimali, oyuncunun ne kadar sıkıştığını gösteriyor. Sorun eski kart değil; sorun eski kartın eski fiyata, bugünün ihtiyaçlarına karşı satılması.
-
-8 GB bellek, yeni oyunlarda yüksek doku ayarlarıyla zorlanabiliyor. Bu yüzden kart gerçekten dönerse satın almadan önce şunlara bakın:
-
-- Oynadığınız oyunların bellek gereksinimi
-- Aynı bütçedeki daha yeni ve daha çok bellekli seçenekler
-- Ekran çözünürlüğünüz
-- Garanti süresi
-
-İkinci el piyasasında da dikkatli olun. Yeniden üretim söylentisi fiyatları etkileyebilir. Acil ihtiyacınız yoksa beklemek hâlâ makul bir strateji. Ama bu piyasada “bekle, ucuzlar” demek de artık garanti değil.

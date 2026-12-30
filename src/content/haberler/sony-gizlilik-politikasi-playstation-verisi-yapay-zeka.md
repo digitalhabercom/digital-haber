@@ -38,9 +38,3 @@ Sony eğitimde tam olarak hangi verileri kullanacağını belirtmiyor. Politikan
 - İngiltere ve Avrupa’nın büyük bölümündeki oyuncular, veri kullanımına itiraz için Sony’nin veri talebi formunu kullanabiliyor.
 
 Türkiye’deki kullanıcılar ise KVKK kapsamındaki haklarını ve kendi bölgeleri için geçerli politika metnini incelemeli.
-
-## DigitalHaber yorumu
-
-Buradaki sorun yalnızca yapay zekanın eğitilmesi değil, bunun nasıl duyurulduğu. Kapsamı bu kadar geniş bir değişikliğin aylar sonra, “bir şey yapmanıza gerek yok” mesajıyla bildirilmesi güven vermiyor. Oyuncu verisi sıradan veri değil; sesli ve yazılı iletişimi, oynama alışkanlığını ve harcamaları bir araya getiriyor.
-
-Bizce doğru yaklaşım açık onaydır: Kullanıcı isterse katılmalı, istemiyorsa tek bir düğmeyle reddedebilmeli. Siz de hesabınızın gizlilik ayarlarını gözden geçirin, oyun içi mesajlarda kimlik ya da ödeme bilgisi paylaşmayın.

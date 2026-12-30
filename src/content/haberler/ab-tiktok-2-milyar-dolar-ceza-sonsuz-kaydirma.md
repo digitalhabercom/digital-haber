@@ -34,11 +34,3 @@ Kullanıcılar günde kolayca 500’den fazla video izleyebiliyor. Reşit olmaya
 - Reşit olmayanların gece kullanımının engellenmesi.
 
 TikTok’un Mayıs sonuna kadar bir uyum planı sunması gerekiyor. Uymazsa dönemsel ek cezalarla karşılaşabilir. Platformun AB’nin 27 ülkesinde 189 milyon kullanıcısı bulunuyor. Aynı yasa kapsamındaki ilk ceza X platformuna 140 milyon dolar olarak kesilmişti.
-
-## DigitalHaber yorumu
-
-Bu kararın asıl önemi rakamdan büyük. Düzenleyiciler yıllarca platformlarda **ne paylaşıldığına** baktı; şimdi içeriğin **nasıl sunulduğunu** da sorguluyor. Sonsuz kaydırma ve otomatik akış yalnızca TikTok’a özgü değil. Kısa video sunan diğer uygulamalar da bu kararı dikkatle okumak zorunda.
-
-Avrupa’nın kuralları sıklıkla başka ülkelere örnek oluyor. Türkiye’de de sosyal medya ve çocuk güvenliği tartışmalarında bu dosyanın referans gösterilmesi şaşırtıcı olmaz.
-
-Ailelerin yasaları beklemesine gerek yok: Telefonun ekran süresi sınırını açmak, gece cihazı yatak odasının dışında şarj etmek ve bildirimleri kapatmak bugün uygulanabilecek basit adımlar.

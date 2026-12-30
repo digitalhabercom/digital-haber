@@ -35,9 +35,3 @@ Yaklaşık 52 metrelik Starship, Dünya çevresinde 14 tur attı ve 24 Starlink 
 ## Asıl sınav: Yeniden uçuş
 
 İki kademe de henüz ikinci kez uçmadı. Elon Musk ikisinin de iyi durumda olduğunu söylüyor; ne kadar bakım gerekeceği ise açıklanmadı. SpaceX kullanılmış bir üst kademeyi 2027 başında uçurmayı umuyor. NASA’nın Ay inişi için finanse ettiği Starship versiyonu ayrıca yörüngede yakıt ikmali gerektiriyor; bunun ilk denemesi de 2027 için planlanıyor.
-
-## DigitalHaber yorumu
-
-Görüntü ne kadar etkileyici olursa olsun, ekonomik devrimi belirleyecek olan yakalama anı değil, sonrasındaki hangar süresi. Bir roket haftalar süren onarım istiyorsa “yeniden kullanılabilir” olması tek başına büyük bir ucuzluk getirmez. Kısa bakımla tekrar uçabilirse uyduya erişimin maliyeti ciddi biçimde düşebilir.
-
-Bu, yalnızca Mars hayallerini değil, uydu internetini, yer gözlemini ve bilim görevlerini de ilgilendiriyor. Öte yandan fırlatma kapasitesinin tek bir şirkette yoğunlaşması, devletlerin ve rakiplerin yakından tartışması gereken bir konu.

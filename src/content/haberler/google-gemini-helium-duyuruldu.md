@@ -39,11 +39,3 @@ Bu rakamlar Google’ın kendi ölçümleri. Bağımsız testlerde aynı sonuçl
 ## Token neden önemli?
 
 Token, yapay zekanın metni işlerken kullandığı küçük birim. Geliştiriciler çoğunlukla token başına ödeme yapıyor. Aynı işi daha az tokenle bitiren model hem daha ucuz hem de genellikle daha hızlı oluyor. Onlarca ajanın birlikte çalıştığı sistemlerde bu fark katlanarak büyüyor.
-
-## DigitalHaber yorumu
-
-Yapay zekada yeni dönemin sloganı bizce “yeterince iyi ve ucuz”. Her iş için en büyük modele ihtiyaç yok. Müşteri sorusu sınıflandırmak veya uzun bir belgeyi özetlemek için hızlı bir model çoğu zaman yeter.
-
-Aralık ayında Google, OpenAI ve diğer şirketlerden peş peşe duyurular geldi. Kullanıcı için bu rekabet iyi haber, ama kafa karıştırıcı. Model seçerken duyuru tablolarına değil kendi işinize bakın. Aynı on görevi iki farklı modele verin, sonuçları, süreyi ve maliyeti karşılaştırın. Yarım saatlik bu deneme, sayfalarca kıyaslama okumaktan daha öğreticidir.
-
-Ve her modelde geçerli kural: Önemli bilgileri mutlaka kaynağından doğrulayın. Hızlı cevap, doğru cevap garantisi değildir.

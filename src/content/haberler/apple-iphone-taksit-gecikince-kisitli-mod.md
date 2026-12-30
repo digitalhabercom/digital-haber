@@ -31,11 +31,3 @@ Taksitle telefon alanları yakından ilgilendiren bir gelişme var. Apple, **Man
 Satıcı, onaylanan alıcının telefonunu kurulumdan önce programa kaydediyor. Kredi verenin istediği uygulama, sözleşme bitene kadar silinemiyor. Ne zaman kısıtlama uygulanacağına Apple değil, kredi veren karar veriyor.
 
 Kısıtlı Mod’da Telefon, Mesajlar, Ayarlar, App Store, Apple Destek, Saat, Sağlık, Ev, Büyüteç, Parolalar ve Cüzdan çalışmaya devam ediyor. Diğer uygulamalar soluk görünüyor veya açılmıyor. Telefonu sıfırlamak da kısıtlamayı kaldırmıyor. Ödemeler güncellenince mod kapatılıyor; borç bitince cihaz programdan çıkarılıyor.
-
-## DigitalHaber yorumu
-
-Apple bunu, daha çok kişinin iPhone alabilmesi için bir kapı olarak sunuyor. Bu argüman tamamen boş değil: Kredi verenin riski azalırsa kredi notu zayıf olanlar da taksit bulabilir.
-
-Ancak bedeli ağır olabilir. Bugün banka, iş, ulaşım ve okul işlerimizin büyük kısmı telefondaki uygulamalarda. Gelirinizi telefondaki bir uygulamayla kazanıyorsanız, o uygulamanın kapanması borcu ödemeyi daha da zorlaştırır. Kötü bir döngü.
-
-Bizce böyle sistemlerde üç şey net olmalı: kaç gün gecikmede kısıtlama başlayacağı, itiraz yolu ve acil ihtiyaçlar için hangi uygulamaların açık kalacağı. Böyle bir sözleşme imzalamadan önce bu maddeleri okumadan “kabul et” demeyin.

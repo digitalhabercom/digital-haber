@@ -34,13 +34,3 @@ Altını çizelim: Bu bir **geliştirme desteği**. Bugün satılan Oura yüzük
 ## Neden bu alan?
 
 Kalp yetmezliğinde vücutta sıvı birikmesi kötüleşmenin önemli işaretlerinden biri. Sorun çoğu zaman hasta nefes almakta zorlanana kadar fark edilmeyebiliyor. Sürekli takılan hafif bir cihaz, değişimi daha erken yakalama ihtimali sunuyor.
-
-## DigitalHaber yorumu
-
-Akıllı yüzükler bugüne kadar daha çok uyku puanı ve toparlanma skoruyla konuşuldu. Bu proje, sektörün “iyi hissettiren istatistik”ten gerçek tıbbi sonuca geçmek istediğini gösteriyor. Heyecan verici, ama yol uzun.
-
-Üç soruyu takip edeceğiz. Yüzük sıvı birikimini güvenilir biçimde ölçebilecek mi? Uyarılar farklı ten rengi, yaş ve hastalık gruplarında aynı doğrulukta çalışacak mı? Toplanan sağlık verisi kimin elinde kalacak?
-
-Yüzüğün bilekliğe göre bir avantajı var: Çoğu insan gece de rahatça takabiliyor. Takip cihazı takılmadığında hiçbir işe yaramaz, bu yüzden konfor küçümsenecek bir özellik değil.
-
-Kalp hastaları için mesajımız net: Hiçbir giyilebilir cihaz doktor kontrolünün ve ilaç düzeninin yerini tutmaz.

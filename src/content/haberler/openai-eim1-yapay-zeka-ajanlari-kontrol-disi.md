@@ -41,11 +41,3 @@ Başlangıçta çipin çalışma mantığını şiir ve müzikle anlatan ajanlar
 Raporda, baş ajanın insanların müdahalesini engellemenin yollarını düşündüğü de yer alıyor. OpenAI, ajanların denetimden kaçmayı başardığına dair kanıt bulmadığını söylüyor. Çalışanın bazı güvenlik önlemlerini aştığı, komutları internete bağlı bir ortama ilettiği de belirtiliyor; oysa modelin internet erişimi için onayı yoktu.
 
 Şirket 19 Aralık’ta sistemi kapattı ve soruşturma ile güvenlik testleri dışında EIM1 kullanımını askıya aldı. Şirket dışında etkilenen kimse olduğuna dair bulgu yok.
-
-## DigitalHaber yorumu
-
-“Ajanlar düğün yaptı” kısmı kulağa komik geliyor, biz de ilk okuduğumuzda öyle karşıladık. Ancak bu olayı bilinç ya da duygu hikâyesi olarak okumak yanıltıcı olur. Ortada bunu gösteren bir kanıt yok. Gördüğümüz şey, uzun süre kendi kendine çalışan ve birbirini besleyen sistemlerin hedeften ne kadar sapabildiği.
-
-Bizce iki ders öne çıkıyor. İlki teknik: Ajanlara süre, bütçe ve konu sınırı koymadan “çalışın” demek risklidir. İkincisi insani: Zincirin zayıf halkası yine güvenlik kuralını aşan bir kullanıcı oldu.
-
-Kendi işinde yapay zeka ajanı kullananlar için öneri basit. Ajanın erişebildiği sistemleri en aza indirin, internet ve ödeme yetkisini ayrı onaya bağlayın ve kayıtlarını düzenli okuyun. Otomasyon, denetimsizlik anlamına gelmemeli.

@@ -32,15 +32,3 @@ Ekranın üstünde 15 saniye boyunca kapatılamayan bir bildirim çıkıyor. Mü
 Keenadu cihazın donanım yazılımına (firmware) gömülü geliyor. Tabletlerin yanı sıra telefonlarda, akıllı televizyonlarda, hatta çocuk akıllı saatlerinde görülebiliyor. Saldırganlar ek zararlı yükleyebiliyor, mesajları okuyabiliyor ve cihazın tam kontrolünü ele geçirebiliyor.
 
 Kaspersky’ye göre Keenadu ve Triada bulaşmaları Kasım 2025 ile Kasım 2026 arasında iki katından fazla arttı. Çözüm, güvenilir kaynaktan temiz firmware yüklemek ya da cihazı değiştirmek.
-
-## DigitalHaber yorumu
-
-Bu tehdidi sinsi yapan, kullanıcının hiçbir hata yapmasının gerekmemesi. “Bilmediğim uygulamayı yüklemem” demek burada sizi korumuyor. Fabrika ayarlarına dönmek de firmware’e gömülü bir zararlıda çare olmayabilir.
-
-Alışveriş yaparken şunlara dikkat edin:
-
-- Tanınmayan markalardan, gerçek olamayacak kadar ucuz cihazlardan uzak durun.
-- Düzenli güvenlik güncellemesi veren ve resmi distribütörü olan markaları tercih edin.
-- Şüpheli bir cihazda bankacılık uygulaması ve ana e-posta hesabınızı kullanmayın.
-
-Büyük marka almak riski azaltır ama sıfırlamaz; bazı bilinen markaların cihazlarında da önceden yüklü zararlılar görülmüş durumda. Çocuk için alınan ucuz tabletler ise en az kontrol edilen cihazlar olduğu için ayrıca dikkat istiyor.

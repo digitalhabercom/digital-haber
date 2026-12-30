@@ -34,15 +34,3 @@ Bu yüzden WhatsApp mevcut şifrelemeyi söküp atmıyor, yanına kuantum saldı
 Meta, planladığı yükseltmeleri 2027 sonuna kadar tamamlamak istiyor. Daha geniş desteğin 2027’nin ilk yarısında gelmesi bekleniyor. WABetaInfo ise yeniliğin bazı grup sohbetlerine ulaştığını gördü ve aramaların da sırada olduğunu düşünüyor. Uygulamada şu an hangi sohbetin yeni korumaya geçtiğini gösteren bir işaret bulunmuyor.
 
 Bu alanda WhatsApp ilk değil: Signal ilk kuantum sonrası korumalarını 2023’te ekledi, Apple da birkaç ay sonra iMessage için benzer bir adım attı. Ancak WhatsApp’ın bu geçişi yaklaşık üç milyar kullanıcı için yapması gerekiyor.
-
-## DigitalHaber yorumu
-
-Bu güncelleme, kullanıcının hiçbir şey yapmadan güvenlik kazandığı nadir örneklerden biri. Yine de yanlış bir rahatlığa kapılmamak gerekiyor. Günlük hayatta mesajlarınızı tehlikeye atan şey çoğunlukla kuantum bilgisayar değil; kaptırılan doğrulama kodu, sahte bağlantılar, kilitsiz telefon ve korumasız bulut yedekleri.
-
-Kendiniz için yapabilecekleriniz belli:
-
-- İki adımlı doğrulamayı açın.
-- Sohbet yedeklerinde uçtan uca şifreleme seçeneğini etkinleştirin.
-- “Bağlı cihazlar” bölümünü düzenli olarak kontrol edin.
-
-Sektör açısından da mesaj net: Kuantum sonrası şifreleme artık akademik bir tartışma değil, ürünlere giren bir standart olma yolunda. Bankaların ve kurumların da benzer geçiş planlarını konuşması gerekiyor.

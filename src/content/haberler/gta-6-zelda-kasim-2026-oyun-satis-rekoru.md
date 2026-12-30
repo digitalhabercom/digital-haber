@@ -37,11 +37,3 @@ Sıralamanın adet değil gelir üzerinden yapıldığını unutmamak gerekiyor;
 5 Kasım’da Switch 2’ye gelen Ocarina of Time yeniden yapımı, ABD’de konsolun gelir bazında en çok satan oyunu oldu. Switch 2, ayın donanım satışlarında hem adet hem gelirde birinci sıradaydı. Donanım harcaması yüzde 56 artışla 1,1 milyar dolara çıktı. PS5 satışları yüzde 26 büyürken Xbox Series satışları yaklaşık üçe katlandı.
 
 Yine de yılın toplamı geçen yılla hemen hemen aynı seviyede. Sonucu, genelde yılın en güçlü ayı olan Aralık belirleyecek.
-
-## DigitalHaber yorumu
-
-Bu rakamlar “oyun sektörü düzeldi” demek için erken. Tek bir dev oyun tüm tabloyu yukarı çekebiliyor. Yılın toplamının yerinde sayması, geri kalan ayların ne kadar sönük geçtiğini anlatıyor.
-
-Bizim dikkatimizi çeken nokta fiyat. 80 dolar, yeni normal hâline gelmeye aday. GTA 6 bu fiyatla rekor kırınca diğer yayıncıların da cesaretleneceğini tahmin ediyoruz. Ancak her oyun GTA değil. Aynı etiketi sıradan bir yapıma koymak ters tepebilir.
-
-Türkiye’deki oyuncular için kur farkı bu artışı daha da ağır hissettiriyor. İndirim dönemlerini ve paket fırsatlarını takip etmek hiç olmadığı kadar değerli.

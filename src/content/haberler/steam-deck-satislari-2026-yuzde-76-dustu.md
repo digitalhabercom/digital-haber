@@ -39,11 +39,3 @@ Fiyatlar o tarihten beri değişmedi. Toparlanma işaretleri de yok değil: Ciha
 ## Valve için ne anlama geliyor?
 
 Valve’ın asıl geliri yazılım satışından geliyor, bu nedenle mali zararın sınırlı kalması bekleniyor. Donanım ise şirkete kendi platformu üzerinde kontrol sağladığı için stratejik bir önem taşıyor. Boiling Steam, donanım fiyatlarında yakın zamanda rahatlama görmediği için zayıf satışların 2027’de de süreceğini öngörüyor.
-
-## DigitalHaber yorumu
-
-Steam Deck’in başarısının sırrı yalnızca teknik özellikleri değildi; “makul fiyata PC oyunu” vaadiydi. 789 dolarlık bir etiket bu vaadi zayıflatıyor. Aynı parayla masaüstü parçaları, klasik bir konsol ya da indirimli bir dizüstü de düşünülebiliyor.
-
-Bizce asıl mesele Valve’ın tek başına yaptığı bir tercih değil. Yapay zeka yatırımlarının bellek piyasasını sıkıştırması, oyuncunun cebine kadar uzanan bir zincir oluşturuyor. Bu zincir kırılmadan el konsolu pazarında ucuzlama beklemek iyimserlik olur.
-
-Almayı düşünenlere önerimiz: Acil değilse resmi indirim dönemlerini bekleyin, ikinci el alacaksanız pil sağlığını, joystick kaymasını ve garanti durumunu mutlaka kontrol edin.

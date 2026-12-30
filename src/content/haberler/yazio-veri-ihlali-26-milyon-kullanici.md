@@ -41,11 +41,3 @@ Parolalar, tam kart numaraları ve banka hesap numaraları ise **açığa çıkm
 ## Kullanıcılar ne yapmalı?
 
 Asıl risk oltalama. Saldırganlar gerçek abonelik bilgilerinizi kullanarak inandırıcı “ödeme yenileme” veya “para iadesi” e-postaları gönderebilir. E-postadaki bağlantıya tıklamak yerine uygulamayı kendiniz açın. Kart bilginizi isteyen mesajlara yanıt vermeyin. Şirkete göre parola değiştirmek zorunlu değil.
-
-## DigitalHaber yorumu
-
-Kilonuzu ve hedeflerinizi bir uygulamaya yazarken bunun “hassas veri” olduğunu pek düşünmeyiz. Oysa parola sızarsa değiştirirsiniz; doğum tarihinizi ve beden bilgilerinizi değiştiremezsiniz.
-
-Sağlık ve yaşam uygulamalarında veriyi en aza indirmek iyi bir alışkanlık. Zorunlu olmayan alanları boş bırakın, gerçek adınız şart değilse kullanmayın, artık kullanmadığınız hesapları silin.
-
-Şirket tarafında ise iki haftayı aşan bildirim süresi soru işareti yaratıyor. Kullanıcı ne kadar erken uyarılırsa sahte e-postalara karşı o kadar hazırlıklı olur.

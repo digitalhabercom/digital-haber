@@ -32,9 +32,3 @@ description: İngiliz girişim Humanoid’in robotları, Almanya’da Schaeffler
 Klasik endüstriyel robotlar hızlı ve hassas, fakat yeni bir işe uyarlanmaları pahalı. Geliştiriciler yapay zekanın, dağınık duran parçaları tutmak ya da farklı araç isteyen işler arasında geçiş yapmak gibi görevlerde bu engeli aşmasını umuyor.
 
 Yaygınlaşma ise henüz sınırlı. Bank of America tahminine göre geçen yıl dünyada yaklaşık 20 bin insansı robot sevk edildi; kurulan klasik endüstriyel robot sayısı ise 603 bindi. Banka 2030’da yıllık insansı robot sevkiyatının 1,2 milyona ulaşabileceğini öngörüyor. Geçen yılki sevkiyatların yüzde 95’i Çin’den geldi.
-
-## DigitalHaber yorumu
-
-Bu pilot, sahnede takla atan robot videolarından çok daha önemli. Fabrikada önemli olan gösteri değil; kaç saat durmadan çalıştığı, kaç kez hata yaptığı ve arızalanınca ne kadar beklediği. Günde 16 saatlik hedef bu soruları gerçek koşullarda cevaplayacak.
-
-İş kaybı kaygısı elbette yersiz değil. Ancak kısa vadede daha olası senaryo, robotların tekrarlayan ve yorucu istasyonlara yerleşmesi. Türkiye’nin güçlü otomotiv yan sanayisi için de ders açık: Teknisyenlerin robot programlama ve bakım becerilerine bugünden yatırım yapmak gerekiyor.

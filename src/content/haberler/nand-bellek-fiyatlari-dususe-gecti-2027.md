@@ -33,11 +33,3 @@ Değişimin arkasında yapay zeka yatırımlarındaki belirsizlik, finansman sor
 ## Her bellek ucuzlamayacak
 
 Burada önemli bir ayrım var. Fidelity fon yöneticisi Vivian Pai, tüketici flash belleğinde zirvenin görülmüş olabileceğini, DRAM’de ise 2027 boyunca ılımlı artışların süreceğini düşünüyor. Yapay zeka sunucularında kullanılan ileri bellek (HBM) talebi de hâlâ çok güçlü. Üreticilerin uzun vadeli ve bir kısmı iptal edilemeyen sözleşmeleri fiyatların sert düşmesini önleyebilir.
-
-## DigitalHaber yorumu
-
-Bu haberi “yarın her şey ucuzlayacak” diye okumayın. Toptan çip fiyatındaki düşüşün mağaza rafına yansıması aylar alır. Türkiye’de kur ve vergi etkisi de eklenince gecikme daha görünür olabilir.
-
-Bizim önerimiz ihtiyaca göre hareket etmek. Diskiniz doluyorsa ve işiniz aksıyorsa beklemek size zaman kaybettirir. Keyfi bir yükseltme düşünüyorsanız 2027’nin ilk yarısını izlemek mantıklı olabilir. RAM tarafında ise daha temkinli olmak gerekiyor, çünkü tahminler orada aynı yönü göstermiyor.
-
-Analist tahminlerinin bu dönemde sık değiştiğini de hatırlatalım. Birkaç ay önce aynı çevreler krizin yıllarca süreceğini konuşuyordu.

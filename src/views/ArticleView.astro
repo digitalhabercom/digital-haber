@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import ShareBar from '../components/ShareBar.astro';
 import ShareModal from '../components/ShareModal.astro';
 import AdSlot from '../components/AdSlot.astro';
+import reklam from '../data/reklam.json';
 import Newsletter from '../components/Newsletter.astro';
 import { SITE } from '../consts';
 import {
@@ -45,6 +46,12 @@ const tpLatest = all.filter((h) => h.id !== entry.id).slice(0, 5);
 // Sayaç verisi gelmezse (ya da henüz yoksa) panelde "En çok okunanlarda göster" işaretli haberler görünür
 const tpPopular = all.filter((h) => h.data.popular).slice(0, 5);
 const tpMap = Object.fromEntries(all.map((h) => [haberUrl(h.id, lang), [h.data.title, img(h.data.image, 160), fmtDate(h.data.date, lang)]]));
+
+// Yan banner sitenin kendi tanıtımıysa reklam adlandırması kullanılmaz (reklam engelleyiciler gizlemesin)
+const yan = reklam.alanlar['yan-alt'];
+const tanitim = yan.banner && /^https:\/\/(www\.)?digitalhaber\.com/.test(yan.link)
+  ? { src: yan.banner.replace('digitalhaber-banner-animasyonlu-300x600', 'digitalhaber-tanitim'), href: yan.link }
+  : null;
 
 const origin = Astro.site!.href.replace(/\/$/, '');
 const path = haberUrl(entry.id, lang);
@@ -219,7 +226,9 @@ const jsonLd = [
         </div>
         <script type="application/json" id="tp-map" set:html={JSON.stringify(tpMap).replace(/</g, '\\u003c')}></script>
       </div>
-      <div class="side-ad"><AdSlot pos="yan-alt" /></div>
+      {tanitim
+        ? <div class="yan-sabit"><a href={tanitim.href}><img src={tanitim.src} alt="DigitalHaber" width="300" height="600" /></a></div>
+        : <div class="side-ad"><AdSlot pos="yan-alt" /></div>}
     </div>
 
   </div>

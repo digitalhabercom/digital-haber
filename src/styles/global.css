@@ -1839,3 +1839,18 @@ body { margin-inline: auto; }
   .side-ad, .side-ad.is-tall { position: sticky; top: 72px; }
   .side-ad .ad img { width: auto; max-width: 100%; max-height: calc(100vh - 130px); }
 }
+
+/* Haber görseli altındaki kutu görselle aynı genişlikte */
+.actions-wrap { max-width: none; }
+.actions-wrap .actions-row { width: 100%; }
+
+/* Daha uzun haber görseli; "İlginizi Çekebilir" kutusu aynı hizada biter */
+@media (min-width: 1280px) {
+  .fig-row .figure img { aspect-ratio: auto; height: 450px; max-height: none; }
+  .fig-side .side-it { flex: 1; }
+}
+
+/* Sitenin kendi yan banner'ı: kaydırınca sayfayla birlikte iner */
+.yan-sabit { position: sticky; top: 72px; margin-top: 16px; text-align: center; }
+.yan-sabit img { display: block; margin-inline: auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 90px); border-radius: 8px; }
+@media (max-width: 1040px) { .yan-sabit { position: static; } }

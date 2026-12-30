@@ -1957,8 +1957,7 @@ body { margin-inline: auto; }
 :root:root:root:root:not([data-theme="dark"]) :is(.consent, .chip--tur, .article-body pre) { background: #27272a; }
 :root:root:root:root:not([data-theme="dark"]) .footer .footer-bottom { border-top-color: #e4e4e7; }
 
-/* ===== Logo: DigitalHaber.com (üst ve alt aynı) ===== */
-.logo-com { font-size: 0.72em; font-weight: 700; }
+/* ===== Logo: üst ve alt aynı ===== */
 :root:root:root .footer .logo { display: inline-flex; font-size: 1.75rem; text-decoration: none; }
 :root:root:root:root .footer .logo .logo-mark { width: 44px; height: 44px; }
 @media (max-width: 720px) {

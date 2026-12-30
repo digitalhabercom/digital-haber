@@ -1846,7 +1846,9 @@ body { margin-inline: auto; }
 
 /* Daha uzun haber görseli; "İlginizi Çekebilir" kutusu aynı hizada biter */
 @media (min-width: 1280px) {
-  .fig-row .figure img { aspect-ratio: auto; height: 450px; max-height: none; }
+  .fig-row { grid-template-columns: minmax(0, 1fr) 300px; }
+  .fig-row .figure img { aspect-ratio: auto; height: 340px; max-height: none; }
+  .fig-side .side-it img { width: 96px; height: 68px; }
   .fig-side .side-it { flex: 1; }
 }
 

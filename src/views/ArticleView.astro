@@ -35,7 +35,7 @@ const shareCat = (h: (typeof all)[number]) => h.data.categories.some((x) => d.ca
 const sameCat = all.filter((h) => h.id !== entry.id && shareCat(h));
 const others = all.filter((h) => h.id !== entry.id && !shareCat(h));
 const pool = [...sameCat, ...others];
-const similar = pool.slice(0, 4); // ana görselin yanındaki "İlginizi çekebilir" kutusu
+const similar = pool.slice(0, 3); // ana görselin yanındaki "İlginizi çekebilir" kutusu
 const queue = queueFor(all, entry, 12, lang);
 
 // Sağ sütun: "Son eklenen" | "Ayın en çok okunanları" sekmeli kutu. Altında "Yan sütun alt" reklam alanı (reklam girilince kutunun yerine değil, altında görünür).
@@ -466,7 +466,7 @@ const jsonLd = [
           const j = Math.floor(Math.random() * (i + 1));
           [cand[i], cand[j]] = [cand[j], cand[i]];
         }
-        const picks = cand.slice(0, 4); // ilk haberdeki kutuyla aynı sayıda
+        const picks = cand.slice(0, 3); // ilk haberdeki kutuyla aynı sayıda
         if (picks.length < 2) return;
         picks.forEach((it) => usedSim.add(it.id));
         box.querySelectorAll('.side-it').forEach((el) => el.remove());

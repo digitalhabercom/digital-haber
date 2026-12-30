@@ -1650,7 +1650,10 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   .cols > .side, .cols > .side--fill { align-self: stretch; display: flex; flex-direction: column; }
   /* En Çok Okunanlar sayfayla birlikte iner, sütunun sonunda soldaki içerikle aynı hizada biter.
      --mr-top, kutu ekrandan uzunsa altı görünsün diye MostRead.astro içinde hesaplanır. */
-  .cols > .side > section[aria-labelledby="mostread-title"] { position: sticky; top: var(--mr-top, 72px); }
+  /* Kutu en az ekran boyu kadar uzar (sağ altta boşluk kalmaz), başlıklar eşit aralıkla yayılır */
+  .cols > .side > section[aria-labelledby="mostread-title"] { position: sticky; top: var(--mr-top, 72px); min-height: var(--mr-min, 0px); display: flex; flex-direction: column; }
+  .cols > .side .mostread { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .cols > .side .mostread li { flex: 1 0 auto; align-content: center; }
 }
 
 /* ---------- Ana sayfa: Son Haberler 4 sıra; sol sütun ve En Çok Okunanlar aynı hizada biter ---------- */

@@ -26,13 +26,15 @@ const lang = langOf(Astro.url);
 </section>
 
 <script>
-  // Kutu ekrandan uzunsa, altı görünene kadar sayfayla kayar, sonra sabit kalır
+  // Kutu ekranı doldurur; ekrandan uzunsa altı görünene kadar sayfayla kayar, sonra sabit kalır
   const box = document.querySelector<HTMLElement>('.side > section[aria-labelledby="mostread-title"]');
   if (box) {
     const set = () => {
       // Sitede CSS zoom olabilir: ekran yüksekliğini kutunun kendi ölçüsüne çevir
       const zoom = box.getBoundingClientRect().height / box.offsetHeight || 1;
-      box.style.setProperty('--mr-top', `${Math.min(72, window.innerHeight / zoom - box.offsetHeight - 16)}px`);
+      const screen = window.innerHeight / zoom;
+      box.style.setProperty('--mr-min', `${screen - 72 - 12}px`);
+      box.style.setProperty('--mr-top', `${Math.min(72, screen - box.offsetHeight - 12)}px`);
     };
     new ResizeObserver(set).observe(box);
     window.addEventListener('resize', set);

@@ -1854,3 +1854,7 @@ body { margin-inline: auto; }
 .yan-sabit { position: sticky; top: 72px; margin-top: 16px; text-align: center; }
 .yan-sabit img { display: block; margin-inline: auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 90px); border-radius: 8px; }
 @media (max-width: 1040px) { .yan-sabit { position: static; } }
+
+/* Haber metni tam genişlik: "İlginizi Çekebilir" kutusunun altına kadar uzanır */
+.article-col .article-body, .article-col .article-body > * { max-width: none; }
+.article-body table { width: 100%; }

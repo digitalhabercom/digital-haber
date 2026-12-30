@@ -2088,3 +2088,14 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .story,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .newslist > .story-row.story-row--big,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .grid4 > .story { border: 1px solid #3a3d45 !important; }
+
+/* ===== Koyu tema: beyaz logo, sayfayla uyumlu logo alanı ===== */
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .masthead,
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .footer { background:#17181c; }
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-mark svg .bg { fill:#fff; }
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-mark svg .ring { stroke:#fff; }
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-mark svg .arc { stroke:#17181c; }
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-mark svg .dot { fill:#17181c; }
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo,
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-text,
+:root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-text b { color:#fff;-webkit-text-fill-color:#fff; }

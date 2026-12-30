@@ -1891,3 +1891,16 @@ body { margin-inline: auto; }
   }
   :root:root:root:root:root:root .home .side .mostread, :root:root:root:root:root:root .home .side .mostread li { flex: none; }
 }
+
+/* Haber kutuları: "En Çok Okunanlar" kutusuyla aynı çerçeve ve zemin rengi; resim biraz küçük */
+:root:root:root:root:root:root .home .latest-list > .story { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); border: 1px solid #c9ced8; background: #eef0f3; }
+:root:root:root:root:root:root .home .cols > .side > section[aria-labelledby="mostread-title"] { border: 1px solid #c9ced8; background: #eef0f3; }
+:root:root:root:root:root:root[data-theme='dark'] .home .latest-list > .story,
+:root:root:root:root:root:root[data-theme='dark'] .home .cols > .side > section[aria-labelledby="mostread-title"] { border-color: #3a404e; background: #1d2129; }
+/* Sağ sütun bir tık daha geniş */
+@media (min-width: 981px) {
+  :root:root:root:root:root:root .home .cols { grid-template-columns: minmax(0, 1fr) 370px; }
+}
+@media (max-width: 560px) {
+  :root:root:root:root:root:root .home .latest-list > .story { grid-template-columns: 34% minmax(0, 1fr); }
+}

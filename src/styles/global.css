@@ -1894,34 +1894,34 @@ body { margin-inline: auto; }
 :root:root .home--panel > h1.sr-only + .panel { margin-top: 0; border-top-width: 0; border-radius: 0 0 16px 16px; }
 
 
-/* ===== TEMA K1. Beyaz + Kırmızı Çizgi ===== */
+/* ===== TEMA K2. Gri Zemin + Kırmızı Menü ===== */
 
-:root:root:root:root:not([data-theme="dark"]):not([data-theme="dark"]){--brand:#d71920;--accent:#d71920;--cobalt:#d71920;--signal:#d71920;--hot:#d71920;--bg:#ffffff;--panel:#ffffff;--surface:#ffffff;--ink:#18181b;--muted:#5f5f66;--line:#e4e4e7;--navy:#ffffff;--night:#ffffff;--brand-navy:#ffffff;--brand-blue:#d71920;--brand-sky:#d71920;--radius:4px;--tint:color-mix(in srgb,#d71920 14%,#ffffff)}
-:root:root:root:root:not([data-theme="dark"]) body,:root:root:root:root:not([data-theme="dark"]) body:has(.panel){background:#ffffff;color:#18181b}
-:root:root:root:root:not([data-theme="dark"]) .ticker{background:#f4f4f5;color:#18181b} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a{color:#18181b}
-:root:root:root:root:not([data-theme="dark"]) .ticker-label{background:#d71920;color:#ffffff} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a::before{background:#d71920}
-:root:root:root:root:not([data-theme="dark"]) .mk{background:#ffffff;color:#18181b;border-bottom:1px solid #e4e4e7} :root:root:root:root:not([data-theme="dark"]) .mk-i b,:root:root:root:root:not([data-theme="dark"]) .mk-t .mk-l{color:#18181b} :root:root:root:root:not([data-theme="dark"]) .mk-l{color:#18181b;opacity:.75}
+:root:root:root:root:not([data-theme="dark"]):not([data-theme="dark"]){--brand:#c4161c;--accent:#c4161c;--cobalt:#c4161c;--signal:#c4161c;--hot:#c4161c;--bg:#e9e9ec;--panel:#f6f6f7;--surface:#ffffff;--ink:#1f1f23;--muted:#5f5f66;--line:#dcdce0;--navy:#c4161c;--night:#ffffff;--brand-navy:#ffffff;--brand-blue:#c4161c;--brand-sky:#c4161c;--radius:6px;--tint:color-mix(in srgb,#c4161c 14%,#ffffff)}
+:root:root:root:root:not([data-theme="dark"]) body,:root:root:root:root:not([data-theme="dark"]) body:has(.panel){background:#e9e9ec;color:#1f1f23}
+:root:root:root:root:not([data-theme="dark"]) .ticker{background:#ffffff;color:#f1f5f9} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a{color:#f1f5f9}
+:root:root:root:root:not([data-theme="dark"]) .ticker-label{background:#c4161c;color:#ffffff} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a::before{background:#c4161c}
+:root:root:root:root:not([data-theme="dark"]) .mk{background:#f4f4f5;color:#1f1f23;border-bottom:1px solid #dcdce0} :root:root:root:root:not([data-theme="dark"]) .mk-i b,:root:root:root:root:not([data-theme="dark"]) .mk-t .mk-l{color:#1f1f23} :root:root:root:root:not([data-theme="dark"]) .mk-l{color:#1f1f23;opacity:.75}
 :root:root:root:root:not([data-theme="dark"]) .mk-c.up{color:#15803d} :root:root:root:root:not([data-theme="dark"]) .mk-c.dn{color:#b91c1c}
-:root:root:root:root:not([data-theme="dark"]) .masthead{background:#ffffff;border-bottom:1px solid #e4e4e7} :root:root:root:root:not([data-theme="dark"]) .masthead .logo,:root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-text{color:#18181b;-webkit-text-fill-color:#18181b} :root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-text b{color:#d71920}
-:root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-mark svg .bg{fill:#d71920} :root:root:root:root:not([data-theme="dark"]) .logo-mark{background:transparent}
+:root:root:root:root:not([data-theme="dark"]) .masthead{background:#ffffff;border-bottom:1px solid #dcdce0} :root:root:root:root:not([data-theme="dark"]) .masthead .logo,:root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-text{color:#18181b;-webkit-text-fill-color:#18181b} :root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-text b{color:#c4161c}
+:root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-mark svg .bg{fill:#c4161c} :root:root:root:root:not([data-theme="dark"]) .logo-mark{background:transparent}
 :root:root:root:root:not([data-theme="dark"]) .masthead .tool{color:#18181b;box-shadow:inset 0 0 0 1px color-mix(in srgb,#18181b 30%,transparent)} :root:root:root:root:not([data-theme="dark"]) .masthead .tool svg{stroke:#18181b}
-:root:root:root:root:not([data-theme="dark"]) .masthead .hs-btn{background:#d71920;color:#ffffff}
-:root:root:root:root:not([data-theme="dark"]) .nav{background:#ffffff;border-top:1px solid color-mix(in srgb,#27272a 16%,#ffffff);border-bottom:1px solid #e4e4e7}
-:root:root:root:root:not([data-theme="dark"]) .nav a{color:#27272a} :root:root:root:root:not([data-theme="dark"]) .nav a:hover,:root:root:root:root:not([data-theme="dark"]) .nav a.active,:root:root:root:root:not([data-theme="dark"]) .nav a.active:hover{color:#27272a;background:color-mix(in srgb,#27272a 10%,#ffffff)}
-:root:root:root:root:not([data-theme="dark"]) .nav a.active{box-shadow:inset 0 -3px 0 #d71920}
-:root:root:root:root:not([data-theme="dark"]) .panel{background:#ffffff;border-color:#e4e4e7}
-:root:root:root:root:not([data-theme="dark"]) .story,:root:root:root:root:not([data-theme="dark"]) .story-row,:root:root:root:root:not([data-theme="dark"]) .grid4>.story,:root:root:root:root:not([data-theme="dark"]) .newslist>.story-row.story-row--big{border-color:#e4e4e7}
-:root:root:root:root:not([data-theme="dark"]) .newslist.newslist--home>.story-row.story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section[aria-labelledby="mostread-title"]{background:#ffffff;border-color:#e4e4e7}
-:root:root:root:root:not([data-theme="dark"]) .mt,:root:root:root:root:not([data-theme="dark"]) .story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section{border-radius:4px}
-:root:root:root:root:not([data-theme="dark"]) .mostread li::before{color:#d71920}
+:root:root:root:root:not([data-theme="dark"]) .masthead .hs-btn{background:#c4161c;color:#ffffff}
+:root:root:root:root:not([data-theme="dark"]) .nav{background:#c4161c;border-top:1px solid color-mix(in srgb,#ffffff 16%,#c4161c);border-bottom:1px solid #dcdce0}
+:root:root:root:root:not([data-theme="dark"]) .nav a{color:#ffffff} :root:root:root:root:not([data-theme="dark"]) .nav a:hover,:root:root:root:root:not([data-theme="dark"]) .nav a.active,:root:root:root:root:not([data-theme="dark"]) .nav a.active:hover{color:#ffffff;background:color-mix(in srgb,#ffffff 10%,#c4161c)}
+:root:root:root:root:not([data-theme="dark"]) .nav a.active{box-shadow:inset 0 -3px 0 #c4161c}
+:root:root:root:root:not([data-theme="dark"]) .panel{background:#f6f6f7;border-color:#dcdce0}
+:root:root:root:root:not([data-theme="dark"]) .story,:root:root:root:root:not([data-theme="dark"]) .story-row,:root:root:root:root:not([data-theme="dark"]) .grid4>.story,:root:root:root:root:not([data-theme="dark"]) .newslist>.story-row.story-row--big{border-color:#dcdce0}
+:root:root:root:root:not([data-theme="dark"]) .newslist.newslist--home>.story-row.story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section[aria-labelledby="mostread-title"]{background:#ffffff;border-color:#dcdce0}
+:root:root:root:root:not([data-theme="dark"]) .mt,:root:root:root:root:not([data-theme="dark"]) .story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section{border-radius:6px}
+:root:root:root:root:not([data-theme="dark"]) .mostread li::before{color:#c4161c}
 
-:root:root:root:root:not([data-theme="dark"]) .ticker{background:#f4f4f5;color:#27272a;border-bottom:1px solid #e4e4e7} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a{color:#27272a}
-:root:root:root:root:not([data-theme="dark"]) .masthead .hs-btn{background:#d71920;color:#ffffff} :root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-mark svg .bg{fill:#d71920}
-:root:root:root:root:not([data-theme="dark"]) .masthead .hs input{background:#ffffff;color:#18181b;box-shadow:inset 0 0 0 1px #e4e4e7}
-:root:root:root:root:not([data-theme="dark"]) .nav a,:root:root:root:root:not([data-theme="dark"]) .nav a.active{background:transparent} :root:root:root:root:not([data-theme="dark"]) .nav a:hover{color:#d71920;background:transparent} :root:root:root:root:not([data-theme="dark"]) .nav a.active{color:#27272a}
-:root:root:root:root:not([data-theme="dark"]) .mt,:root:root:root:root:not([data-theme="dark"]) .story-row,:root:root:root:root:not([data-theme="dark"]) .story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section,:root:root:root:root:not([data-theme="dark"]) .panel,:root:root:root:root:not([data-theme="dark"]) .story-row img{border-radius:4px!important}
-:root:root:root:root:not([data-theme="dark"]) .masthead{border:0} :root:root:root:root:not([data-theme="dark"]) .nav{border-top:1px solid #e4e4e7;border-bottom:3px solid #d71920} :root:root:root:root:not([data-theme="dark"]) .panel{border:0;box-shadow:none} :root:root:root:root:not([data-theme="dark"]) .sec-head h2{border-left:5px solid #d71920;padding-left:12px}:root:root:root:root:not([data-theme="dark"]) .ticker-label::before{background:#fff}
-:root:root:root:root:not([data-theme="dark"]) .footer .logo-mark svg .bg{fill:#d71920} :root:root:root:root:not([data-theme="dark"]) .footer .logo-text b{color:#ff6b6f;-webkit-text-fill-color:#ff6b6f}
+:root:root:root:root:not([data-theme="dark"]) .ticker{background:#ffffff;color:#27272a;border-bottom:1px solid #dcdce0} :root:root:root:root:not([data-theme="dark"]) .ticker-grp a{color:#27272a}
+:root:root:root:root:not([data-theme="dark"]) .masthead .hs-btn{background:#c4161c;color:#ffffff} :root:root:root:root:not([data-theme="dark"]) .masthead .logo .logo-mark svg .bg{fill:#c4161c}
+:root:root:root:root:not([data-theme="dark"]) .masthead .hs input{background:#f6f6f7;color:#1f1f23;box-shadow:inset 0 0 0 1px #dcdce0}
+:root:root:root:root:not([data-theme="dark"]) .nav a,:root:root:root:root:not([data-theme="dark"]) .nav a.active{background:transparent} :root:root:root:root:not([data-theme="dark"]) .nav a:hover{color:#c4161c;background:transparent} :root:root:root:root:not([data-theme="dark"]) .nav a.active{color:#ffffff}
+:root:root:root:root:not([data-theme="dark"]) .mt,:root:root:root:root:not([data-theme="dark"]) .story-row,:root:root:root:root:not([data-theme="dark"]) .story-row--big,:root:root:root:root:not([data-theme="dark"]) .side>section,:root:root:root:root:not([data-theme="dark"]) .panel,:root:root:root:root:not([data-theme="dark"]) .story-row img{border-radius:6px!important}
+:root:root:root:root:not([data-theme="dark"]) .nav{border:0} :root:root:root:root:not([data-theme="dark"]) .nav a:hover{color:#fff;background:#a80f15} :root:root:root:root:not([data-theme="dark"]) .nav a.active{color:#fff;background:#930c11;box-shadow:none}:root:root:root:root:not([data-theme="dark"]) .ticker-label::before{background:#fff}
+:root:root:root:root:not([data-theme="dark"]) .footer .logo-mark svg .bg{fill:#c4161c} :root:root:root:root:not([data-theme="dark"]) .footer .logo-text b{color:#ff6b6f;-webkit-text-fill-color:#ff6b6f}
 /* Koyu tema: aynı düzen, mavi yerine kırmızı */
 :root:root:root:root[data-theme="dark"]{--brand:#ff6b6f;--brand-dark:#d71920;--brand-blue:#ff6b6f;--brand-sky:#ff6b6f;--brand-dot:#ff6b6f;--tint:#3a1d22}
 :root:root:root:root[data-theme="dark"] .logo .logo-mark svg .bg{fill:#d71920}

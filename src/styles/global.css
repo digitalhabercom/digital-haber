@@ -2152,3 +2152,9 @@ body { margin-inline: auto; }
   .footer .footer-grid ul { gap: 8px 22px; }
   .footer .footer-grid p { grid-row: 3; }
 }
+
+/* ===== İç kutu ve ayırıcı çizgileri daha ince (ana çerçeve aynı) ===== */
+:root:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main :is(.story, .newslist > .story-row, .side > section, .panel--mostread, .crumbs, .article-col, .actions-row, .fig-side, .tp, .authorbox, button.listen) { border-color: #dfdfe4 !important; border-width: 0.5px !important; }
+:root:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main :is(.sec-head, .side, .side li, .side-it, .tp-it, .tp-tabs, .tp-tab, .share-grid, .article-col span, a.pg) { border-color: #e8e8eb !important; }
+:root:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main :is(.story, .newslist > .story-row, .side > section, .panel--mostread, .crumbs, .article-col, .actions-row, .fig-side, .tp, .authorbox, button.listen) { border-color: #34373e !important; border-width: 0.5px !important; }
+:root:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main :is(.sec-head, .side, .side li, .side-it, .tp-it, .tp-tabs, .tp-tab, .share-grid, .article-col span, a.pg) { border-color: #2b2e34 !important; }

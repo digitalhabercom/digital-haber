@@ -417,8 +417,9 @@ const jsonLd = [
     const setCurrent = (a: HTMLElement) => {
       current = a;
       w.__dhCtx = ctxOf(a);
-      if (a.dataset.path) history.replaceState(null, '', a.dataset.path);
+      // Başlık adresten önce değişir: Analytics adres değiştiği anda o anki başlığı alır
       if (a.dataset.doctitle) document.title = a.dataset.doctitle;
+      if (a.dataset.path) history.replaceState(null, '', a.dataset.path);
       // Aşağı kayınca ekrana gelen haber: kendi okunma sayacına yaz + analitiğe sanal sayfa görüntülemesi gönder
       w.__dhCountView?.(a);
       const pv = a.dataset.path || '';

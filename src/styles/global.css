@@ -2186,3 +2186,10 @@ body { margin-inline: auto; }
 .footer .footer-grid ul { gap: 8px 0; }
 .footer .footer-grid li + li { border-left: 1px solid #c9c9d0; margin-left: 18px; padding-left: 18px; }
 :root[data-theme='dark'] .footer .footer-grid li + li { border-left-color: #3e414a; }
+
+/* ---------- Antrasit dış zemin (açık tema) ---------- */
+html:not([data-theme='dark']),
+html:not([data-theme='dark']) body,
+html:not([data-theme='dark']) body:has(.panel) { background: #2b2e33 !important; }
+html:not([data-theme='dark']) .langbar { background: #373b42; color: #f2f3f5; }
+html:not([data-theme='dark']) .langbar button:not(#langbar-go) { color: #c3c7cf; }

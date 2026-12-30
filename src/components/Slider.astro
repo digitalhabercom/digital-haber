@@ -1,6 +1,6 @@
 ---
-// MANŞET TASARIM 10: ikiz manşet + altında 3 haber
-import { catOf, haberUrl, img, type Haber } from '../lib/news';
+// MANŞET TASARIM 8: kategori sekmeli manşet
+import { catOf, getNews, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -10,22 +10,55 @@ interface Props {
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
-const five = items.slice(0, 5);
+const all = await getNews(lang);
+// En az 3 haberi olan kategoriler sekme olur (en fazla 5 tane)
+const slugs = [...new Set(all.map((h) => h.data.category))]
+  .filter((s) => all.filter((h) => h.data.categories.includes(s)).length >= 3)
+  .slice(0, 5);
+const tabs = [
+  { id: 'tumu', name: lang === 'en' ? 'All' : 'Tümü', list: items.slice(0, 3) },
+  ...slugs.map((s) => ({ id: s, name: catOf(s, lang).name, list: all.filter((h) => h.data.categories.includes(s)).slice(0, 3) })),
+];
 ---
 
-<section class="mn10" id="hero" aria-label={t.heroAria}>
+<section class="mn8" id="hero" aria-label={t.heroAria}>
+  <div class="mn-tabs" role="tablist">
+    {
+      tabs.map((tab, i) => (
+        <button type="button" role="tab" id={`mn-t-${tab.id}`} aria-controls={`mn-p-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'}>{tab.name}</button>
+      ))
+    }
+  </div>
   {
-    five.map((h, i) => (
-      <a class:list={['mn-card', { big: i < 2 }]} href={haberUrl(h.id, lang)}>
-        <img src={img(h.data.image, 960)} alt={h.data.imageAlt ?? h.data.title} width="960" height="600" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+    tabs.map((tab, i) => (
+      <div class="mn-panel" role="tabpanel" id={`mn-p-${tab.id}`} aria-labelledby={`mn-t-${tab.id}`} hidden={i !== 0}>
+        {tab.list.map((h, k) => (
+          <a class="mn-card " href={haberUrl(h.id, lang)}>
+        <img src={img(h.data.image, 960)} alt={h.data.imageAlt ?? h.data.title} width="960" height="600" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
         <span class="mn-copy">
           <span class="mn-tag" style={`background:${catOf(h.data.category, lang).color}`}>{catOf(h.data.category, lang).name}</span>
           <h2>{h.data.title}</h2>
         </span>
       </a>
+        ))}
+      </div>
     ))
   }
 </section>
+
+<script>
+  const root = document.getElementById('hero');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role=tabpanel]'));
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((x, k) => x.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+        panels.forEach((p, k) => (p.hidden = k !== i));
+      });
+    });
+  }
+</script>
 
 <style>
   .mn-card { position: relative; display: flex; align-items: flex-end; overflow: hidden; border-radius: 14px; background: #21232e; color: #fff; min-width: 0; min-height: 0; }
@@ -37,16 +70,16 @@ const five = items.slice(0, 5);
   .mn-card h2 { margin: 0; font-size: 1.0625rem; line-height: 1.25; font-weight: 800; color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .mn-card.big h2 { font-size: 1.5rem; }
   @media (max-width: 700px) { .mn-card.big h2 { font-size: 1.1875rem; } .mn-card h2 { font-size: 0.9375rem; } .mn-copy { padding: 10px 12px; } }
-  .mn10 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: clamp(250px, 23vw, 340px) clamp(160px, 14vw, 210px); gap: 10px; }
-  .mn10 .mn-card { grid-column: span 2; }
-  .mn10 .mn-card:nth-child(-n + 2) { grid-column: span 3; }
-  .mn10 .mn-card:nth-child(-n + 2) h2 { font-size: 1.5rem; }
+  .mn-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; }
+  .mn-tabs button { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.9375rem; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+  .mn-tabs button[aria-selected='true'] { background: #0f68a6; border-color: #0f68a6; color: #fff; }
+  .mn-panel { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; height: clamp(340px, 29vw, 440px); }
+  .mn-panel[hidden] { display: none; }
+  .mn-panel .mn-card:first-child { grid-row: 1 / -1; }
+  .mn-panel .mn-card:first-child h2 { font-size: 1.625rem; }
   @media (max-width: 700px) {
-    .mn10 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 160px; }
-    .mn10 .mn-card { grid-column: auto; }
-    .mn10 .mn-card:nth-child(-n + 2) { grid-column: 1 / -1; min-height: 210px; }
-    .mn10 { grid-auto-rows: minmax(160px, auto); }
-    .mn10 .mn-card:nth-child(-n + 2) h2 { font-size: 1.1875rem; }
-    .mn10 .mn-card:last-child { grid-column: 1 / -1; }
+    .mn-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 220px 150px; height: auto; }
+    .mn-panel .mn-card:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .mn-panel .mn-card:first-child h2 { font-size: 1.1875rem; }
   }
 </style>

@@ -1980,3 +1980,11 @@ body { margin-inline: auto; }
 /* ===== Logo halkaları: sitenin kırmızısı ===== */
 :root:root:root:root .logo .logo-mark svg .ring { stroke: #c4161c; }
 :root:root:root:root[data-theme="dark"] .logo .logo-mark svg .ring { stroke: #ff6b6f; }
+
+/* ===== Kayan yazı: koyu antrasit şerit, beyaz yazı ===== */
+:root:root:root:root:root:not([data-theme="dark"]) .ticker { background: #27272a; color: #fff; border-bottom: 0; }
+:root:root:root:root:root:not([data-theme="dark"]) .ticker-grp a { color: #fff; }
+
+/* ===== Logo alanı: biraz daha yüksek ===== */
+:root:root:root:root .masthead .masthead-in { padding-block: 22px; }
+@media (max-width: 720px) { :root:root:root:root .masthead .masthead-in { padding-block: 16px; } }

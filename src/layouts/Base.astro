@@ -93,6 +93,10 @@ const ldString = JSON.stringify(ld).replace(/</g, '\\u003c');
 <html lang={t.htmlLang}>
   <head>
   
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KLBKSXFN"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

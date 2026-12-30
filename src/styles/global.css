@@ -2181,3 +2181,8 @@ body { margin-inline: auto; }
 @media (max-width: 720px) {
   :root:root:root:root:root:root:root:root:root:root:root:root main .panel :is(.article-col, .crumbs) { border: 0 !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; }
 }
+
+/* ===== Alt bilgi bağlantıları arasında ince dikey ayraç ===== */
+.footer .footer-grid ul { gap: 8px 0; }
+.footer .footer-grid li + li { border-left: 1px solid #c9c9d0; margin-left: 18px; padding-left: 18px; }
+:root[data-theme='dark'] .footer .footer-grid li + li { border-left-color: #3e414a; }

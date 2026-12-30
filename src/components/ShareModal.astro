@@ -88,6 +88,23 @@ const nets = [
     dlg.showModal();
   };
 
+  // Bilgisayarda paylaşım sayfası yeni sekme yerine ortada küçük bir pencerede açılır.
+  // Telefonda (dokunmatik) dokunulmaz: bağlantı ilgili uygulamaya gider.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.sharebar a[href], dialog.share a[data-net]');
+    if (!a || !a.href.startsWith('http') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const width = 600;
+    const height = 640;
+    const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+    const top = Math.round(window.screenY + (window.outerHeight - height) / 2);
+    const popup = window.open(a.href, '_blank', `popup,width=${width},height=${height},left=${left},top=${top}`);
+    if (!popup) return; // pencere engellendiyse bağlantı normal şekilde açılır
+    popup.opener = null;
+    e.preventDefault();
+    if (dlg?.open) dlg.close();
+  });
+
   // Tek bir dinleyici: sonradan eklenen haberlerdeki butonlar da çalışır
   document.addEventListener('click', (e) => {
     const el = e.target as HTMLElement;

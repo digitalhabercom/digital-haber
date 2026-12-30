@@ -21,7 +21,7 @@ const { slides, feed } = homeSets(all);
 const slideIds = new Set(slides.map((x) => x.id));
 const feedIds = new Set(feed.map((h) => h.id));
 
-const popular = getPopular(all, 60); // sütunu dolduracak kadarı gösterilir
+const popular = getPopular(all, 10);
 const PAGE_SIZE = 20;
 const olderCount = all.filter((h) => !feedIds.has(h.id)).length;
 const totalPages = 1 + Math.ceil(olderCount / PAGE_SIZE);
@@ -83,7 +83,7 @@ const jsonLd = {
 
           <aside class="side side--fill" style="margin-top:16px" aria-label={t.sideAria}>
             <AdSlot pos="yan-ust" />
-            <MostRead items={popular} />
+            <MostRead items={popular} images />
           </aside>
         </div>
         {lang === 'tr' && totalPages > 1 && <Pager current={1} total={totalPages} />}
@@ -96,24 +96,3 @@ const jsonLd = {
     )
   }
 </Base>
-
-<script>
-  // "En Çok Okunanlar" kutusu haberlerle aynı hizada biter: sığan kadar haber gösterilir.
-  const box = document.querySelector<HTMLElement>('.home .side > section');
-  const list = box?.querySelector<HTMLElement>('.mostread');
-  if (box && list) {
-    const items = Array.from(list.children) as HTMLElement[];
-    const wide = window.matchMedia('(min-width: 981px)');
-    const fill = () => {
-      items.forEach((li) => (li.hidden = false));
-      // Telefonda sütun alta geçtiği için ilk 10 haber yeterli
-      if (!wide.matches) return items.forEach((li, i) => (li.hidden = i >= 10));
-      const limit = list.getBoundingClientRect().bottom;
-      let full = false;
-      const over = items.map((li) => (full ||= li.getBoundingClientRect().bottom > limit + 1));
-      items.forEach((li, i) => (li.hidden = over[i]));
-    };
-    new ResizeObserver(fill).observe(box);
-    document.fonts.ready.then(fill);
-  }
-</script>

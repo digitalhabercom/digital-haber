@@ -1884,14 +1884,18 @@ body { margin-inline: auto; }
   .latest-list .story p { display: none; }
 }
 
-/* Sağ sütun: kutu haberlerin bittiği yere kadar uzar, altında boşluk kalmaz */
-.home .mostread li[hidden] { display: none !important; }
+/* Sağ sütun: 10 haber, kutu haberlerin bittiği hizaya kadar uzar; fazla yüksekliği resimler doldurur */
+.mostread .mr-img { display: none; }
 @media (min-width: 981px) {
   :root:root:root:root:root:root .home .cols > .side > section[aria-labelledby="mostread-title"] {
-    flex: 1 1 0; min-height: 0; position: static; display: flex; flex-direction: column; overflow: hidden;
+    flex: 1 1 0; min-height: 0; position: static; display: flex; flex-direction: column;
   }
-  :root:root:root:root:root:root .home .side .mostread { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-  :root:root:root:root:root:root .home .side .mostread li { flex: 1 0 auto; align-items: center; }
+  :root:root:root:root:root:root .home .side .mostread { flex: 1 0 auto; display: flex; flex-direction: column; }
+  :root:root:root:root:root:root .home .side .mostread li { flex: 1 1 0; grid-template-rows: minmax(120px, 1fr) auto; row-gap: 10px; align-items: start; }
+  .home .side .mostread li::before { grid-column: 1; grid-row: 2; }
+  .home .side .mostread li > div { grid-column: 2; grid-row: 2; }
+  .home .side .mostread .mr-img { display: block; grid-column: 1 / -1; grid-row: 1; align-self: stretch; position: relative; overflow: hidden; border-radius: 8px; background: var(--line); }
+  .home .side .mostread .mr-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
 
 /* Haber kutuları: "En Çok Okunanlar" kutusuyla aynı çerçeve ve zemin rengi; resim biraz küçük */
@@ -1906,3 +1910,6 @@ body { margin-inline: auto; }
 @media (max-width: 560px) {
   :root:root:root:root:root:root .home .latest-list > .story { grid-template-columns: 34% minmax(0, 1fr); }
 }
+
+/* Ana sayfa: menü ile manşet kutusu bitişik (kutudan önce gizli h1 olduğu için :first-child kuralı tutmuyordu) */
+:root:root .home--panel > h1.sr-only + .panel { margin-top: 0; border-top-width: 0; border-radius: 0 0 16px 16px; }

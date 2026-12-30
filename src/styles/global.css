@@ -1988,3 +1988,13 @@ body { margin-inline: auto; }
 /* ===== Logo alanı: biraz daha yüksek ===== */
 :root:root:root:root .masthead .masthead-in { padding-block: 22px; }
 @media (max-width: 720px) { :root:root:root:root .masthead .masthead-in { padding-block: 16px; } }
+
+/* ===== Alt bölüm: üst şeritle aynı antrasit ===== */
+:root:root:root:root:root:root .footer { background: #27272a; color: #d4d4d8; border-top: 0; }
+:root:root:root:root:root:root .footer :is(p, li, span) { color: #d4d4d8; }
+:root:root:root:root:root:root .footer a { color: #f4f4f5; }
+:root:root:root:root:root:root .footer a:hover { color: #fff; }
+:root:root:root:root:root:root .footer .logo .logo-text { color: #fff; -webkit-text-fill-color: #fff; }
+:root:root:root:root:root:root .footer .logo .logo-text b { color: #ff6b6f; -webkit-text-fill-color: #ff6b6f; }
+:root:root:root:root:root:root .footer .foot-social { background: transparent; border-top: 1px solid #47474d; }
+:root:root:root:root:root:root .footer .foot-social a:is(:hover, :focus-visible) { background: #fff; color: #c4161c; }

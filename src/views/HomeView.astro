@@ -71,8 +71,8 @@ const jsonLd = {
             <div class="sec-head">
               <h2 id="son-haberler">{t.latestNews}</h2>
             </div>
-            <div class="grid4 latest5">
-              {feed.map((h, i) => <NewsCard item={h} excerpt={false} eager={i < 4} />)}
+            <div class="latest-list">
+              {feed.map((h, i) => <NewsCard item={h} author eager={i < 3} />)}
             </div>
           </section>
 
@@ -96,3 +96,18 @@ const jsonLd = {
     )
   }
 </Base>
+
+<script>
+  // Yan sütundaki "En Çok Okunanlar" sayfayla birlikte iner. Kutu ekrandan uzunsa
+  // önce sonuna kadar kayar, alt kenarı ekranın altına gelince sabitlenir.
+  const box = document.querySelector<HTMLElement>('.home .side > section');
+  if (box) {
+    const place = () => {
+      // Sitede CSS zoom olduğu için ekran yüksekliğini kutunun ölçeğine çeviriyoruz
+      const zoom = box.getBoundingClientRect().height / box.offsetHeight || 1;
+      box.style.top = `${Math.min(72, window.innerHeight / zoom - box.offsetHeight - 16)}px`;
+    };
+    new ResizeObserver(place).observe(box);
+    window.addEventListener('resize', place);
+  }
+</script>

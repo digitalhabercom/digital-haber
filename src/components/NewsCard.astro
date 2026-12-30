@@ -7,8 +7,9 @@ interface Props {
   variant?: 'card' | 'lead' | 'row' | 'row-big';
   excerpt?: boolean;
   eager?: boolean;
+  author?: boolean;
 }
-const { item, variant = 'card', excerpt = true, eager = false } = Astro.props;
+const { item, variant = 'card', excerpt = true, eager = false, author = false } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
 const d = item.data;
@@ -29,6 +30,7 @@ const isRow = variant === 'row' || variant === 'row-big';
     <h3>{d.title}</h3>
     {excerpt && variant !== 'row' && <p>{descOf(item)}</p>}
     <div class="meta">
+      {author && d.author && <span>{d.author}</span>}
       <time datetime={d.date.toISOString()} data-rel>{fmtShort(d.date, lang)}</time>
     </div>
   </div>

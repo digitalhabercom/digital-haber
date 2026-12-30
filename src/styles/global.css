@@ -2013,9 +2013,9 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social a:is(:hover, :focus-visible) { color: #c4161c; }
 
 /* ===== Sitenin dış çerçevesi (ince gri çizgi) ===== */
-:root:root:root:root:root:root:not([data-theme="dark"]) :is(.ticker, .masthead, .nav, .footer, main .panel) { border-left: 1px solid #a9a9b2; border-right: 1px solid #a9a9b2; box-sizing: border-box; }
-:root:root:root:root:root:root:not([data-theme="dark"]) .ticker { border-top: 1px solid #a9a9b2; }
-:root:root:root:root:root:root:not([data-theme="dark"]) .footer { border-bottom: 1px solid #a9a9b2; }
+:root:root:root:root:root:root:not([data-theme="dark"]) :is(.ticker, .masthead, .nav, .footer, main .panel) { border-left: 1px solid #c9c9d0; border-right: 1px solid #c9c9d0; box-sizing: border-box; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .ticker { border-top: 1px solid #c9c9d0; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer { border-bottom: 1px solid #c9c9d0; }
 
 /* ===== Koyu tema: yumuşak antrasit ===== */
 :root:root:root:root:root:root:root:root[data-theme='dark'] { --bg:#121316;--surface:#1b1d21;--panel:#1b1d21;--ink:#e4e4e7;--muted:#a1a1aa;--line:#2c2f36;--navy:#1b1d21; }
@@ -2076,7 +2076,7 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root:not([data-theme='dark']) main .panel--mostread,
 :root:root:root:root:root:root:root:root:not([data-theme='dark']) main .story,
 :root:root:root:root:root:root:root:root:not([data-theme='dark']) main .newslist > .story-row.story-row--big,
-:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .grid4 > .story { border: 1px solid #a9a9b2 !important; }
+:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .grid4 > .story { border: 1px solid #c9c9d0 !important; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .crumbs,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .article-col,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .actions-row,
@@ -2087,7 +2087,7 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .panel--mostread,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .story,
 :root:root:root:root:root:root:root:root[data-theme='dark'] main .newslist > .story-row.story-row--big,
-:root:root:root:root:root:root:root:root[data-theme='dark'] main .grid4 > .story { border: 1px solid #3a3d45 !important; }
+:root:root:root:root:root:root:root:root[data-theme='dark'] main .grid4 > .story { border: 1px solid #4a4d56 !important; }
 
 /* ===== Koyu tema: beyaz logo, sayfayla uyumlu logo alanı ===== */
 :root:root:root:root:root:root:root:root:root[data-theme='dark'] .masthead,
@@ -2099,3 +2099,41 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo,
 :root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-text,
 :root:root:root:root:root:root:root:root:root[data-theme='dark'] .logo .logo-text b { color:#fff;-webkit-text-fill-color:#fff; }
+
+/* ===== İnce kenarlık: çerçeve, kutular ve logo alanı ===== */
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .crumbs,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .article-col,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .actions-row,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .fig-side,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .tp,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .authorbox,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .side > section,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .panel--mostread,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .story,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .newslist > .story-row.story-row--big,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .grid4 > .story { border-width: 0.5px !important; }
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .ticker,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .masthead,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .nav,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .footer,
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) main .panel { border-left: 0.5px solid #c9c9d0; border-right: 0.5px solid #c9c9d0; box-sizing: border-box; }
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .masthead { border-top: 0.5px solid #c9c9d0; border-bottom: 0.5px solid #c9c9d0; }
+:root:root:root:root:root:root:root:root:root:root:not([data-theme='dark']) .footer { border-top: 0.5px solid #c9c9d0; border-bottom: 0.5px solid #c9c9d0; }
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .crumbs,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .article-col,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .actions-row,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .fig-side,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .tp,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .authorbox,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .side > section,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .panel--mostread,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .story,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .newslist > .story-row.story-row--big,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .grid4 > .story { border-width: 0.5px !important; }
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .ticker,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .masthead,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .nav,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .footer,
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] main .panel { border-left: 0.5px solid #4a4d56; border-right: 0.5px solid #4a4d56; box-sizing: border-box; }
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .masthead { border-top: 0.5px solid #4a4d56; border-bottom: 0.5px solid #4a4d56; }
+:root:root:root:root:root:root:root:root:root:root[data-theme='dark'] .footer { border-top: 0.5px solid #4a4d56; border-bottom: 0.5px solid #4a4d56; }

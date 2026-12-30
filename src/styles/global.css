@@ -1945,3 +1945,14 @@ body { margin-inline: auto; }
 :root:root:root:root:not([data-theme="dark"]) .panel .newslist > .story-row.story-row--big,
 :root:root:root:root:not([data-theme="dark"]) .panel .grid4 > .story,
 :root:root:root:root:not([data-theme="dark"]) .panel .side > section[aria-labelledby="mostread-title"] { background: #f2f3f5 !important; border-color: #dfe0e5 !important; }
+/* 4) Alt bilgi: logo üst kısımla aynı, yazılar ve bağlantılar okunur renkte */
+:root:root:root:root:not([data-theme="dark"]) .footer { background: #ffffff; color: #52525b; border-top: 1px solid #dcdce0; }
+:root:root:root:root:not([data-theme="dark"]) .footer :is(h2, h3, h4, strong, p, small, span, li) { color: #52525b; }
+:root:root:root:root:not([data-theme="dark"]) .footer a { color: #27272a; }
+:root:root:root:root:not([data-theme="dark"]) .footer a:hover { color: #c4161c; }
+:root:root:root:root:not([data-theme="dark"]) .footer .logo,
+:root:root:root:root:not([data-theme="dark"]) .footer .logo .logo-text { color: #18181b; -webkit-text-fill-color: #18181b; }
+:root:root:root:root:not([data-theme="dark"]) .footer .logo .logo-text b { color: #c4161c; -webkit-text-fill-color: #c4161c; }
+/* Koyu zeminli kalması gereken küçük öğeler (beyaz üstüne beyaz olmasın) */
+:root:root:root:root:not([data-theme="dark"]) :is(.consent, .chip--tur, .article-body pre) { background: #27272a; }
+:root:root:root:root:not([data-theme="dark"]) .footer .footer-bottom { border-top-color: #e4e4e7; }

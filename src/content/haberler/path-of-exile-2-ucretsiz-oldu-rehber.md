@@ -54,7 +54,6 @@ PS4 ve Xbox One desteklenmiyor. Platformlar arası oyun var; karakterleriniz hes
 
 ### Windows
 
-
 | Parça | Minimum | Önerilen |
 | --- | --- | --- |
 | İşletim sistemi | Windows 10 | Windows 10 |
@@ -203,11 +202,7 @@ Act 6’dan sonra **Atlas** açılıyor. Haritaları Waystone ile başlatıyorsu
 
 **Conquerors of Wraeclast** liginde kendi kalenizi kurup ordu topluyorsunuz. Askerler, paralı askerler ve güçlü yaratıklar toplayabiliyor, 1.000 birime kadar ordu yönetip 23 büyük savaşa girebiliyorsunuz.
 
-![Oyuncu masasında klavye ve fare, Path of Exile 2 oyun sonu rehberi](https://unsplash.com/photos/O53iMVN35VI/download?force=true&w=1200)
-
-## 
-
-Gerçekten ücretsiz mi? Para harcamak gerekir mi?
+**Gerçekten ücretsiz mi? Para harcamak gerekir mi?**
 
 Kampanya, sınıflar, oyun sonu ve lig ücretsiz. Mağazada kozmetikler, destek paketleri ve **depo sekmeleri (stash tab)** satılıyor. Geliştirici oyunda güç satmadığını savunuyor. Yine de uzun süre oynayanlar için depo alanı konfor açısından önemli hâle geliyor.
 

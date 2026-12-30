@@ -63,7 +63,7 @@ const origin = Astro.site?.href.replace(/\/$/, '') ?? '';
 const all = await getNews(lang);
 const latest = all.slice(0, 8);
 const navCats = catsFor(lang); // tüm kategoriler menüde görünür (yazısı olmasa da)
-const navTurler = lang === 'tr' ? ['rehber', 'karsilastirma', 'analiz', 'inceleme'].filter((k) => all.some((h) => h.data.tur === k)) : [];
+const navTurler = lang === 'tr' ? ['karsilastirma', 'analiz', 'inceleme'].filter((k) => all.some((h) => h.data.tur === k)) : [];
 
 // Dil bağlantıları: sayfanın kendi adresi + (varsa) diğer dildeki karşılığı
 const alt: { tr?: string; en?: string } = { ...(alternates ?? {}), [lang]: path };

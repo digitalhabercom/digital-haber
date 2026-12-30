@@ -1858,3 +1858,7 @@ body { margin-inline: auto; }
 /* Haber metni tam genişlik: "İlginizi Çekebilir" kutusunun altına kadar uzanır */
 .article-col .article-body, .article-col .article-body > * { max-width: none; }
 .article-body table { width: 100%; }
+
+/* Aşağı kaydırınca açılan sonraki haberlerde "İlginizi Çekebilir" kutusu yok; görsel tam genişlik */
+#stream > article.art ~ article.art .fig-side { display: none; }
+#stream > article.art ~ article.art .fig-row { grid-template-columns: minmax(0, 1fr); }

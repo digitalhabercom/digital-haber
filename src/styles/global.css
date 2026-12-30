@@ -13,7 +13,7 @@
   --font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-read: var(--font-ui);
   --radius: 8px;
-  --wrap: 1680px;
+  --wrap: 1336px;
   color-scheme: light;
 }
 @media not all {
@@ -1814,3 +1814,10 @@ body { margin-inline: auto; }
 :root:root:not([data-theme='dark']) .mk,
 :root:root:not([data-theme='dark']) .article-col,
 :root:root:not([data-theme='dark']) .tp-tab[aria-selected='true'] { background: #eef0f3; }
+
+/* ---------- v-1280: haber sayfası okuma genişliği + okunma sayısı ---------- */
+.article-body { max-width: 760px; }
+@media (min-width: 1041px) { .fig-row { grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; } }
+.byline .views { display: inline-flex; align-items: center; gap: 6px; }
+.byline .views svg { color: var(--brand); flex: none; }
+.byline .views strong { color: var(--ink); }

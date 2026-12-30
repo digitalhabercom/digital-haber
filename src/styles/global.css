@@ -2011,3 +2011,8 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social { background: #27272a; border-top: 0; }
 :root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social a { color: #fff; }
 :root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social a:is(:hover, :focus-visible) { color: #c4161c; }
+
+/* ===== Sitenin dış çerçevesi (ince gri çizgi) ===== */
+:root:root:root:root:root:root:not([data-theme="dark"]) :is(.ticker, .masthead, .nav, .footer, main .panel) { border-left: 1px solid #a9a9b2; border-right: 1px solid #a9a9b2; box-sizing: border-box; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .ticker { border-top: 1px solid #a9a9b2; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer { border-bottom: 1px solid #a9a9b2; }

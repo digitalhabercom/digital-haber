@@ -1998,3 +1998,16 @@ body { margin-inline: auto; }
 :root:root:root:root:root:root .footer .logo .logo-text b { color: #ff6b6f; -webkit-text-fill-color: #ff6b6f; }
 :root:root:root:root:root:root .footer .foot-social { background: transparent; border-top: 1px solid #47474d; }
 :root:root:root:root:root:root .footer .foot-social a:is(:hover, :focus-visible) { background: #fff; color: #c4161c; }
+
+/* ===== Üst ve alt logo alanı: kırık beyaz; simge şeridi antrasit kalır ===== */
+:root:root:root:root:root:root:not([data-theme="dark"]) .masthead { background: #f1f1f3; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .masthead .hs input { background: #fff; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer { background: #f1f1f3; color: #52525b; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer :is(p, li, span) { color: #52525b; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer a { color: #27272a; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer ul a:hover { color: #c4161c; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer .logo .logo-text { color: #18181b; -webkit-text-fill-color: #18181b; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer .logo .logo-text b { color: #c4161c; -webkit-text-fill-color: #c4161c; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social { background: #27272a; border-top: 0; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social a { color: #fff; }
+:root:root:root:root:root:root:not([data-theme="dark"]) .footer .foot-social a:is(:hover, :focus-visible) { color: #c4161c; }

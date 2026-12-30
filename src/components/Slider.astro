@@ -1,6 +1,5 @@
 ---
-// MANŞET TASARIM 3: büyük manşet + 4 kutu
-import { catOf, descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
+import { descOf, fmtShort, haberUrl, img, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
@@ -10,9 +9,7 @@ interface Props {
 const { items, pool = [] } = Astro.props;
 const lang = langOf(Astro.url);
 const t = T[lang];
-// Yan kutular: manşette dönmeyen en yeni 4 haber (sabit durur, her yenilemede değişmez)
-const shown = new Set(items.map((h) => h.id));
-const tiles = pool.filter((h) => !shown.has(h.id)).slice(0, 4);
+const poolData = pool.map((h) => ({ h: haberUrl(h.id, lang), i: img(h.data.image, 640), t: h.data.title }));
 ---
 
 <section class="mosaic" id="hero" aria-roledescription="carousel" aria-label={t.heroAria}>
@@ -50,16 +47,13 @@ const tiles = pool.filter((h) => !shown.has(h.id)).slice(0, 4);
     </div>
   </div>
 
-  <div class="mos-side">
+  <div class="mos-side" data-pool={JSON.stringify(poolData)}>
     {
-      tiles.map((h) => (
+      items.slice(1, 5).map((h) => (
         <a class="mt" href={haberUrl(h.id, lang)}>
           <img src={img(h.data.image, 640)} alt="" width="640" height="400" loading="eager" decoding="async" />
           <i />
-          <b>
-            <span class="mn-tag" style={`background:${catOf(h.data.category, lang).color}`}>{catOf(h.data.category, lang).name}</span>
-            <span class="mn-title">{h.data.title}</span>
-          </b>
+          <b>{h.data.title}</b>
         </a>
       ))
     }
@@ -70,15 +64,55 @@ const tiles = pool.filter((h) => !shown.has(h.id)).slice(0, 4);
   const root = document.getElementById('hero');
   if (root) {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.hero-slide'));
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.mt'));
     const DELAY = 3500;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover)').matches;
     let i = 0;
     let timer: number | undefined;
 
+    // Yan karolar: her sayfa yenilemesinde havuzdan rastgele 4 haber (büyük manşettekiler hariç)
+    type P = { h: string; i: string; t: string };
+    const side = root.querySelector<HTMLElement>('.mos-side');
+    let pool: P[] = [];
+    try { pool = JSON.parse(side?.dataset.pool || '[]'); } catch { pool = []; }
+    const heroHref = () => slides[i]?.getAttribute('href') || '';
+    const shuffle = <T,>(a: T[]) => {
+      for (let k = a.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [a[k], a[j]] = [a[j], a[k]];
+      }
+      return a;
+    };
+    let picked: P[] = shuffle(pool.filter((p) => p.h !== heroHref())).slice(0, tiles.length);
+    const render = () => {
+      tiles.forEach((tile, k) => {
+        const d = picked[k];
+        if (!d) return;
+        tile.setAttribute('href', d.h);
+        const im = tile.querySelector('img');
+        if (im && im.getAttribute('src') !== d.i) im.setAttribute('src', d.i);
+        const b = tile.querySelector('b');
+        if (b) b.textContent = d.t;
+      });
+    };
+    const fillTiles = () => {
+      if (pool.length <= tiles.length) return;
+      // Manşete gelen haber yan kutularda da varsa, kullanılmayan başka bir haberle değiştir
+      const cur = heroHref();
+      picked = picked.map((p) => {
+        if (p.h !== cur) return p;
+        const spare = pool.filter((q) => q.h !== cur && !picked.some((x) => x.h === q.h));
+        return spare.length ? spare[Math.floor(Math.random() * spare.length)] : p;
+      });
+      render();
+    };
+    if (pool.length > tiles.length) render();
+
     const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => s.classList.toggle('active', k === i));
+      fillTiles();
     };
     const stop = () => {
       if (timer) window.clearInterval(timer);
@@ -112,14 +146,3 @@ const tiles = pool.filter((h) => !shown.has(h.id)).slice(0, 4);
     play();
   }
 </script>
-
-<style>
-  @media (min-width: 901px) {
-    /* Büyük manşet ve 4 kutu eşit genişlikte, biraz daha yüksek */
-    section.mosaic.mosaic.mosaic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: clamp(360px, 31vw, 480px); }
-  }
-  .mt b { display: flex !important; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .mn-tag { font-size: 0.6875rem; border-radius: 4px; padding: 2px 7px; }
-  .mn-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 1rem; }
-  @media (max-width: 900px) { section.mosaic.mosaic .mos-side { grid-auto-rows: 145px; } .mt b .mn-title { font-size: 0.875rem; -webkit-line-clamp: 3; } }
-</style>

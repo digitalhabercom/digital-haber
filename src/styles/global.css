@@ -1433,9 +1433,6 @@ main:not(:has(.panel)) {
   .home .newslist--home { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px 20px; }
   .home .newslist--home > .story-row--big { align-items: center; }
   .home .cols > .side { display: flex; flex-direction: column; }
-  .home .cols > .side > section { flex: 1; display: flex; flex-direction: column; }
-  .home .mostread { flex: 1; display: flex; flex-direction: column; }
-  .home .mostread li { flex: 1; align-items: center; }
 }
 .home .pages { margin-top: 22px; }
 
@@ -1460,14 +1457,6 @@ main:not(:has(.panel)) {
 @media (max-width: 700px) { .grid4.latest5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cols > .main-col { min-width: 0; }
 .main-col .sec { margin: 0; }
-
-/* v37: sayfa listeleri — En Çok Okunanlar listenin sonuna kadar uzar */
-@media (min-width: 981px) {
-  .side--fill { display: flex; flex-direction: column; }
-  .side--fill > section { flex: 1 1 auto; display: flex; flex-direction: column; }
-  .side--fill .mostread { flex: 1 1 auto; display: flex; flex-direction: column; }
-  .side--fill .mostread li { flex: 1 1 auto; align-items: center; }
-}
 
 /* v38: En Çok Okunanlar — ince çerçeve */
 .side > section[aria-labelledby="mostread-title"] { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px 6px; }
@@ -1659,7 +1648,9 @@ code, pre, kbd, samp { font-family: var(--font-ui); }
   .cols { gap: 14px; }
   .cols > .side { padding-left: 14px; }
   .cols > .side, .cols > .side--fill { align-self: stretch; display: flex; flex-direction: column; }
-  .cols > .side--fill > section[aria-labelledby="mostread-title"] { flex: 1 1 auto; align-self: stretch; min-height: 100%; }
+  /* En Çok Okunanlar sayfayla birlikte iner, sütunun sonunda soldaki içerikle aynı hizada biter.
+     --mr-top, kutu ekrandan uzunsa altı görünsün diye MostRead.astro içinde hesaplanır. */
+  .cols > .side > section[aria-labelledby="mostread-title"] { position: sticky; top: var(--mr-top, 72px); }
 }
 
 /* ---------- Ana sayfa: Son Haberler 4 sıra; sol sütun ve En Çok Okunanlar aynı hizada biter ---------- */
@@ -1735,8 +1726,7 @@ body { margin-inline: auto; }
 :root:root .home #son-haberler,
 :root:root .home #mostread-title { font-size: 1.5rem; }
 
-/* Anasayfa "En Çok Okunanlar": tüm satırlar eşit yükseklikte; uzun başlıklar 3 satırda "..." ile kısalır */
-:root:root .home .mostread li { flex: 1 1 0; }
+/* Anasayfa "En Çok Okunanlar": uzun başlıklar 3 satırda "..." ile kısalır */
 :root:root .home .mostread a {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1882,20 +1872,6 @@ body { margin-inline: auto; }
   :root:root:root:root:root:root .home .latest-list .story-body { padding: 10px 12px; }
   :root:root:root:root:root:root .home .latest-list .story h3 { font-size: 1rem; }
   .latest-list .story p { display: none; }
-}
-
-/* Sağ sütun: 10 haber, kutu haberlerin bittiği hizaya kadar uzar; fazla yüksekliği resimler doldurur */
-.mostread .mr-img { display: none; }
-@media (min-width: 981px) {
-  :root:root:root:root:root:root .home .cols > .side > section[aria-labelledby="mostread-title"] {
-    flex: 1 1 0; min-height: 0; position: static; display: flex; flex-direction: column;
-  }
-  :root:root:root:root:root:root .home .side .mostread { flex: 1 0 auto; display: flex; flex-direction: column; }
-  :root:root:root:root:root:root .home .side .mostread li { flex: 1 1 0; grid-template-rows: minmax(120px, 1fr) auto; row-gap: 10px; align-items: start; }
-  .home .side .mostread li::before { grid-column: 1; grid-row: 2; }
-  .home .side .mostread li > div { grid-column: 2; grid-row: 2; }
-  .home .side .mostread .mr-img { display: block; grid-column: 1 / -1; grid-row: 1; align-self: stretch; position: relative; overflow: hidden; border-radius: 8px; background: var(--line); }
-  .home .side .mostread .mr-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
 
 /* Haber kutuları: "En Çok Okunanlar" kutusuyla aynı çerçeve ve zemin rengi; resim biraz küçük */

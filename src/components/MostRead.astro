@@ -1,13 +1,12 @@
 ---
-import { haberUrl, img, type Haber } from '../lib/news';
+import { haberUrl, type Haber } from '../lib/news';
 import { langOf, T } from '../lib/i18n';
 
 interface Props {
   items: Haber[];
   title?: string;
-  images?: boolean;
 }
-const { items, title, images = false } = Astro.props;
+const { items, title } = Astro.props;
 const lang = langOf(Astro.url);
 ---
 
@@ -17,11 +16,6 @@ const lang = langOf(Astro.url);
     {
       items.map((h) => (
         <li>
-          {images && (
-            <a class="mr-img" href={haberUrl(h.id, lang)} tabindex="-1" aria-hidden="true">
-              <img src={img(h.data.image, 640)} alt="" loading="lazy" decoding="async" />
-            </a>
-          )}
           <div>
             <a href={haberUrl(h.id, lang)} title={h.data.title}>{h.data.title}</a>
           </div>
@@ -30,3 +24,17 @@ const lang = langOf(Astro.url);
     }
   </ol>
 </section>
+
+<script>
+  // Kutu ekrandan uzunsa, altı görünene kadar sayfayla kayar, sonra sabit kalır
+  const box = document.querySelector<HTMLElement>('.side > section[aria-labelledby="mostread-title"]');
+  if (box) {
+    const set = () => {
+      // Sitede CSS zoom olabilir: ekran yüksekliğini kutunun kendi ölçüsüne çevir
+      const zoom = box.getBoundingClientRect().height / box.offsetHeight || 1;
+      box.style.setProperty('--mr-top', `${Math.min(72, window.innerHeight / zoom - box.offsetHeight - 16)}px`);
+    };
+    new ResizeObserver(set).observe(box);
+    window.addEventListener('resize', set);
+  }
+</script>

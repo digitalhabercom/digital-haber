@@ -1,5 +1,5 @@
 ---
-title: 20. Yıl iPhone’unda Çerçeve Devrimi mi? Samsung’un M17 OLED Hamlesi Sızdı
+title: 20. Yıl iPhone’unda Çerçeve Devrimi mi?
 tur: haber
 category: mobil
 ekKategoriler: []
@@ -19,8 +19,7 @@ sourceUrl: ''
 dil: tr
 ---
 
-**20. Yıl iPhone’unda Çerçeve Devrimi mi? Samsung’un M17 OLED Hamlesi Sızdı**
-
+**20. Yıl iPhone’unda Çerçeve Devrimi mi?** 
 
 Apple’ın 20. yıl dönümüne özel hazırladığı iPhone cephesinde dikkat çeken bir kırılma noktası konuşuluyor. _The Elec_ kaynaklı iddialara göre şirket, iPhone 19’u pas geçip doğrudan 20. yıl modeline odaklanırken, Pro tarafında Samsung Display’in M17 OLED malzeme seti için ilk aşama onayını verdi. Açıkçası bu hamle, Apple’ın yıllardır koruduğu temkinli ekran çizgisinde ilk ciddi esneme sinyali gibi duruyor.
 
